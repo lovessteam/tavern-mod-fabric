@@ -31,5 +31,8 @@
   "message.tavern.started_berry_wine": "Ягодное вино поставлено на брожение. Подожди 2 минуты.",
   "message.tavern.barrel_instructions": "Положи в бочку 3 виноградины для красного вина или 3 светящиеся ягоды для ягодного вина.",
   "item.tavern.grapes": "Виноград",
-  "block.tavern.grape_bush": "Куст винограда"
+  "block.tavern.grape_bush": "Куст винограда",
+  "item.tavern.meat_pie": "Мясной пирог",
+  "item.tavern.berry_tart": "Ягодный пирог",
+  "item.tavern.honey_bread": "Медовый хлеб"
 }
