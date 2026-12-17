@@ -94,7 +94,7 @@ public final class TavernVisitors {
             visitor.swing(hand, SwingAnimation.DEFAULT);
             TavernEconomy.give(visit.owner, ORDER_PRICE);
             player.sendSystemMessage(Component.literal("Заказ подан! Получено " + ORDER_PRICE + " тавернные монеты."));
-            ServerPlayer owner = visitor.getServer().getPlayerList().getPlayer(visit.owner);
+            ServerPlayer owner = ((ServerLevel) world).getServer().getPlayerList().getPlayer(visit.owner);
             if (owner != null && !owner.getUUID().equals(player.getUUID())) {
                 owner.sendSystemMessage(Component.literal("Посетитель оплатил заказ: +" + ORDER_PRICE + " монеты."));
             }
