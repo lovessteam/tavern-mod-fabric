@@ -21,6 +21,7 @@ import java.util.concurrent.ConcurrentMap;
 public final class TavernEconomy {
     public static final int STARTING_BALANCE = 25;
     private static final ConcurrentMap<UUID, Integer> BALANCES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<UUID, Integer> REPUTATION = new ConcurrentHashMap<>();
     private static Path saveFile;
 
     private TavernEconomy() {}
@@ -28,6 +29,7 @@ public final class TavernEconomy {
     public static synchronized void load(MinecraftServer server) {
         saveFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-economy.properties");
         BALANCES.clear();
+        REPUTATION.clear();
 
         if (!Files.exists(saveFile)) {
             save();
@@ -39,9 +41,15 @@ public final class TavernEconomy {
             properties.load(input);
             for (String key : properties.stringPropertyNames()) {
                 try {
-                    UUID playerId = UUID.fromString(key);
-                    int balance = Integer.parseInt(properties.getProperty(key));
-                    if (balance >= 0) BALANCES.put(playerId, balance);
+                    if (key.startsWith("reputation.")) {
+                        UUID playerId = UUID.fromString(key.substring("reputation.".length()));
+                        int reputation = Integer.parseInt(properties.getProperty(key));
+                        if (reputation >= 0) REPUTATION.put(playerId, Math.min(100, reputation));
+                    } else {
+                        UUID playerId = UUID.fromString(key);
+                        int balance = Integer.parseInt(properties.getProperty(key));
+                        if (balance >= 0) BALANCES.put(playerId, balance);
+                    }
                 } catch (IllegalArgumentException ignored) {
                     // Ignore malformed entries and continue loading other players.
                 }
@@ -64,6 +72,26 @@ public final class TavernEconomy {
         BALANCES.put(playerId, STARTING_BALANCE);
         save();
         return STARTING_BALANCE;
+    }
+
+    public static synchronized int reputation(UUID playerId) {
+        return REPUTATION.getOrDefault(playerId, 0);
+    }
+
+    public static synchronized int addReputation(UUID playerId, int amount) {
+        if (amount <= 0) return reputation(playerId);
+        int updated = Math.min(100, reputation(playerId) + amount);
+        REPUTATION.put(playerId, updated);
+        save();
+        return updated;
+    }
+
+    public static String reputationLevel(int reputation) {
+        if (reputation >= 80) return "Легендарная";
+        if (reputation >= 50) return "Знаменитая";
+        if (reputation >= 25) return "Популярная";
+        if (reputation >= 10) return "Уютная";
+        return "Начинающая";
     }
 
     public static synchronized boolean transfer(UUID from, UUID to, int amount) {
@@ -96,6 +124,8 @@ public final class TavernEconomy {
         Properties properties = new Properties();
         BALANCES.forEach((playerId, balance) ->
             properties.setProperty(playerId.toString(), Integer.toString(balance)));
+        REPUTATION.forEach((playerId, reputation) ->
+            properties.setProperty("reputation." + playerId, Integer.toString(reputation)));
 
         Path temporaryFile = saveFile.resolveSibling(saveFile.getFileName() + ".tmp");
         try {
