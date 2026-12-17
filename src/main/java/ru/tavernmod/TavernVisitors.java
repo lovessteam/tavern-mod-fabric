@@ -2,6 +2,7 @@ package ru.tavernmod;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -13,11 +14,17 @@ import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.InteractionHand;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 public final class TavernVisitors {
     private static final String VISITOR_TAG = "tavern_visitor";
+    private static final Map<UUID, Visit> VISITS = new HashMap<>();
 
     private TavernVisitors() {}
 
@@ -48,7 +55,10 @@ public final class TavernVisitors {
                                 Villager.class, area,
                                 villager -> villager.getTags().contains(VISITOR_TAG)
                             );
-                            visitors.forEach(Villager::discard);
+                            visitors.forEach(visitor -> {
+                                VISITS.remove(visitor.getUUID());
+                                visitor.discard();
+                            });
                             context.getSource().sendSuccess(
                                 () -> Component.literal("Удалено посетителей: " + visitors.size() + "."),
                                 false
@@ -57,6 +67,17 @@ public final class TavernVisitors {
                         })))
             )
         );
+
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerLevel level : server.getAllLevels()) {
+                for (Map.Entry<UUID, Visit> entry : List.copyOf(VISITS.entrySet())) {
+                    Villager visitor = level.getEntity(entry.getKey()) instanceof Villager villager
+                        ? villager : null;
+                    if (visitor == null || visitor.isRemoved()) continue;
+                    updateVisitor(visitor, entry.getValue(), level);
+                }
+            }
+        });
     }
 
     private static int spawnAround(ServerPlayer player, int requested) {
@@ -89,11 +110,98 @@ public final class TavernVisitors {
             visitor.setCustomName(Component.literal("Посетитель"));
             visitor.setCustomNameVisible(false);
             visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.WOODEN_MUG));
-            visitor.setPose(Pose.SITTING);
+            visitor.setPose(Pose.STANDING);
 
-            if (level.addFreshEntity(visitor)) spawned++;
+            if (level.addFreshEntity(visitor)) {
+                VISITS.put(visitor.getUUID(), new Visit());
+                spawned++;
+            }
         }
 
         return spawned;
+    }
+
+    private static void updateVisitor(Villager visitor, Visit visit, ServerLevel level) {
+        visit.age++;
+        if (visit.age > 7200) {
+            VISITS.remove(visitor.getUUID());
+            visitor.discard();
+            return;
+        }
+
+        if (visit.seat == null && visit.age % 40 == 0) {
+            visit.seat = findSeat(level, visitor.blockPosition(), 12);
+        }
+
+        if (visit.seat != null && !visit.seated) {
+            double targetX = visit.seat.getX() + 0.5;
+            double targetY = visit.seat.getY();
+            double targetZ = visit.seat.getZ() + 0.5;
+            double dx = targetX - visitor.getX();
+            double dz = targetZ - visitor.getZ();
+            double distance = Math.sqrt(dx * dx + dz * dz);
+
+            if (distance > 0.18) {
+                double step = Math.min(0.055, distance);
+                visitor.setPos(visitor.getX() + dx / distance * step, visitor.getY(),
+                    visitor.getZ() + dz / distance * step);
+                visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
+                visitor.setPose(Pose.STANDING);
+            } else {
+                visitor.setPos(targetX, targetY, targetZ);
+                visitor.setPose(Pose.SITTING);
+                visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
+                visit.seated = true;
+                visit.seatTime = visit.age;
+            }
+        }
+
+        if (visit.seated) {
+            visitor.setPose(Pose.SITTING);
+            if ((visit.age - visit.seatTime) % 60 == 0) {
+                visitor.swing(InteractionHand.MAIN_HAND, true);
+            }
+            if (visit.age - visit.seatTime > 2400) {
+                VISITS.remove(visitor.getUUID());
+                visitor.discard();
+            }
+        }
+    }
+
+    private static BlockPos findSeat(ServerLevel level, BlockPos center, int radius) {
+        BlockPos best = null;
+        double bestDistance = Double.MAX_VALUE;
+
+        for (BlockPos pos : BlockPos.betweenClosed(
+            center.offset(-radius, -2, -radius), center.offset(radius, 2, radius))) {
+            if (!(level.getBlockState(pos).getBlock() instanceof StairBlock)
+                || !level.getBlockState(pos.above()).isAir()) {
+                continue;
+            }
+
+            boolean hasTable = false;
+            for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+                BlockPos beside = pos.relative(direction).above();
+                if (level.getBlockState(beside).isSolid()) {
+                    hasTable = true;
+                    break;
+                }
+            }
+            if (!hasTable) continue;
+
+            double distance = pos.distSqr(center);
+            if (distance < bestDistance) {
+                best = pos.immutable();
+                bestDistance = distance;
+            }
+        }
+        return best;
+    }
+
+    private static final class Visit {
+        private int age;
+        private BlockPos seat;
+        private boolean seated;
+        private int seatTime;
     }
 }
