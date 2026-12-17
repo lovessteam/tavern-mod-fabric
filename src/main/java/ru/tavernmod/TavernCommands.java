@@ -13,6 +13,15 @@ public final class TavernCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("tavern")
+                .then(Commands.literal("menu")
+                    .executes(context -> {
+                        context.getSource().sendSuccess(() -> Component.literal(
+                            "Меню таверны: напитки — 3 монеты за заказ; тавернное рагу — 5 монет. "
+                                + "Посетители могут заказать эль, сидр, медовуху, стаут, лагер, портер, "
+                                + "красное и ягодное вино, ром, виски, водку, вишнёвый ликёр, Егермейстер или рагу."
+                        ), false);
+                        return 1;
+                    }))
                 .then(Commands.literal("balance")
                     .executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
