@@ -7,7 +7,8 @@
 Tavern Mod 3.0 — Fabric-мод для Minecraft Java Edition 26.3 о создании и развитии собственной таверны. Основа рассчитана на одиночную игру и мультиплеерные серверы.
 
 ### Уже реализовано
-- Предметы: тавернная монета, деревянная кружка, эль, сидр, медовуха и тавернное рагу.
+- Предметы: тавернная монета, деревянная кружка, эль, сидр, медовуха, стаут, лагер, портер, красное и ягодное вино, ром, виски, водка, вишнёвый ликёр, Егермейстер и тавернное рагу.
+- Добавлены верстачные рецепты для всех 13 алкогольных напитков: используются пшеница, яблоки, ягоды, мёд, сахар, картофель и другие ванильные ингредиенты.
 - Бочка для брожения: размещаемый блок с ванильной моделью бочки; при взаимодействии воспроизводится звук открытия. Бочка доступна во вкладке функциональных блоков творческого режима.
 - Предметы таверны добавлены в подходящие вкладки творческого режима: еда и напитки, ингредиенты.
 - Рецепт бочки: 6 дубовых досок и 2 железных слитка (расположить железо по центру верхнего и нижнего ряда, доски — по бокам во всех трёх рядах).
@@ -51,7 +52,8 @@ GitHub Actions собирает мод при push и pull request. Успешн
 Tavern Mod 3.0 is a Fabric mod for Minecraft Java 26.3 about building and developing your own tavern.
 
 ### Implemented
-- Tavern coin, wooden mug, ale, cider, mead and tavern stew items.
+- Tavern coin, wooden mug, ale, cider, mead, stout, lager, porter, red and berry wine, rum, whiskey, vodka, cherry liqueur, Jägermeister and tavern stew items.
+- Shapeless crafting recipes for all 13 alcoholic drinks using vanilla ingredients.
 - `/tavern balance`, `/tavern pay <player> <amount>`, and operator-only `/tavern give <player> <amount>`.
 - Server-side balance persistence in `tavern-economy.properties` in the world save folder.
 - Press `O` to open the basic tavern menu.
@@ -86,6 +88,6 @@ GitHub Actions builds on pushes and pull requests and uploads `tavern-1.0.0-fabr
 
 ### Additional alcoholic drinks / Новые алкогольные напитки
 
-The creative inventory includes stout, lager, porter, red wine, berry wine, rum, whiskey, vodka, and cherry liqueur. These are currently registered item prototypes with localized names and basic vanilla-based item models; drinking effects, brewing recipes, and fermentation are not implemented yet.
+The creative inventory includes stout, lager, porter, red wine, berry wine, rum, whiskey, vodka, cherry liqueur and Jägermeister. Shapeless crafting recipes now exist for all 13 alcoholic drinks. They are crafting prototypes for now; timed fermentation, custom bottle textures and drinking effects are not implemented yet.
 
-В творческом инвентаре доступны стаут, лагер, портер, красное и ягодное вино, ром, виски, водка и вишнёвый ликёр. Сейчас это зарегистрированные предметы-заготовки с локализованными названиями и базовыми моделями на основе ванильных текстур; эффекты употребления, рецепты и ферментация пока не реализованы.
+В творческом инвентаре доступны стаут, лагер, портер, красное и ягодное вино, ром, виски, водка, вишнёвый ликёр и Егермейстер. Для всех 13 алкогольных напитков добавлены верстачные рецепты из ванильных ингредиентов. Пока это обычные рецепты крафта: брожение по времени, собственные текстуры бутылок и эффекты употребления ещё не реализованы.
