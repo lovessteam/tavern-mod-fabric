@@ -5,13 +5,16 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
-import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.StairBlock;
@@ -23,7 +26,6 @@ import java.util.Map;
 import java.util.UUID;
 
 public final class TavernVisitors {
-    private static final String VISITOR_TAG = "tavern_visitor";
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
 
     private TavernVisitors() {}
@@ -33,7 +35,7 @@ public final class TavernVisitors {
             dispatcher.register(Commands.literal("tavern")
                 .then(Commands.literal("visitors")
                     .then(Commands.literal("spawn")
-                        .requires(source -> source.hasPermission(2))
+                        .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                         .then(Commands.argument("количество", IntegerArgumentType.integer(1, 12))
                             .executes(context -> {
                                 ServerPlayer player = context.getSource().getPlayerOrException();
@@ -46,14 +48,14 @@ public final class TavernVisitors {
                                 return spawned;
                             })))
                     .then(Commands.literal("clear")
-                        .requires(source -> source.hasPermission(2))
+                        .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                         .executes(context -> {
                             ServerPlayer player = context.getSource().getPlayerOrException();
-                            ServerLevel level = player.serverLevel();
+                            ServerLevel level = (ServerLevel) player.level();
                             AABB area = AABB.ofSize(player.position(), 64.0, 32.0, 64.0);
                             List<Villager> visitors = level.getEntitiesOfClass(
                                 Villager.class, area,
-                                villager -> villager.getTags().contains(VISITOR_TAG)
+                                villager -> VISITS.containsKey(villager.getUUID())
                             );
                             visitors.forEach(visitor -> {
                                 VISITS.remove(visitor.getUUID());
@@ -71,17 +73,17 @@ public final class TavernVisitors {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerLevel level : server.getAllLevels()) {
                 for (Map.Entry<UUID, Visit> entry : List.copyOf(VISITS.entrySet())) {
-                    Villager visitor = level.getEntity(entry.getKey()) instanceof Villager villager
-                        ? villager : null;
-                    if (visitor == null || visitor.isRemoved()) continue;
-                    updateVisitor(visitor, entry.getValue(), level);
+                    Entity entity = level.getEntity(entry.getKey());
+                    if (entity instanceof Villager visitor && !visitor.isRemoved()) {
+                        updateVisitor(visitor, entry.getValue(), level);
+                    }
                 }
             }
         });
     }
 
     private static int spawnAround(ServerPlayer player, int requested) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = (ServerLevel) player.level();
         BlockPos origin = player.blockPosition();
         int spawned = 0;
 
@@ -98,15 +100,16 @@ public final class TavernVisitors {
                 continue;
             }
 
-            Villager visitor = net.minecraft.world.entity.EntityType.VILLAGER
-                .create(level, EntitySpawnReason.COMMAND);
-            if (visitor == null) continue;
+            var villagerType = BuiltInRegistries.ENTITY_TYPE.getValue(
+                Identifier.withDefaultNamespace("villager")
+            );
+            Entity created = villagerType.create(level, EntitySpawnReason.COMMAND);
+            if (!(created instanceof Villager visitor)) continue;
 
             visitor.setPos(x + 0.5, feet.getY(), z + 0.5);
             visitor.setNoAi(true);
             visitor.setInvulnerable(true);
             visitor.setPersistenceRequired();
-            visitor.addTag(VISITOR_TAG);
             visitor.setCustomName(Component.literal("Посетитель"));
             visitor.setCustomNameVisible(false);
             visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.WOODEN_MUG));
