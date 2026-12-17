@@ -13,7 +13,13 @@ public final class TavernMod implements ModInitializer {
         TavernSounds.initialize();
         TavernCommands.register();
         TavernVisitors.register();
-        ServerLifecycleEvents.SERVER_STARTED.register(TavernEconomy::load);
-        ServerLifecycleEvents.SERVER_STOPPING.register(TavernEconomy::save);
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            TavernEconomy.load(server);
+            TavernBlocks.loadFermentation(server);
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            TavernBlocks.saveFermentation(server);
+            TavernEconomy.save(server);
+        });
     }
 }
