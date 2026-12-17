@@ -39,6 +39,13 @@ Tavern Mod 3.0 — мод для Minecraft Java на Fabric о создании 
 - Простые и читаемые окна для бочки, рецептов, торговли, заказов и управления таверной.
 - Единый визуальный стиль во всех меню.
 
+### Команды посетителей (оператор)
+
+- `/tavern visitors spawn <количество>` — создать от 1 до 12 посетителей рядом с собой.
+- `/tavern visitors clear` — удалить созданных модом посетителей в радиусе 32 блоков.
+
+Посетители пока являются неподвижными NPC-заготовками. Они не ищут столы автоматически и не воспроизводят полноценную анимацию питья.
+
 ### Сборка
 
 Требуется JDK 25 и Gradle 9.2.1:
@@ -92,6 +99,13 @@ The interface should resemble a familiar Minecraft inventory screen rather than 
 - Crisp pixel art consistent with vanilla Minecraft textures.
 - Simple, readable screens for the barrel, recipes, trading, orders and tavern management.
 - Consistent visual language across all menus.
+
+### Visitor commands (operator)
+
+- `/tavern visitors spawn <count>` — spawn 1 to 12 visitors nearby.
+- `/tavern visitors clear` — remove mod-spawned visitors within 32 blocks.
+
+Visitors are currently stationary NPC prototypes. They do not yet find tables automatically or play a full drinking animation.
 
 ### Building
 
