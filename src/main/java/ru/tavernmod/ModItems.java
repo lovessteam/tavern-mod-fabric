@@ -29,6 +29,9 @@ public final class ModItems {
     public static final Item CHERRY_LIQUEUR = registerFood("cherry_liqueur", 2, 0.2F, true);
     public static final Item JAGERMEISTER = registerFood("jagermeister", 1, 0.1F, true);
     public static final Item TAVERN_STEW = registerFood("tavern_stew", 8, 0.8F, false);
+    public static final Item MEAT_PIE = registerFood("meat_pie", 7, 0.7F, false);
+    public static final Item BERRY_TART = registerFood("berry_tart", 6, 0.6F, false);
+    public static final Item HONEY_BREAD = registerFood("honey_bread", 5, 0.6F, false);
 
     private ModItems() {
     }
@@ -52,6 +55,9 @@ public final class ModItems {
             entries.accept(CHERRY_LIQUEUR);
             entries.accept(JAGERMEISTER);
             entries.accept(TAVERN_STEW);
+            entries.accept(MEAT_PIE);
+            entries.accept(BERRY_TART);
+            entries.accept(HONEY_BREAD);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
             entries.accept(TAVERN_COIN));
