@@ -31,8 +31,21 @@ public final class TavernBlocks {
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
 
     public static final Block FERMENTING_BARREL = registerBarrel();
+    public static final Block GRAPE_BUSH = registerGrapeBush();
 
     private TavernBlocks() {}
+
+    private static Block registerGrapeBush() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "grape_bush");
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        Block block = new GrapeBushBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(blockKey));
+        Registry.register(BuiltInRegistries.BLOCK, id, block);
+
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Item item = new BlockItem(block, new Item.Properties().setId(itemKey));
+        Registry.register(BuiltInRegistries.ITEM, id, item);
+        return block;
+    }
 
     private static Block registerBarrel() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "fermenting_barrel");
@@ -47,8 +60,10 @@ public final class TavernBlocks {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
-            entries.accept(FERMENTING_BARREL));
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
+            entries.accept(FERMENTING_BARREL);
+            entries.accept(GRAPE_BUSH);
+        });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> tickFermentation());
 
