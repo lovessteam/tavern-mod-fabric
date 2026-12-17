@@ -3,6 +3,16 @@ package ru.tavernmod;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.Properties;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.level.storage.LevelResource;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
@@ -29,6 +39,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
+    private static Path fermentationFile;
+    private static int saveTickCounter;
 
     public static final Block FERMENTING_BARREL = registerBarrel();
     public static final Block GRAPE_BUSH = registerGrapeBush();
@@ -65,7 +77,7 @@ public final class TavernBlocks {
             entries.accept(GRAPE_BUSH);
         });
 
-        ServerTickEvents.END_SERVER_TICK.register(server -> tickFermentation());
+        ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             var heldStack = player.getItemInHand(hand);
@@ -143,7 +155,89 @@ public final class TavernBlocks {
         });
     }
 
-    private static void tickFermentation() {
+    public static synchronized void loadFermentation(MinecraftServer server) {
+        fermentationFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-fermentation.properties");
+        BATCHES.clear();
+        saveTickCounter = 0;
+        if (!Files.exists(fermentationFile)) return;
+
+        Properties properties = new Properties();
+        try (InputStream input = Files.newInputStream(fermentationFile)) {
+            properties.load(input);
+            int count = Integer.parseInt(properties.getProperty("count", "0"));
+            for (int i = 0; i < count; i++) {
+                String prefix = "batch." + i + ".";
+                String dimension = properties.getProperty(prefix + "dimension");
+                String resultId = properties.getProperty(prefix + "result");
+                if (dimension == null || resultId == null) continue;
+                Item result = switch (resultId) {
+                    case "tavern:red_wine" -> ModItems.RED_WINE;
+                    case "tavern:berry_wine" -> ModItems.BERRY_WINE;
+                    default -> null;
+                };
+                if (result == null) continue;
+
+                int x = Integer.parseInt(properties.getProperty(prefix + "x"));
+                int y = Integer.parseInt(properties.getProperty(prefix + "y"));
+                int z = Integer.parseInt(properties.getProperty(prefix + "z"));
+                int remaining = Math.max(0, Integer.parseInt(properties.getProperty(prefix + "remaining", "0")));
+                boolean ready = Boolean.parseBoolean(properties.getProperty(prefix + "ready", "false"));
+
+                for (ServerLevel level : server.getAllLevels()) {
+                    if (!level.dimension().location().toString().equals(dimension)) continue;
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (level.getBlockState(pos).is(FERMENTING_BARREL)) {
+                        FermentationBatch batch = new FermentationBatch(result, remaining);
+                        batch.ready = ready || remaining <= 0;
+                        BATCHES.put(new BarrelKey(level, pos), batch);
+                    }
+                    break;
+                }
+            }
+        } catch (IOException | NumberFormatException exception) {
+            System.err.println("[Tavern Mod] Could not load fermentation data: " + exception.getMessage());
+        }
+    }
+
+    public static synchronized void saveFermentation(MinecraftServer server) {
+        if (fermentationFile == null) {
+            fermentationFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-fermentation.properties");
+        }
+        Properties properties = new Properties();
+        int index = 0;
+        for (Map.Entry<BarrelKey, FermentationBatch> entry : BATCHES.entrySet()) {
+            BarrelKey key = entry.getKey();
+            FermentationBatch batch = entry.getValue();
+            String prefix = "batch." + index++ + ".";
+            properties.setProperty(prefix + "dimension", key.level.dimension().location().toString());
+            properties.setProperty(prefix + "x", Integer.toString(key.pos.getX()));
+            properties.setProperty(prefix + "y", Integer.toString(key.pos.getY()));
+            properties.setProperty(prefix + "z", Integer.toString(key.pos.getZ()));
+            properties.setProperty(prefix + "result",
+                batch.result == ModItems.RED_WINE ? "tavern:red_wine" : "tavern:berry_wine");
+            properties.setProperty(prefix + "remaining", Integer.toString(batch.ticksRemaining));
+            properties.setProperty(prefix + "ready", Boolean.toString(batch.ready));
+        }
+        properties.setProperty("count", Integer.toString(index));
+
+        Path temporaryFile = fermentationFile.resolveSibling(fermentationFile.getFileName() + ".tmp");
+        try {
+            Files.createDirectories(fermentationFile.getParent());
+            try (OutputStream output = Files.newOutputStream(temporaryFile)) {
+                properties.store(output, "Tavern Mod fermentation batches");
+            }
+            try {
+                Files.move(temporaryFile, fermentationFile,
+                    StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporaryFile, fermentationFile, StandardCopyOption.REPLACE_EXISTING);
+            }
+        } catch (IOException exception) {
+            System.err.println("[Tavern Mod] Could not save fermentation data: " + exception.getMessage());
+        }
+    }
+
+    private static void tickFermentation(MinecraftServer server) {
         Iterator<Map.Entry<BarrelKey, FermentationBatch>> iterator = BATCHES.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry<BarrelKey, FermentationBatch> entry = iterator.next();
@@ -159,6 +253,10 @@ public final class TavernBlocks {
                 key.level.playSound(null, key.pos, TavernSounds.BARREL_BUBBLE,
                     SoundSource.BLOCKS, 0.8F, 1.0F);
             }
+        }
+        if (++saveTickCounter >= 100) {
+            saveTickCounter = 0;
+            saveFermentation(server);
         }
     }
 
