@@ -1,6 +1,7 @@
 package ru.tavernmod;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -9,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,6 +35,9 @@ public final class TavernBlocks {
     }
 
     public static void initialize() {
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
+            entries.accept(FERMENTING_BARREL));
+
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             if (level.getBlockState(hit.getBlockPos()).is(FERMENTING_BARREL)) {
                 if (!level.isClientSide()) {
