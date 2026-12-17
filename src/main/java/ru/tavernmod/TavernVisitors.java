@@ -3,6 +3,7 @@ package ru.tavernmod;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.StairBlock;
@@ -30,6 +32,9 @@ import java.util.UUID;
 public final class TavernVisitors {
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
     private static final Map<SeatKey, UUID> SEAT_OWNERS = new HashMap<>();
+    private static final Item[] MENU = {ModItems.ALE, ModItems.CIDER, ModItems.MEAD, ModItems.STOUT,
+        ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE};
+    private static final int ORDER_PRICE = 3;
 
     private TavernVisitors() {}
 
@@ -73,6 +78,28 @@ public final class TavernVisitors {
                         })))
             )
         );
+
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (world.isClientSide() || !(entity instanceof Villager visitor)) return net.minecraft.world.InteractionResult.PASS;
+            Visit visit = VISITS.get(visitor.getUUID());
+            if (visit == null || !visit.seated || visit.served) return net.minecraft.world.InteractionResult.PASS;
+            ItemStack held = player.getItemInHand(hand);
+            if (!held.is(visit.order)) {
+                player.sendSystemMessage(Component.literal("Посетитель ждёт: " + itemName(visit.order) + "."));
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
+            held.shrink(1);
+            visit.served = true;
+            visit.servedAt = visit.age;
+            visitor.swing(hand, SwingAnimation.DEFAULT);
+            TavernEconomy.give(visit.owner, ORDER_PRICE);
+            player.sendSystemMessage(Component.literal("Заказ подан! Получено " + ORDER_PRICE + " тавернные монеты."));
+            ServerPlayer owner = visitor.getServer().getPlayerList().getPlayer(visit.owner);
+            if (owner != null && !owner.getUUID().equals(player.getUUID())) {
+                owner.sendSystemMessage(Component.literal("Посетитель оплатил заказ: +" + ORDER_PRICE + " монеты."));
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerLevel level : server.getAllLevels()) {
@@ -119,7 +146,7 @@ public final class TavernVisitors {
             visitor.setPose(Pose.STANDING);
 
             if (level.addFreshEntity(visitor)) {
-                VISITS.put(visitor.getUUID(), new Visit());
+                VISITS.put(visitor.getUUID(), new Visit(player.getUUID()));
                 spawned++;
             }
         }
@@ -175,7 +202,7 @@ public final class TavernVisitors {
 
         if (visit.seated) {
             visitor.setPose(Pose.SITTING);
-            if ((visit.age - visit.seatTime) % 60 == 0) {
+            if (visit.served && visit.age - visit.servedAt > 1200) {\n                releaseSeat(visitor.getUUID());\n                VISITS.remove(visitor.getUUID());\n                visitor.discard();\n                return;\n            }\n            if ((visit.age - visit.seatTime) % 60 == 0) {
                 visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
                 level.playSound(null, visitor.blockPosition(), TavernSounds.VISITOR_SIP,
                     SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
@@ -221,7 +248,7 @@ public final class TavernVisitors {
         return best;
     }
 
-    private static SeatKey seatKey(ServerLevel level, BlockPos pos) {
+    private static String itemName(Item item) {\n        return item.getName(new ItemStack(item)).getString();\n    }\n\n    private static SeatKey seatKey(ServerLevel level, BlockPos pos) {
         return new SeatKey(level.dimension().toString(), pos.immutable());
     }
 
