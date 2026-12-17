@@ -8,7 +8,8 @@ Tavern Mod 3.0 — Fabric-мод для Minecraft Java Edition 26.3 о созд�
 
 ### Уже реализовано
 - Предметы: тавернная монета, деревянная кружка, эль, сидр, медовуха и тавернное рагу.
-- Бочка для брожения: размещаемый блок с ванильной моделью бочки; при взаимодействии воспроизводится звук открытия.
+- Бочка для брожения: размещаемый блок с ванильной моделью бочки; при взаимодействии воспроизводится звук открытия. Бочка доступна во вкладке функциональных блоков творческого режима.
+- Предметы таверны добавлены в подходящие вкладки творческого режима: еда и напитки, ингредиенты.
 - Рецепт бочки: 6 дубовых досок и 2 железных слитка (расположить железо по центру верхнего и нижнего ряда, доски — по бокам во всех трёх рядах).
 - Звук посетителя, делающего глоток, и субтитры для звуков таверны.
 - `/tavern balance` — посмотреть баланс.
@@ -54,7 +55,8 @@ Tavern Mod 3.0 is a Fabric mod for Minecraft Java 26.3 about building and develo
 - `/tavern balance`, `/tavern pay <player> <amount>`, and operator-only `/tavern give <player> <amount>`.
 - Server-side balance persistence in `tavern-economy.properties` in the world save folder.
 - Press `O` to open the basic tavern menu.
-- Placeable fermentation barrel with a vanilla barrel model and an opening sound.
+- Placeable fermentation barrel with a vanilla barrel model and an opening sound; available in the Functional Blocks creative tab.
+- Tavern items are listed in the appropriate Food & Drinks and Ingredients creative tabs.
 - Barrel recipe: 6 oak planks and 2 iron ingots (iron in the center of the top and bottom rows, planks in the side slots of all three rows).
 - Visitor sipping sound and tavern sound subtitles.
 - Visitor prototype: visitors look for stair-block seats beside a solid table-like block, approach, sit, gesture with a mug and leave after roughly two minutes.
