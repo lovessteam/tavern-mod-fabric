@@ -5,5 +5,7 @@
   "item.tavern.tavern_stew": "Тавернное рагу",
   "item.tavern.tavern_coin": "Тавернная монета",
   "item.tavern.wooden_mug": "Деревянная кружка",
-  "command.tavern.balance": "Показать баланс таверны"
+  "command.tavern.balance": "Показать баланс таверны",
+  "key.tavern.open_menu": "Открыть меню таверны",
+  "category.tavern.controls": "Tavern Mod"
 }
