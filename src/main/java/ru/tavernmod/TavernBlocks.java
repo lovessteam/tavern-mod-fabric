@@ -127,6 +127,7 @@ public final class TavernBlocks {
                         pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, finishedDrink));
                 }
                 BATCHES.remove(key);
+                saveFermentation(serverLevel.getServer());
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
                     SoundSource.BLOCKS, 0.9F, 1.0F);
                 player.sendSystemMessage(Component.translatable("message.tavern.wine_ready"));
@@ -136,6 +137,7 @@ public final class TavernBlocks {
             if (held.is(ModItems.GRAPES) && held.getCount() >= 3) {
                 held.shrink(3);
                 BATCHES.put(key, new FermentationBatch(ModItems.RED_WINE, FERMENTATION_TICKS));
+                saveFermentation(serverLevel.getServer());
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
                     SoundSource.BLOCKS, 0.8F, 1.0F);
                 player.sendSystemMessage(Component.translatable("message.tavern.started_red_wine"));
@@ -144,6 +146,7 @@ public final class TavernBlocks {
             if (held.is(Items.GLOW_BERRIES) && held.getCount() >= 3) {
                 held.shrink(3);
                 BATCHES.put(key, new FermentationBatch(ModItems.BERRY_WINE, FERMENTATION_TICKS));
+                saveFermentation(serverLevel.getServer());
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
                     SoundSource.BLOCKS, 0.8F, 1.0F);
                 player.sendSystemMessage(Component.translatable("message.tavern.started_berry_wine"));
