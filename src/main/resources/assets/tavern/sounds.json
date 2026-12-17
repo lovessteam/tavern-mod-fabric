@@ -1,0 +1,26 @@
+{
+  "visitor_sip": {
+    "subtitle": "subtitles.tavern.visitor_sip",
+    "sounds": [
+      "minecraft:item/honey_bottle/drink"
+    ]
+  },
+  "barrel_open": {
+    "subtitle": "subtitles.tavern.barrel_open",
+    "sounds": [
+      "minecraft:block/barrel/open"
+    ]
+  },
+  "barrel_bubble": {
+    "subtitle": "subtitles.tavern.barrel_bubble",
+    "sounds": [
+      "minecraft:block/brewing_stand/brew"
+    ]
+  },
+  "barrel_pour": {
+    "subtitle": "subtitles.tavern.barrel_pour",
+    "sounds": [
+      "minecraft:item/bottle/empty"
+    ]
+  }
+}
