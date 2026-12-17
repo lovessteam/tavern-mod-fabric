@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "tavern:berry_wine",
+    "count": 1
+  }
+}
