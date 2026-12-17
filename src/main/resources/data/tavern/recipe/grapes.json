@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:wheat_seeds"
+  ],
+  "result": {
+    "id": "tavern:grapes",
+    "count": 1
+  }
+}
