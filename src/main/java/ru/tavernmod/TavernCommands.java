@@ -21,6 +21,16 @@ public final class TavernCommands {
                             () -> Component.literal("Твой баланс: " + balance + " таверн. монет."), false);
                         return 1;
                     }))
+                .then(Commands.literal("reputation")
+                    .executes(context -> {
+                        ServerPlayer player = context.getSource().getPlayerOrException();
+                        int reputation = TavernEconomy.reputation(player.getUUID());
+                        String level = TavernEconomy.reputationLevel(reputation);
+                        context.getSource().sendSuccess(
+                            () -> Component.literal("Репутация таверны: " + reputation
+                                + "/100. Уровень: " + level + "."), false);
+                        return 1;
+                    }))
                 .then(Commands.literal("pay")
                     .then(Commands.argument("игрок", EntityArgument.player())
                         .then(Commands.argument("сумма", IntegerArgumentType.integer(1))
