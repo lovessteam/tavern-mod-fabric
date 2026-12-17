@@ -13,6 +13,7 @@ public final class ModItems {
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
+    public static final Item GRAPES = register("grapes");
     public static final Item ALE = register("ale");
     public static final Item CIDER = register("cider");
     public static final Item MEAD = register("mead");
@@ -35,6 +36,7 @@ public final class ModItems {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
             entries.accept(WOODEN_MUG);
             entries.accept(ALCOHOL_BOTTLE);
+            entries.accept(GRAPES);
             entries.accept(ALE);
             entries.accept(CIDER);
             entries.accept(MEAD);
