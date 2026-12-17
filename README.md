@@ -107,11 +107,11 @@ The interface should resemble a familiar Minecraft inventory screen rather than 
 - `/tavern visitors clear` — remove mod-spawned visitors within 32 blocks.
 - `O` — open the tavern menu.
 
-Visitors are currently stationary NPC prototypes. They do not yet find tables automatically or play a full drinking animation. The menu is currently a visual shell; its tabs are not connected to recipes or orders yet.
+Visitors now look for a nearby stair-block seat next to a solid block, move toward it, sit, periodically swing their mug hand as a drinking gesture, and leave after roughly two minutes. If no suitable seat is found, they keep searching. Movement is currently simplified and does not include full obstacle-aware pathfinding. The menu is still a visual shell; its tabs are not connected to recipes or orders yet.
 
 ### Building
 
-Requires JDK 25 and Gradle 9.2.1:
+Requires JDK 25 and Gradle 9.8 or newer:
 
 ```bash
 gradle build
