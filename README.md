@@ -82,3 +82,10 @@ gradle build
 GitHub Actions builds on pushes and pull requests and uploads `tavern-1.0.0-fabric.jar` as an artifact. A GitHub Release is created when a `v*` tag is pushed.
 
 **Mod ID:** `tavern` · **Minecraft:** Java 26.3 · **Fabric Loader:** 0.20.1+ · **Java:** 25
+
+
+### Additional alcoholic drinks / Новые алкогольные напитки
+
+The creative inventory includes stout, lager, porter, red wine, berry wine, rum, whiskey, vodka, and cherry liqueur. These are currently registered item prototypes with localized names and basic vanilla-based item models; drinking effects, brewing recipes, and fermentation are not implemented yet.
+
+В творческом инвентаре доступны стаут, лагер, портер, красное и ягодное вино, ром, виски, водка и вишнёвый ликёр. Сейчас это зарегистрированные предметы-заготовки с локализованными названиями и базовыми моделями на основе ванильных текстур; эффекты употребления, рецепты и ферментация пока не реализованы.
