@@ -15,6 +15,15 @@ public final class ModItems {
     public static final Item ALE = register("ale");
     public static final Item CIDER = register("cider");
     public static final Item MEAD = register("mead");
+    public static final Item STOUT = register("stout");
+    public static final Item LAGER = register("lager");
+    public static final Item PORTER = register("porter");
+    public static final Item RED_WINE = register("red_wine");
+    public static final Item BERRY_WINE = register("berry_wine");
+    public static final Item RUM = register("rum");
+    public static final Item WHISKEY = register("whiskey");
+    public static final Item VODKA = register("vodka");
+    public static final Item CHERRY_LIQUEUR = register("cherry_liqueur");
     public static final Item TAVERN_STEW = register("tavern_stew");
 
     private ModItems() {
@@ -26,6 +35,15 @@ public final class ModItems {
             entries.accept(ALE);
             entries.accept(CIDER);
             entries.accept(MEAD);
+            entries.accept(STOUT);
+            entries.accept(LAGER);
+            entries.accept(PORTER);
+            entries.accept(RED_WINE);
+            entries.accept(BERRY_WINE);
+            entries.accept(RUM);
+            entries.accept(WHISKEY);
+            entries.accept(VODKA);
+            entries.accept(CHERRY_LIQUEUR);
             entries.accept(TAVERN_STEW);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
