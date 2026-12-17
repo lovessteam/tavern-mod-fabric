@@ -68,6 +68,22 @@ public final class TavernBlocks {
         ServerTickEvents.END_SERVER_TICK.register(server -> tickFermentation());
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
+            var heldStack = player.getItemInHand(hand);
+            if (heldStack.is(ModItems.GRAPES)
+                    && hit.getDirection() == net.minecraft.core.Direction.UP) {
+                BlockPos plantingPos = hit.getBlockPos().above();
+                if (level.getBlockState(plantingPos).canBeReplaced()
+                        && GRAPE_BUSH.defaultBlockState().canSurvive(level, plantingPos)) {
+                    if (!level.isClientSide()) {
+                        level.setBlock(plantingPos, GRAPE_BUSH.defaultBlockState(), 3);
+                        if (!player.getAbilities().instabuild) {
+                            heldStack.shrink(1);
+                        }
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            }
+
             if (!level.getBlockState(hit.getBlockPos()).is(FERMENTING_BARREL)) {
                 return InteractionResult.PASS;
             }
