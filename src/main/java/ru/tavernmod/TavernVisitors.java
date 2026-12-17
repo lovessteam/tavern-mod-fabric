@@ -36,7 +36,8 @@ public final class TavernVisitors {
     private static final Item[] MENU = {ModItems.ALE, ModItems.CIDER, ModItems.MEAD, ModItems.STOUT,
         ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE,
         ModItems.RUM, ModItems.WHISKEY, ModItems.VODKA, ModItems.CHERRY_LIQUEUR,
-        ModItems.JAGERMEISTER, ModItems.TAVERN_STEW};
+        ModItems.JAGERMEISTER, ModItems.TAVERN_STEW, ModItems.MEAT_PIE,
+        ModItems.BERRY_TART, ModItems.HONEY_BREAD};
     private static final int DRINK_ORDER_PRICE = 3;
     private static final int FOOD_ORDER_PRICE = 5;
 
@@ -248,7 +249,7 @@ public final class TavernVisitors {
                 visit.seated = true;
                 visit.seatTime = visit.age;
                 visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
-                boolean foodOrder = visit.order == ModItems.TAVERN_STEW;
+                boolean foodOrder = isFoodOrder(visit.order);
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
                 if (owner != null) owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
@@ -310,8 +311,15 @@ public final class TavernVisitors {
         return best;
     }
 
+    private static boolean isFoodOrder(Item item) {
+        return item == ModItems.TAVERN_STEW || item == ModItems.MEAT_PIE
+            || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD;
+    }
+
     private static int orderPrice(Item item) {
-        return item == ModItems.TAVERN_STEW ? FOOD_ORDER_PRICE : DRINK_ORDER_PRICE;
+        return item == ModItems.TAVERN_STEW || item == ModItems.MEAT_PIE
+            || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD
+            ? FOOD_ORDER_PRICE : DRINK_ORDER_PRICE;
     }
 
     private static String itemName(Item item) {
