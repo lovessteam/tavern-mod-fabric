@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:sugar_cane",
+    "minecraft:sugar_cane",
+    "minecraft:sugar_cane",
+    "minecraft:barrel"
+  ],
+  "result": {
+    "id": "tavern:rum",
+    "count": 1
+  }
+}
