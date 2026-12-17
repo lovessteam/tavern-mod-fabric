@@ -89,7 +89,7 @@ public final class TavernBlocks {
                 return InteractionResult.SUCCESS;
             }
 
-            if (held.is(Items.SWEET_BERRIES) && held.getCount() >= 3) {
+            if (held.is(ModItems.GRAPES) && held.getCount() >= 3) {
                 held.shrink(3);
                 BATCHES.put(key, new FermentationBatch(ModItems.RED_WINE, FERMENTATION_TICKS));
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
