@@ -93,7 +93,9 @@ public final class TavernVisitors {
             visit.servedAt = visit.age;
             visitor.swing(hand, SwingAnimation.DEFAULT);
             TavernEconomy.give(visit.owner, ORDER_PRICE);
-            player.sendSystemMessage(Component.literal("Заказ подан! Получено " + ORDER_PRICE + " тавернные монеты."));
+            int reputation = TavernEconomy.addReputation(visit.owner, 1);
+            player.sendSystemMessage(Component.literal("Заказ подан! Получено " + ORDER_PRICE
+                + " тавернные монеты. Репутация таверны: " + reputation + "/100."));
             ServerPlayer owner = ((ServerLevel) world).getServer().getPlayerList().getPlayer(visit.owner);
             if (owner != null && !owner.getUUID().equals(player.getUUID())) {
                 owner.sendSystemMessage(Component.literal("Посетитель оплатил заказ: +" + ORDER_PRICE + " монеты."));
