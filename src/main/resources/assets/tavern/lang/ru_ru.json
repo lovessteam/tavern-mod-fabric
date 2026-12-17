@@ -1,8 +1,9 @@
 {
   "item.tavern.ale": "Эль",
   "item.tavern.cider": "Сидр",
-  "item.tavern.stew": "Тушёное мясо",
-  "item.tavern.bread": "Хлеб",
+  "item.tavern.mead": "Медовуха",
+  "item.tavern.tavern_stew": "Тавернное рагу",
   "item.tavern.tavern_coin": "Тавернная монета",
-  "item.tavern.wooden_mug": "Деревянная кружка"
+  "item.tavern.wooden_mug": "Деревянная кружка",
+  "command.tavern.balance": "Показать баланс таверны"
 }
