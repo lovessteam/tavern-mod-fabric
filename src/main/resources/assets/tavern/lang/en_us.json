@@ -30,5 +30,6 @@
   "message.tavern.started_red_wine": "Red wine fermentation started. Wait 2 minutes.",
   "message.tavern.started_berry_wine": "Berry wine fermentation started. Wait 2 minutes.",
   "message.tavern.barrel_instructions": "Put 3 grapes into the barrel for red wine, or 3 glow berries for berry wine.",
-  "item.tavern.grapes": "Grapes"
+  "item.tavern.grapes": "Grapes",
+  "block.tavern.grape_bush": "Grape Bush"
 }
