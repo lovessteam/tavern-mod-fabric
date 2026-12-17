@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:cooked_beef",
+    "minecraft:wheat",
+    "minecraft:egg",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "tavern:meat_pie",
+    "count": 1
+  }
+}
