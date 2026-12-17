@@ -68,24 +68,25 @@ public final class TavernBlocks {
 
             if (batch != null) {
                 if (!batch.ready) {
-                    player.displayClientMessage(Component.translatable("message.tavern.fermenting",
-                        Math.max(1, (batch.ticksRemaining + 1199) / 1200)), true);
+                    player.sendSystemMessage(Component.translatable("message.tavern.fermenting",
+                        Math.max(1, (batch.ticksRemaining + 1199) / 1200)));
                     return InteractionResult.SUCCESS;
                 }
                 if (!held.is(ModItems.ALCOHOL_BOTTLE)) {
-                    player.displayClientMessage(Component.translatable("message.tavern.need_bottle"), true);
+                    player.sendSystemMessage(Component.translatable("message.tavern.need_bottle"));
                     return InteractionResult.SUCCESS;
                 }
 
                 held.shrink(1);
                 var finishedDrink = new net.minecraft.world.item.ItemStack(batch.result);
                 if (!player.addItem(finishedDrink)) {
-                    player.drop(finishedDrink, false);
+                    serverLevel.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(serverLevel,
+                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, finishedDrink));
                 }
                 BATCHES.remove(key);
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
                     SoundSource.BLOCKS, 0.9F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.tavern.wine_ready"), true);
+                player.sendSystemMessage(Component.translatable("message.tavern.wine_ready"));
                 return InteractionResult.SUCCESS;
             }
 
@@ -94,7 +95,7 @@ public final class TavernBlocks {
                 BATCHES.put(key, new FermentationBatch(ModItems.RED_WINE, FERMENTATION_TICKS));
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
                     SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.tavern.started_red_wine"), true);
+                player.sendSystemMessage(Component.translatable("message.tavern.started_red_wine"));
                 return InteractionResult.SUCCESS;
             }
             if (held.is(Items.GLOW_BERRIES) && held.getCount() >= 3) {
@@ -102,11 +103,11 @@ public final class TavernBlocks {
                 BATCHES.put(key, new FermentationBatch(ModItems.BERRY_WINE, FERMENTATION_TICKS));
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
                     SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.displayClientMessage(Component.translatable("message.tavern.started_berry_wine"), true);
+                player.sendSystemMessage(Component.translatable("message.tavern.started_berry_wine"));
                 return InteractionResult.SUCCESS;
             }
 
-            player.displayClientMessage(Component.translatable("message.tavern.barrel_instructions"), true);
+            player.sendSystemMessage(Component.translatable("message.tavern.barrel_instructions"));
             return InteractionResult.SUCCESS;
         });
     }
