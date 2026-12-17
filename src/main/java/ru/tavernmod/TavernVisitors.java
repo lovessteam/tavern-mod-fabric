@@ -29,6 +29,7 @@ import java.util.UUID;
 
 public final class TavernVisitors {
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
+    private static final Map<SeatKey, UUID> SEAT_OWNERS = new HashMap<>();
 
     private TavernVisitors() {}
 
@@ -60,6 +61,7 @@ public final class TavernVisitors {
                                 villager -> VISITS.containsKey(villager.getUUID())
                             );
                             visitors.forEach(visitor -> {
+                                releaseSeat(visitor.getUUID());
                                 VISITS.remove(visitor.getUUID());
                                 visitor.discard();
                             });
@@ -128,13 +130,23 @@ public final class TavernVisitors {
     private static void updateVisitor(Villager visitor, Visit visit, ServerLevel level) {
         visit.age++;
         if (visit.age > 7200) {
+            releaseSeat(visitor.getUUID());
             VISITS.remove(visitor.getUUID());
             visitor.discard();
             return;
         }
 
         if (visit.seat == null && visit.age % 40 == 0) {
-            visit.seat = findSeat(level, visitor.blockPosition(), 12);
+            visit.seat = findSeat(level, visitor.blockPosition(), 12, visitor.getUUID());
+            if (visit.seat != null) {
+                SEAT_OWNERS.put(seatKey(level, visit.seat), visitor.getUUID());
+            }
+        }
+
+        if (visit.seat != null && (!level.getBlockState(visit.seat).getBlock().getClass().equals(StairBlock.class)
+            || !level.getBlockState(visit.seat.above()).isAir())) {
+            releaseSeat(visitor.getUUID());
+            visit.seat = null;
         }
 
         if (visit.seat != null && !visit.seated) {
@@ -168,13 +180,14 @@ public final class TavernVisitors {
                     SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
             }
             if (visit.age - visit.seatTime > 2400) {
+                releaseSeat(visitor.getUUID());
                 VISITS.remove(visitor.getUUID());
                 visitor.discard();
             }
         }
     }
 
-    private static BlockPos findSeat(ServerLevel level, BlockPos center, int radius) {
+    private static BlockPos findSeat(ServerLevel level, BlockPos center, int radius, UUID visitorId) {
         BlockPos best = null;
         double bestDistance = Double.MAX_VALUE;
 
@@ -195,6 +208,9 @@ public final class TavernVisitors {
             }
             if (!hasTable) continue;
 
+            UUID owner = SEAT_OWNERS.get(seatKey(level, pos));
+            if (owner != null && !owner.equals(visitorId)) continue;
+
             double distance = pos.distSqr(center);
             if (distance < bestDistance) {
                 best = pos.immutable();
@@ -203,6 +219,16 @@ public final class TavernVisitors {
         }
         return best;
     }
+
+    private static SeatKey seatKey(ServerLevel level, BlockPos pos) {
+        return new SeatKey(level.dimension().toString(), pos.immutable());
+    }
+
+    private static void releaseSeat(UUID visitorId) {
+        SEAT_OWNERS.entrySet().removeIf(entry -> entry.getValue().equals(visitorId));
+    }
+
+    private record SeatKey(String dimension, BlockPos pos) {}
 
     private static final class Visit {
         private int age;
