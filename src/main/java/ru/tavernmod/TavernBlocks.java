@@ -1,23 +1,35 @@
 package ru.tavernmod;
 
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.sounds.SoundSource;
 
 public final class TavernBlocks {
+    private static final int FERMENTATION_TICKS = 20 * 60 * 2;
+    private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
+
     public static final Block FERMENTING_BARREL = registerBarrel();
 
     private TavernBlocks() {}
@@ -38,14 +50,96 @@ public final class TavernBlocks {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries ->
             entries.accept(FERMENTING_BARREL));
 
+        ServerTickEvents.END_SERVER_TICK.register(server -> tickFermentation());
+
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
-            if (level.getBlockState(hit.getBlockPos()).is(FERMENTING_BARREL)) {
-                if (!level.isClientSide()) {
-                    level.playSound(null, hit.getBlockPos(), TavernSounds.BARREL_OPEN,
-                        SoundSource.BLOCKS, 0.8F, 0.95F + level.getRandom().nextFloat() * 0.1F);
-                }
+            if (!level.getBlockState(hit.getBlockPos()).is(FERMENTING_BARREL)) {
+                return InteractionResult.PASS;
             }
-            return InteractionResult.PASS;
+            if (level.isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
+
+            ServerLevel serverLevel = (ServerLevel) level;
+            BlockPos pos = hit.getBlockPos().immutable();
+            BarrelKey key = new BarrelKey(serverLevel, pos);
+            var held = player.getItemInHand(hand);
+            FermentationBatch batch = BATCHES.get(key);
+
+            if (batch != null) {
+                if (!batch.ready) {
+                    player.displayClientMessage(Component.translatable("message.tavern.fermenting",
+                        Math.max(1, (batch.ticksRemaining + 1199) / 1200)), true);
+                    return InteractionResult.SUCCESS;
+                }
+                if (!held.is(ModItems.ALCOHOL_BOTTLE)) {
+                    player.displayClientMessage(Component.translatable("message.tavern.need_bottle"), true);
+                    return InteractionResult.SUCCESS;
+                }
+
+                held.shrink(1);
+                var finishedDrink = new net.minecraft.world.item.ItemStack(batch.result);
+                if (!player.addItem(finishedDrink)) {
+                    player.drop(finishedDrink, false);
+                }
+                BATCHES.remove(key);
+                serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
+                    SoundSource.BLOCKS, 0.9F, 1.0F);
+                player.displayClientMessage(Component.translatable("message.tavern.wine_ready"), true);
+                return InteractionResult.SUCCESS;
+            }
+
+            if (held.is(Items.SWEET_BERRIES) && held.getCount() >= 3) {
+                held.shrink(3);
+                BATCHES.put(key, new FermentationBatch(ModItems.RED_WINE, FERMENTATION_TICKS));
+                serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
+                    SoundSource.BLOCKS, 0.8F, 1.0F);
+                player.displayClientMessage(Component.translatable("message.tavern.started_red_wine"), true);
+                return InteractionResult.SUCCESS;
+            }
+            if (held.is(Items.GLOW_BERRIES) && held.getCount() >= 3) {
+                held.shrink(3);
+                BATCHES.put(key, new FermentationBatch(ModItems.BERRY_WINE, FERMENTATION_TICKS));
+                serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
+                    SoundSource.BLOCKS, 0.8F, 1.0F);
+                player.displayClientMessage(Component.translatable("message.tavern.started_berry_wine"), true);
+                return InteractionResult.SUCCESS;
+            }
+
+            player.displayClientMessage(Component.translatable("message.tavern.barrel_instructions"), true);
+            return InteractionResult.SUCCESS;
         });
+    }
+
+    private static void tickFermentation() {
+        Iterator<Map.Entry<BarrelKey, FermentationBatch>> iterator = BATCHES.entrySet().iterator();
+        while (iterator.hasNext()) {
+            Map.Entry<BarrelKey, FermentationBatch> entry = iterator.next();
+            BarrelKey key = entry.getKey();
+            FermentationBatch batch = entry.getValue();
+
+            if (!key.level.getBlockState(key.pos).is(FERMENTING_BARREL)) {
+                iterator.remove();
+                continue;
+            }
+            if (!batch.ready && --batch.ticksRemaining <= 0) {
+                batch.ready = true;
+                key.level.playSound(null, key.pos, TavernSounds.BARREL_BUBBLE,
+                    SoundSource.BLOCKS, 0.8F, 1.0F);
+            }
+        }
+    }
+
+    private record BarrelKey(ServerLevel level, BlockPos pos) {}
+
+    private static final class FermentationBatch {
+        private final Item result;
+        private int ticksRemaining;
+        private boolean ready;
+
+        private FermentationBatch(Item result, int ticksRemaining) {
+            this.result = result;
+            this.ticksRemaining = ticksRemaining;
+        }
     }
 }
