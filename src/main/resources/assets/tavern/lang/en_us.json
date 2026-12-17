@@ -12,5 +12,14 @@
   "subtitles.tavern.barrel_open": "Barrel opens",
   "subtitles.tavern.barrel_bubble": "Drink bubbles in barrel",
   "subtitles.tavern.barrel_pour": "Drink is poured",
-  "block.tavern.fermenting_barrel": "Fermentation Barrel"
+  "block.tavern.fermenting_barrel": "Fermentation Barrel",
+  "item.tavern.stout": "Stout",
+  "item.tavern.lager": "Lager",
+  "item.tavern.porter": "Porter",
+  "item.tavern.red_wine": "Red Wine",
+  "item.tavern.berry_wine": "Berry Wine",
+  "item.tavern.rum": "Rum",
+  "item.tavern.whiskey": "Whiskey",
+  "item.tavern.vodka": "Vodka",
+  "item.tavern.cherry_liqueur": "Cherry Liqueur"
 }
