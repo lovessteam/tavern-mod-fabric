@@ -2,25 +2,25 @@
   "visitor_sip": {
     "subtitle": "subtitles.tavern.visitor_sip",
     "sounds": [
-      "minecraft:item/honey_bottle/drink"
+      { "name": "minecraft:item.honey_bottle.drink", "type": "event" }
     ]
   },
   "barrel_open": {
     "subtitle": "subtitles.tavern.barrel_open",
     "sounds": [
-      "minecraft:block/barrel/open"
+      { "name": "minecraft:block.barrel.open", "type": "event" }
     ]
   },
   "barrel_bubble": {
     "subtitle": "subtitles.tavern.barrel_bubble",
     "sounds": [
-      "minecraft:block/brewing_stand/brew"
+      { "name": "minecraft:block.brewing_stand.brew", "type": "event" }
     ]
   },
   "barrel_pour": {
     "subtitle": "subtitles.tavern.barrel_pour",
     "sounds": [
-      "minecraft:item/bottle/empty"
+      { "name": "minecraft:item.bottle.empty", "type": "event" }
     ]
   }
 }
