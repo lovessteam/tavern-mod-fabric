@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:honey_bottle",
+    "minecraft:nether_wart",
+    "minecraft:sweet_berries",
+    "minecraft:glow_berries"
+  ],
+  "result": {
+    "id": "tavern:jagermeister",
+    "count": 1
+  }
+}
