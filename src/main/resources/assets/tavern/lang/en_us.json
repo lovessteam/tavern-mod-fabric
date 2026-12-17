@@ -1,8 +1,9 @@
 {
   "item.tavern.ale": "Ale",
   "item.tavern.cider": "Cider",
-  "item.tavern.stew": "Stew",
-  "item.tavern.bread": "Bread",
+  "item.tavern.mead": "Mead",
+  "item.tavern.tavern_stew": "Tavern Stew",
   "item.tavern.tavern_coin": "Tavern Coin",
-  "item.tavern.wooden_mug": "Wooden Mug"
+  "item.tavern.wooden_mug": "Wooden Mug",
+  "command.tavern.balance": "Show tavern balance"
 }
