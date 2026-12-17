@@ -8,6 +8,9 @@ Tavern Mod 3.0 — Fabric-мод для Minecraft Java Edition 26.3 о созд�
 
 ### Уже реализовано
 - Предметы: тавернная монета, деревянная кружка, эль, сидр, медовуха и тавернное рагу.
+- Бочка для брожения: размещаемый блок с ванильной моделью бочки; при взаимодействии воспроизводится звук открытия.
+- Рецепт бочки: 6 дубовых досок и 2 железных слитка (расположить железо по центру верхнего и нижнего ряда, доски — по бокам во всех трёх рядах).
+- Звук посетителя, делающего глоток, и субтитры для звуков таверны.
 - `/tavern balance` — посмотреть баланс.
 - `/tavern pay <игрок> <сумма>` — перевести монеты другому игроку.
 - `/tavern give <игрок> <сумма>` — выдать монеты (оператор).
@@ -23,7 +26,7 @@ Tavern Mod 3.0 — Fabric-мод для Minecraft Java Edition 26.3 о созд�
 ### Что пока не готово
 - Меню — каркас с вкладками «Напитки», «Еда» и «Гости», пока без рецептов, заказов и торговли.
 - Посетители — ранний прототип: поиск места основан на простой проверке блоков, движение без полноценного pathfinding; требуется проверка в игре.
-- Напитки и еда зарегистрированы как предметы, но приготовление, брожение и употребление ещё не реализованы.
+- Напитки и еда зарегистрированы как предметы, но приготовление, брожение в бочке и употребление ещё не реализованы.
 - Системы работников не будет: развитие строится вокруг посетителей, таверны, торговли и заказов.
 
 ### План развития
@@ -51,13 +54,16 @@ Tavern Mod 3.0 is a Fabric mod for Minecraft Java 26.3 about building and develo
 - `/tavern balance`, `/tavern pay <player> <amount>`, and operator-only `/tavern give <player> <amount>`.
 - Server-side balance persistence in `tavern-economy.properties` in the world save folder.
 - Press `O` to open the basic tavern menu.
+- Placeable fermentation barrel with a vanilla barrel model and an opening sound.
+- Barrel recipe: 6 oak planks and 2 iron ingots (iron in the center of the top and bottom rows, planks in the side slots of all three rows).
+- Visitor sipping sound and tavern sound subtitles.
 - Visitor prototype: visitors look for stair-block seats beside a solid table-like block, approach, sit, gesture with a mug and leave after roughly two minutes.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear` (within roughly 32 blocks).
 
 ### Not implemented yet
 - The menu is a shell; recipes, orders and trading are not connected.
 - Visitor movement uses simple positioning rather than full pathfinding and still needs in-game testing.
-- Food/drink crafting, fermentation and consumption are not implemented.
+- Food/drink crafting, actual barrel fermentation and consumption are not implemented.
 - There will be no hireable staff system; development focuses on visitors and tavern management.
 
 ### Roadmap
