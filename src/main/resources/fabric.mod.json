@@ -8,6 +8,9 @@
   "entrypoints": {
     "main": [
       "ru.tavernmod.TavernMod"
+    ],
+    "client": [
+      "ru.tavernmod.TavernClient"
     ]
   },
   "depends": {
