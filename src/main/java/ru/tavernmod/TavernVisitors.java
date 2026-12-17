@@ -16,6 +16,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.InteractionHand;
@@ -108,7 +109,6 @@ public final class TavernVisitors {
 
             visitor.setPos(x + 0.5, feet.getY(), z + 0.5);
             visitor.setNoAi(true);
-            visitor.setInvulnerable(true);
             visitor.setPersistenceRequired();
             visitor.setCustomName(Component.literal("Посетитель"));
             visitor.setCustomNameVisible(false);
@@ -162,7 +162,7 @@ public final class TavernVisitors {
         if (visit.seated) {
             visitor.setPose(Pose.SITTING);
             if ((visit.age - visit.seatTime) % 60 == 0) {
-                visitor.swing(InteractionHand.MAIN_HAND, true);
+                visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
             }
             if (visit.age - visit.seatTime > 2400) {
                 VISITS.remove(visitor.getUUID());
