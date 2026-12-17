@@ -7,5 +7,9 @@
   "item.tavern.wooden_mug": "Деревянная кружка",
   "command.tavern.balance": "Показать баланс таверны",
   "key.tavern.open_menu": "Открыть меню таверны",
-  "key.category.tavern.controls": "Мод «Таверна»"
+  "key.category.tavern.controls": "Мод «Таверна»",
+  "subtitles.tavern.visitor_sip": "Посетитель делает глоток",
+  "subtitles.tavern.barrel_open": "Открывается бочка",
+  "subtitles.tavern.barrel_bubble": "В бочке булькает напиток",
+  "subtitles.tavern.barrel_pour": "Напиток наливают"
 }
