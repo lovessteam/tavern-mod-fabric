@@ -23,5 +23,11 @@
   "item.tavern.vodka": "Vodka",
   "item.tavern.cherry_liqueur": "Cherry Liqueur",
   "item.tavern.jagermeister": "Jägermeister",
-  "item.tavern.alcohol_bottle": "Alcohol Bottle"
+  "item.tavern.alcohol_bottle": "Alcohol Bottle",
+  "message.tavern.fermenting": "Fermentation is underway. About %s min remaining.",
+  "message.tavern.need_bottle": "The drink is ready. Hold an alcohol bottle to collect it.",
+  "message.tavern.wine_ready": "Wine bottled successfully!",
+  "message.tavern.started_red_wine": "Red wine fermentation started. Wait 2 minutes.",
+  "message.tavern.started_berry_wine": "Berry wine fermentation started. Wait 2 minutes.",
+  "message.tavern.barrel_instructions": "Put 3 sweet berries or 3 glow berries into the barrel to start fermentation."
 }
