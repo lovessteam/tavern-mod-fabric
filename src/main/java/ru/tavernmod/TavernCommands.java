@@ -40,7 +40,7 @@ public final class TavernCommands {
                                     "Ты получил " + amount + " таверн. монет от "
                                         + sender.getName().getString() + "."));
                                 return 1;
-                            })))))
+                            }))))
                 .then(Commands.literal("give")
                     .requires(source -> source.hasPermission(2))
                     .then(Commands.argument("игрок", EntityArgument.player())
