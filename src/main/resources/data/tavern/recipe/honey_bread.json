@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:bread",
+    "minecraft:honeycomb"
+  ],
+  "result": {
+    "id": "tavern:honey_bread",
+    "count": 1
+  }
+}
