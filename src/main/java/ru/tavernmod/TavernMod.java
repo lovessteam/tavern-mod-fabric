@@ -8,5 +8,6 @@ public final class TavernMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.initialize();
+        TavernCommands.register();
     }
 }
