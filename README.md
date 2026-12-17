@@ -6,36 +6,35 @@
 
 ## Русский
 
-Tavern Mod 3.0 — мод для Minecraft Java на Fabric, посвящённый созданию и развитию собственной таверны. Проект рассчитан на одиночную игру и совместную игру на сервере.
+Tavern Mod 3.0 — мод для Minecraft Java на Fabric о создании и развитии собственной таверны. Проект рассчитан на одиночную игру и совместные серверы.
 
-### Что уже есть в прототипе
+### Реализовано в текущем прототипе
 
 - Регистрация предметов: тавернная монета, деревянная кружка, эль, сидр, медовуха и тавернное рагу.
-- Команда `/tavern balance` — показывает баланс игрока.
-- Команда `/tavern pay <игрок> <сумма>` — переводит монеты другому игроку.
-- Команда `/tavern give <игрок> <сумма>` — выдаёт монеты; доступна операторам сервера.
-- Экономические команды выполняются на стороне сервера.
+- `/tavern balance` — показывает баланс игрока.
+- `/tavern pay <игрок> <сумма>` — переводит монеты другому игроку.
+- `/tavern give <игрок> <сумма>` — выдаёт монеты; команда доступна операторам.
+- Балансы хранятся в файле `tavern-economy.properties` в папке сохранения мира, загружаются при запуске сервера и сохраняются после изменений и при остановке.
+- Экономические операции выполняются на серверной стороне; клиент не задаёт себе баланс.
 
-### Важно: ограничения текущей версии
+### Пока не реализовано
 
-Это ранний прототип, а не законченный мод. Балансы пока хранятся только в памяти сервера и сбрасываются после его перезапуска. Не используйте эту версию для постоянной экономики на действующем сервере.
-
-Пока не реализованы:
-- сохранение балансов в мире и журнал транзакций;
-- интерфейс таверны и торговля через GUI;
-- бочка для брожения и рецепты напитков;
-- заказы, персонал, посетители и NPC;
-- репутация таверны и полноценная система развития.
+- Бочка для брожения как полноценный блок с моделью, текстурой и GUI.
+- Рецепты напитков и система времени/стадий ферментации.
+- Интерфейс таверны, торговля и доска заказов.
+- Персонал, посетители и NPC.
+- Репутация таверны, найм и развитие заведения.
+- История транзакций и административная настройка экономики.
 
 ### Сборка
 
-Требуется JDK 25 и совместимая с указанной версией Fabric Loom версия Gradle.
+Требуется JDK 25 и Gradle 9.2.1:
 
 ```bash
 gradle build
 ```
 
-Скрипты Gradle Wrapper и файл wrapper JAR пока не добавлены. Можно использовать установленный Gradle подходящей версии.
+GitHub Actions автоматически запускает сборку при push и pull request. Успешная сборка ещё не подтверждена до завершения CI.
 
 ### Технологии
 
@@ -48,36 +47,35 @@ gradle build
 
 ## English
 
-Tavern Mod 3.0 is a Fabric mod for Minecraft Java focused on building and running your own tavern. The project is intended for both single-player and multiplayer servers.
+Tavern Mod 3.0 is a Fabric mod for Minecraft Java about building and running your own tavern. It is intended for both single-player and multiplayer servers.
 
-### Currently implemented
+### Implemented in the current prototype
 
 - Registers tavern-themed items: tavern coin, wooden mug, ale, cider, mead and tavern stew.
 - `/tavern balance` — displays a player's balance.
 - `/tavern pay <player> <amount>` — transfers coins to another player.
 - `/tavern give <player> <amount>` — grants coins; available to server operators.
-- Economy commands are executed server-side.
+- Balances are stored in `tavern-economy.properties` in the world save directory, loaded when the server starts, and saved after changes and during shutdown.
+- Economy operations run server-side; clients cannot set their own balance.
 
-### Important: current limitations
+### Not implemented yet
 
-This is an early prototype, not a finished mod. Wallet balances are currently stored only in server memory and reset when the server restarts. Do not use this version for a persistent economy on a live server.
-
-Not implemented yet:
-- world-save persistence and transaction history;
-- tavern interface and GUI-based trading;
-- fermentation barrel and drink recipes;
-- orders, staff, visitors and NPCs;
-- tavern reputation and a complete progression system.
+- A complete fermentation barrel block with model, texture and GUI.
+- Drink recipes and timed fermentation stages.
+- Tavern interface, trading and an order board.
+- Staff, visitors and NPCs.
+- Tavern reputation, hiring and business progression.
+- Transaction history and economy administration settings.
 
 ### Building
 
-Requires JDK 25 and a Gradle version compatible with the configured Fabric Loom release.
+Requires JDK 25 and Gradle 9.2.1:
 
 ```bash
 gradle build
 ```
 
-The Gradle Wrapper scripts and wrapper JAR have not been added yet. You can use a compatible Gradle installation.
+GitHub Actions runs the build on pushes and pull requests. A successful build has not yet been confirmed until CI finishes.
 
 ### Technologies
 
