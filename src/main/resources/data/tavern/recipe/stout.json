@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:cocoa_beans",
+    "minecraft:charcoal"
+  ],
+  "result": {
+    "id": "tavern:stout",
+    "count": 1
+  }
+}
