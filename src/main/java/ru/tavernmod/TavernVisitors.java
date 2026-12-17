@@ -143,10 +143,11 @@ public final class TavernVisitors {
             }
         }
 
-        if (visit.seat != null && (!level.getBlockState(visit.seat).getBlock().getClass().equals(StairBlock.class)
+        if (visit.seat != null && (!(level.getBlockState(visit.seat).getBlock() instanceof StairBlock)
             || !level.getBlockState(visit.seat.above()).isAir())) {
             releaseSeat(visitor.getUUID());
             visit.seat = null;
+            visit.seated = false;
         }
 
         if (visit.seat != null && !visit.seated) {
