@@ -24,6 +24,7 @@ public final class ModItems {
     public static final Item WHISKEY = register("whiskey");
     public static final Item VODKA = register("vodka");
     public static final Item CHERRY_LIQUEUR = register("cherry_liqueur");
+    public static final Item JAGERMEISTER = register("jagermeister");
     public static final Item TAVERN_STEW = register("tavern_stew");
 
     private ModItems() {
@@ -44,6 +45,7 @@ public final class ModItems {
             entries.accept(WHISKEY);
             entries.accept(VODKA);
             entries.accept(CHERRY_LIQUEUR);
+            entries.accept(JAGERMEISTER);
             entries.accept(TAVERN_STEW);
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
