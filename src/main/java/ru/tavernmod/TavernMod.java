@@ -10,6 +10,7 @@ public final class TavernMod implements ModInitializer {
     public void onInitialize() {
         ModItems.initialize();
         TavernCommands.register();
+        TavernVisitors.register();
         ServerLifecycleEvents.SERVER_STARTED.register(TavernEconomy::load);
         ServerLifecycleEvents.SERVER_STOPPING.register(TavernEconomy::save);
     }
