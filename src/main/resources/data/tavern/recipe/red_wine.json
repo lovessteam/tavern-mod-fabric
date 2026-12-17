@@ -5,7 +5,8 @@
     "minecraft:sweet_berries",
     "minecraft:sweet_berries",
     "minecraft:sweet_berries",
-    "minecraft:sugar"
+    "minecraft:fermented_spider_eye",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "tavern:red_wine",
