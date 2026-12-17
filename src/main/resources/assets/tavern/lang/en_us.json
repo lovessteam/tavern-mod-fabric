@@ -11,5 +11,6 @@
   "subtitles.tavern.visitor_sip": "Visitor takes a sip",
   "subtitles.tavern.barrel_open": "Barrel opens",
   "subtitles.tavern.barrel_bubble": "Drink bubbles in barrel",
-  "subtitles.tavern.barrel_pour": "Drink is poured"
+  "subtitles.tavern.barrel_pour": "Drink is poured",
+  "block.tavern.fermenting_barrel": "Fermentation Barrel"
 }
