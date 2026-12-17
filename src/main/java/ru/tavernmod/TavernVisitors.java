@@ -197,12 +197,21 @@ public final class TavernVisitors {
                 visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
                 visit.seated = true;
                 visit.seatTime = visit.age;
+                visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
+                ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                if (owner != null) owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order) + ". Поднеси напиток посетителю с кружкой."));
             }
         }
 
         if (visit.seated) {
             visitor.setPose(Pose.SITTING);
-            if (visit.served && visit.age - visit.servedAt > 1200) {\n                releaseSeat(visitor.getUUID());\n                VISITS.remove(visitor.getUUID());\n                visitor.discard();\n                return;\n            }\n            if ((visit.age - visit.seatTime) % 60 == 0) {
+            if (visit.served && visit.age - visit.servedAt > 1200) {
+                releaseSeat(visitor.getUUID());
+                VISITS.remove(visitor.getUUID());
+                visitor.discard();
+                return;
+            }
+            if ((visit.age - visit.seatTime) % 60 == 0) {
                 visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
                 level.playSound(null, visitor.blockPosition(), TavernSounds.VISITOR_SIP,
                     SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
@@ -248,7 +257,11 @@ public final class TavernVisitors {
         return best;
     }
 
-    private static String itemName(Item item) {\n        return item.getName(new ItemStack(item)).getString();\n    }\n\n    private static SeatKey seatKey(ServerLevel level, BlockPos pos) {
+    private static String itemName(Item item) {
+        return item.getName(new ItemStack(item)).getString();
+    }
+
+    private static SeatKey seatKey(ServerLevel level, BlockPos pos) {
         return new SeatKey(level.dimension().toString(), pos.immutable());
     }
 
@@ -259,9 +272,17 @@ public final class TavernVisitors {
     private record SeatKey(String dimension, BlockPos pos) {}
 
     private static final class Visit {
+        private final UUID owner;
+        private Item order;
+        private boolean served;
+        private int servedAt;
         private int age;
         private BlockPos seat;
         private boolean seated;
         private int seatTime;
+
+        private Visit(UUID owner) {
+            this.owner = owner;
+        }
     }
 }
