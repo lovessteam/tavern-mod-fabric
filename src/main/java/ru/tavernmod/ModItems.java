@@ -7,27 +7,28 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.Registry;
 
 public final class ModItems {
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
-    public static final Item GRAPES = register("grapes");
-    public static final Item ALE = register("ale");
-    public static final Item CIDER = register("cider");
-    public static final Item MEAD = register("mead");
-    public static final Item STOUT = register("stout");
-    public static final Item LAGER = register("lager");
-    public static final Item PORTER = register("porter");
-    public static final Item RED_WINE = register("red_wine");
-    public static final Item BERRY_WINE = register("berry_wine");
-    public static final Item RUM = register("rum");
-    public static final Item WHISKEY = register("whiskey");
-    public static final Item VODKA = register("vodka");
-    public static final Item CHERRY_LIQUEUR = register("cherry_liqueur");
-    public static final Item JAGERMEISTER = register("jagermeister");
-    public static final Item TAVERN_STEW = register("tavern_stew");
+    public static final Item GRAPES = registerFood("grapes", 2, 0.3F, false);
+    public static final Item ALE = registerFood("ale", 1, 0.2F, true);
+    public static final Item CIDER = registerFood("cider", 2, 0.3F, true);
+    public static final Item MEAD = registerFood("mead", 2, 0.4F, true);
+    public static final Item STOUT = registerFood("stout", 2, 0.4F, true);
+    public static final Item LAGER = registerFood("lager", 2, 0.3F, true);
+    public static final Item PORTER = registerFood("porter", 2, 0.4F, true);
+    public static final Item RED_WINE = registerFood("red_wine", 1, 0.2F, true);
+    public static final Item BERRY_WINE = registerFood("berry_wine", 2, 0.3F, true);
+    public static final Item RUM = registerFood("rum", 1, 0.1F, true);
+    public static final Item WHISKEY = registerFood("whiskey", 1, 0.1F, true);
+    public static final Item VODKA = registerFood("vodka", 1, 0.1F, true);
+    public static final Item CHERRY_LIQUEUR = registerFood("cherry_liqueur", 2, 0.2F, true);
+    public static final Item JAGERMEISTER = registerFood("jagermeister", 1, 0.1F, true);
+    public static final Item TAVERN_STEW = registerFood("tavern_stew", 8, 0.8F, false);
 
     private ModItems() {
     }
@@ -54,6 +55,17 @@ public final class ModItems {
         });
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
             entries.accept(TAVERN_COIN));
+    }
+
+    private static Item registerFood(String path, int nutrition, float saturation, boolean alwaysEdible) {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, path);
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties.Builder food = new FoodProperties.Builder()
+            .nutrition(nutrition)
+            .saturationModifier(saturation);
+        if (alwaysEdible) food.alwaysEdible();
+        Item item = new Item(new Item.Properties().setId(key).food(food.build()));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
     private static Item register(String path) {
