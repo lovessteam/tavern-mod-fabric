@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:oak_sapling",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "tavern:whiskey",
+    "count": 1
+  }
+}
