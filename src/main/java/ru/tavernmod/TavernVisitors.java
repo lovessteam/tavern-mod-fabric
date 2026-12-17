@@ -7,6 +7,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -163,6 +164,8 @@ public final class TavernVisitors {
             visitor.setPose(Pose.SITTING);
             if ((visit.age - visit.seatTime) % 60 == 0) {
                 visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
+                level.playSound(null, visitor.blockPosition(), TavernSounds.VISITOR_SIP,
+                    SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
             }
             if (visit.age - visit.seatTime > 2400) {
                 VISITS.remove(visitor.getUUID());
