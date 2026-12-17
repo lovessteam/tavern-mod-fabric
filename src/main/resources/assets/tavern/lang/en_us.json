@@ -7,5 +7,5 @@
   "item.tavern.wooden_mug": "Wooden Mug",
   "command.tavern.balance": "Show tavern balance",
   "key.tavern.open_menu": "Open tavern menu",
-  "category.tavern.controls": "Tavern Mod"
+  "key.category.tavern.controls": "Tavern Mod"
 }
