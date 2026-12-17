@@ -34,8 +34,11 @@ public final class TavernVisitors {
     private static final Map<SeatKey, UUID> SEAT_OWNERS = new HashMap<>();
     private static final Map<UUID, Integer> ARRIVAL_TICKS = new HashMap<>();
     private static final Item[] MENU = {ModItems.ALE, ModItems.CIDER, ModItems.MEAD, ModItems.STOUT,
-        ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE};
-    private static final int ORDER_PRICE = 3;
+        ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE,
+        ModItems.RUM, ModItems.WHISKEY, ModItems.VODKA, ModItems.CHERRY_LIQUEUR,
+        ModItems.JAGERMEISTER, ModItems.TAVERN_STEW};
+    private static final int DRINK_ORDER_PRICE = 3;
+    private static final int FOOD_ORDER_PRICE = 5;
 
     private TavernVisitors() {}
 
@@ -93,13 +96,14 @@ public final class TavernVisitors {
             visit.served = true;
             visit.servedAt = visit.age;
             visitor.swing(hand, SwingAnimation.DEFAULT);
-            TavernEconomy.give(visit.owner, ORDER_PRICE);
+            int orderPrice = orderPrice(visit.order);
+            TavernEconomy.give(visit.owner, orderPrice);
             int reputation = TavernEconomy.addReputation(visit.owner, 1);
-            player.sendSystemMessage(Component.literal("Заказ подан! Получено " + ORDER_PRICE
+            player.sendSystemMessage(Component.literal("Заказ подан! Получено " + orderPrice
                 + " тавернные монеты. Репутация таверны: " + reputation + "/100."));
             ServerPlayer owner = ((ServerLevel) world).getServer().getPlayerList().getPlayer(visit.owner);
             if (owner != null && !owner.getUUID().equals(player.getUUID())) {
-                owner.sendSystemMessage(Component.literal("Посетитель оплатил заказ: +" + ORDER_PRICE + " монеты."));
+                owner.sendSystemMessage(Component.literal("Посетитель оплатил заказ: +" + orderPrice + " монеты."));
             }
             return net.minecraft.world.InteractionResult.SUCCESS;
         });
@@ -244,8 +248,11 @@ public final class TavernVisitors {
                 visit.seated = true;
                 visit.seatTime = visit.age;
                 visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
+                boolean foodOrder = visit.order == ModItems.TAVERN_STEW;
+                visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
-                if (owner != null) owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order) + ". Поднеси напиток посетителю с кружкой."));
+                if (owner != null) owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
+                    + ". Поднеси заказ посетителю (" + orderPrice(visit.order) + " монет)."));
             }
         }
 
@@ -301,6 +308,10 @@ public final class TavernVisitors {
             }
         }
         return best;
+    }
+
+    private static int orderPrice(Item item) {
+        return item == ModItems.TAVERN_STEW ? FOOD_ORDER_PRICE : DRINK_ORDER_PRICE;
     }
 
     private static String itemName(Item item) {
