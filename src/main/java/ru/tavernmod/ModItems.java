@@ -1,11 +1,12 @@
 package ru.tavernmod;
 
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.core.Registry;
 
 public final class ModItems {
@@ -20,7 +21,15 @@ public final class ModItems {
     }
 
     public static void initialize() {
-        // Referencing this class triggers the item registrations above.
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
+            entries.accept(WOODEN_MUG);
+            entries.accept(ALE);
+            entries.accept(CIDER);
+            entries.accept(MEAD);
+            entries.accept(TAVERN_STEW);
+        });
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
+            entries.accept(TAVERN_COIN));
     }
 
     private static Item register(String path) {
