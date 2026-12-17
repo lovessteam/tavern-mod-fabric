@@ -4,7 +4,8 @@
   "ingredients": [
     "minecraft:sweet_berries",
     "minecraft:glow_berries",
-    "minecraft:sugar"
+    "minecraft:fermented_spider_eye",
+    "minecraft:glass_bottle"
   ],
   "result": {
     "id": "tavern:berry_wine",
