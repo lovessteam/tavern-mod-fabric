@@ -187,7 +187,7 @@ public final class TavernBlocks {
                 boolean ready = Boolean.parseBoolean(properties.getProperty(prefix + "ready", "false"));
 
                 for (ServerLevel level : server.getAllLevels()) {
-                    if (!level.dimension().location().toString().equals(dimension)) continue;
+                    if (!level.dimension().toString().equals(dimension)) continue;
                     BlockPos pos = new BlockPos(x, y, z);
                     if (level.getBlockState(pos).is(FERMENTING_BARREL)) {
                         FermentationBatch batch = new FermentationBatch(result, remaining);
@@ -212,7 +212,7 @@ public final class TavernBlocks {
             BarrelKey key = entry.getKey();
             FermentationBatch batch = entry.getValue();
             String prefix = "batch." + index++ + ".";
-            properties.setProperty(prefix + "dimension", key.level.dimension().location().toString());
+            properties.setProperty(prefix + "dimension", key.level.dimension().toString());
             properties.setProperty(prefix + "x", Integer.toString(key.pos.getX()));
             properties.setProperty(prefix + "y", Integer.toString(key.pos.getY()));
             properties.setProperty(prefix + "z", Integer.toString(key.pos.getZ()));
