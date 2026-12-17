@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:cooked_porkchop",
+    "minecraft:carrot",
+    "minecraft:potato",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "tavern:tavern_stew",
+    "count": 1
+  }
+}
