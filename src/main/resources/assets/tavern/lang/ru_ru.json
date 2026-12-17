@@ -12,5 +12,14 @@
   "subtitles.tavern.barrel_open": "Открывается бочка",
   "subtitles.tavern.barrel_bubble": "В бочке булькает напиток",
   "subtitles.tavern.barrel_pour": "Напиток наливают",
-  "block.tavern.fermenting_barrel": "Бочка для брожения"
+  "block.tavern.fermenting_barrel": "Бочка для брожения",
+  "item.tavern.stout": "Стаут",
+  "item.tavern.lager": "Лагер",
+  "item.tavern.porter": "Портер",
+  "item.tavern.red_wine": "Красное вино",
+  "item.tavern.berry_wine": "Ягодное вино",
+  "item.tavern.rum": "Ром",
+  "item.tavern.whiskey": "Виски",
+  "item.tavern.vodka": "Водка",
+  "item.tavern.cherry_liqueur": "Вишнёвый ликёр"
 }
