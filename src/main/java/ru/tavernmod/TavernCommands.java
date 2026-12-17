@@ -42,7 +42,7 @@ public final class TavernCommands {
                                 return 1;
                             }))))
                 .then(Commands.literal("give")
-                    .requires(source -> source.hasPermission(2))
+                    .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                     .then(Commands.argument("игрок", EntityArgument.player())
                         .then(Commands.argument("сумма", IntegerArgumentType.integer(1))
                             .executes(context -> {
