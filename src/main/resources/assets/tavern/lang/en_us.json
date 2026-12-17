@@ -29,5 +29,6 @@
   "message.tavern.wine_ready": "Wine bottled successfully!",
   "message.tavern.started_red_wine": "Red wine fermentation started. Wait 2 minutes.",
   "message.tavern.started_berry_wine": "Berry wine fermentation started. Wait 2 minutes.",
-  "message.tavern.barrel_instructions": "Put 3 sweet berries or 3 glow berries into the barrel to start fermentation."
+  "message.tavern.barrel_instructions": "Put 3 sweet berries or 3 glow berries into the barrel to start fermentation.",
+  "item.tavern.grapes": "Grapes"
 }
