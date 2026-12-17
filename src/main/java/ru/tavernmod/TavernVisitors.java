@@ -32,6 +32,7 @@ import java.util.UUID;
 public final class TavernVisitors {
     private static final Map<UUID, Visit> VISITS = new HashMap<>();
     private static final Map<SeatKey, UUID> SEAT_OWNERS = new HashMap<>();
+    private static final Map<UUID, Integer> ARRIVAL_TICKS = new HashMap<>();
     private static final Item[] MENU = {ModItems.ALE, ModItems.CIDER, ModItems.MEAD, ModItems.STOUT,
         ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE};
     private static final int ORDER_PRICE = 3;
@@ -104,6 +105,33 @@ public final class TavernVisitors {
         });
 
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                UUID ownerId = player.getUUID();
+                int reputation = TavernEconomy.reputation(ownerId);
+                int interval = arrivalInterval(reputation);
+                int maximumVisitors = maximumVisitors(reputation);
+                long activeVisitors = VISITS.values().stream()
+                    .filter(visit -> visit.owner.equals(ownerId)).count();
+                if (activeVisitors >= maximumVisitors) {
+                    ARRIVAL_TICKS.put(ownerId, 0);
+                    continue;
+                }
+
+                int elapsed = ARRIVAL_TICKS.getOrDefault(ownerId, 0) + 1;
+                if (elapsed >= interval) {
+                    ServerLevel playerLevel = (ServerLevel) player.level();
+                    BlockPos availableSeat = findSeat(playerLevel, player.blockPosition(), 12, new UUID(0L, 0L));
+                    if (availableSeat != null && spawnAround(player, 1) > 0) {
+                        ARRIVAL_TICKS.put(ownerId, 0);
+                        player.sendSystemMessage(Component.literal("К вашей таверне пришёл новый посетитель!"));
+                    } else {
+                        ARRIVAL_TICKS.put(ownerId, interval - 200);
+                    }
+                } else {
+                    ARRIVAL_TICKS.put(ownerId, elapsed);
+                }
+            }
+
             for (ServerLevel level : server.getAllLevels()) {
                 for (Map.Entry<UUID, Visit> entry : List.copyOf(VISITS.entrySet())) {
                     Entity entity = level.getEntity(entry.getKey());
@@ -113,6 +141,22 @@ public final class TavernVisitors {
                 }
             }
         });
+    }
+
+    private static int arrivalInterval(int reputation) {
+        if (reputation >= 80) return 2400;
+        if (reputation >= 50) return 3600;
+        if (reputation >= 25) return 4800;
+        if (reputation >= 10) return 7200;
+        return 9600;
+    }
+
+    private static int maximumVisitors(int reputation) {
+        if (reputation >= 80) return 8;
+        if (reputation >= 50) return 5;
+        if (reputation >= 25) return 3;
+        if (reputation >= 10) return 2;
+        return 1;
     }
 
     private static int spawnAround(ServerPlayer player, int requested) {
