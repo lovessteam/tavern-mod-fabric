@@ -7,5 +7,5 @@
   "item.tavern.wooden_mug": "Деревянная кружка",
   "command.tavern.balance": "Показать баланс таверны",
   "key.tavern.open_menu": "Открыть меню таверны",
-  "category.tavern.controls": "Tavern Mod"
+  "key.category.tavern.controls": "Мод «Таверна»"
 }
