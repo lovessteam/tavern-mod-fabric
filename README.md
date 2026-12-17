@@ -17,14 +17,27 @@ Tavern Mod 3.0 — мод для Minecraft Java на Fabric о создании 
 - Балансы хранятся в файле `tavern-economy.properties` в папке сохранения мира, загружаются при запуске сервера и сохраняются после изменений и при остановке.
 - Экономические операции выполняются на серверной стороне; клиент не задаёт себе баланс.
 
-### Пока не реализовано
+### Планируемый игровой функционал
 
-- Бочка для брожения как полноценный блок с моделью, текстурой и GUI.
-- Рецепты напитков и система времени/стадий ферментации.
-- Интерфейс таверны, торговля и доска заказов.
-- Персонал, посетители и NPC.
-- Репутация таверны, найм и развитие заведения.
-- История транзакций и административная настройка экономики.
+- Бочка для брожения: добавление ингредиентов, стадии ферментации, время приготовления, качество напитка и розлив по кружкам/бутылкам.
+- Рецепты эля, сидра, медовухи, ягодного вина, пива и фирменных напитков.
+- Кухня и приготовление еды: рагу, супы, хлеб, жареное мясо, пироги и другие блюда.
+- Посетители-NPC, которые приходят в таверну, занимают свободные места, сидят за столами, держат кружки, пьют и едят, общаются и затем уходят.
+- Количество посетителей зависит от популярности таверны; поведение посетителей должно создавать ощущение живого, заполненного заведения.
+- Никакой системы работников: не будет нанимаемых барменов, поваров, официантов, уборщиков или управляющих, а также зарплат персонала.
+- Управление таверной, торговля, цены, доска заказов и задания от посетителей.
+- Баланс таверны, репутация, развитие заведения, улучшения и торговля между игроками.
+- Мультиплеерная серверная экономика и сохранение данных.
+
+### Стиль интерфейса
+
+Интерфейс должен выглядеть как привычное окно инвентаря Minecraft, без перегруженного фэнтезийного оформления:
+
+- Компоновка в духе стандартного Minecraft GUI: чёткие слоты, простые кнопки и понятные подписи.
+- Тёплая палитра дерева и коричневых оттенков, аккуратные золотистые/металлические акценты.
+- Пиксельная графика в стиле Minecraft, согласованная с ванильными текстурами.
+- Простые и читаемые окна для бочки, рецептов, торговли, заказов и управления таверной.
+- Единый визуальный стиль во всех меню.
 
 ### Сборка
 
@@ -58,14 +71,27 @@ Tavern Mod 3.0 is a Fabric mod for Minecraft Java about building and running you
 - Balances are stored in `tavern-economy.properties` in the world save directory, loaded when the server starts, and saved after changes and during shutdown.
 - Economy operations run server-side; clients cannot set their own balance.
 
-### Not implemented yet
+### Planned gameplay
 
-- A complete fermentation barrel block with model, texture and GUI.
-- Drink recipes and timed fermentation stages.
-- Tavern interface, trading and an order board.
-- Staff, visitors and NPCs.
-- Tavern reputation, hiring and business progression.
-- Transaction history and economy administration settings.
+- Fermentation barrel with ingredients, timed fermentation stages, drink quality and bottling into mugs or bottles.
+- Recipes for ale, cider, mead, berry wine, beer and signature drinks.
+- Cooking and food recipes, including stew, soup, bread, roasted meat and pies.
+- Visitor NPCs that enter the tavern, take available seats, sit at tables with mugs, eat, drink, socialize and eventually leave.
+- Visitor numbers scale with tavern popularity; their activity should make the tavern feel lively and occupied.
+- No staff system: no hireable bartenders, cooks, waiters, cleaners or managers, and no staff wages.
+- Tavern management, trading, pricing, an order board and visitor requests.
+- Tavern balance, reputation, progression, upgrades and player-to-player trade.
+- Server-authoritative multiplayer economy and persistent data.
+
+### Interface style
+
+The interface should resemble a familiar Minecraft inventory screen rather than an ornate fantasy menu:
+
+- Standard Minecraft-style layout with clear slots, simple buttons and readable labels.
+- Warm wood and brown tones with restrained gold/metal accents.
+- Crisp pixel art consistent with vanilla Minecraft textures.
+- Simple, readable screens for the barrel, recipes, trading, orders and tavern management.
+- Consistent visual language across all menus.
 
 ### Building
 
