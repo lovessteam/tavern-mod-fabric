@@ -205,6 +205,7 @@ public final class TavernBlocks {
     public static synchronized void loadFermentation(MinecraftServer server) {
         fermentationFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-fermentation.properties");
         BATCHES.clear();
+        ACTIVE_POURS.clear();
         saveTickCounter = 0;
         if (!Files.exists(fermentationFile)) return;
 
@@ -243,6 +244,36 @@ public final class TavernBlocks {
                     break;
                 }
             }
+            int pourCount = Integer.parseInt(properties.getProperty("pourCount", "0"));
+            for (int i = 0; i < pourCount; i++) {
+                String prefix = "pour." + i + ".";
+                String dimension = properties.getProperty(prefix + "dimension");
+                String resultId = properties.getProperty(prefix + "result");
+                String playerId = properties.getProperty(prefix + "player");
+                if (dimension == null || resultId == null || playerId == null) continue;
+                Item result = switch (resultId) {
+                    case "tavern:red_wine" -> ModItems.RED_WINE;
+                    case "tavern:berry_wine" -> ModItems.BERRY_WINE;
+                    case "tavern:cider" -> ModItems.CIDER;
+                    case "tavern:mead" -> ModItems.MEAD;
+                    default -> null;
+                };
+                if (result == null) continue;
+                int x = Integer.parseInt(properties.getProperty(prefix + "x"));
+                int y = Integer.parseInt(properties.getProperty(prefix + "y"));
+                int z = Integer.parseInt(properties.getProperty(prefix + "z"));
+                int remaining = Math.max(1, Integer.parseInt(properties.getProperty(prefix + "remaining", "1")));
+                for (ServerLevel level : server.getAllLevels()) {
+                    if (!level.dimension().toString().equals(dimension)) continue;
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (level.getBlockState(pos).is(FERMENTING_BARREL)) {
+                        ACTIVE_POURS.put(new BarrelKey(level, pos),
+                            new PouringBatch(result, java.util.UUID.fromString(playerId), remaining));
+                        level.setBlock(pos, level.getBlockState(pos).setValue(BarrelBlock.OPEN, true), 3);
+                    }
+                    break;
+                }
+            }
         } catch (IOException | NumberFormatException exception) {
             System.err.println("[Tavern Mod] Could not load fermentation data: " + exception.getMessage());
         }
@@ -267,6 +298,20 @@ public final class TavernBlocks {
             properties.setProperty(prefix + "ready", Boolean.toString(batch.ready));
         }
         properties.setProperty("count", Integer.toString(index));
+        int pourIndex = 0;
+        for (Map.Entry<BarrelKey, PouringBatch> entry : ACTIVE_POURS.entrySet()) {
+            BarrelKey key = entry.getKey();
+            PouringBatch pour = entry.getValue();
+            String prefix = "pour." + pourIndex++ + ".";
+            properties.setProperty(prefix + "dimension", key.level.dimension().toString());
+            properties.setProperty(prefix + "x", Integer.toString(key.pos.getX()));
+            properties.setProperty(prefix + "y", Integer.toString(key.pos.getY()));
+            properties.setProperty(prefix + "z", Integer.toString(key.pos.getZ()));
+            properties.setProperty(prefix + "result", resultId(pour.result));
+            properties.setProperty(prefix + "player", pour.playerId.toString());
+            properties.setProperty(prefix + "remaining", Integer.toString(pour.ticksRemaining));
+        }
+        properties.setProperty("pourCount", Integer.toString(pourIndex));
 
         Path temporaryFile = fermentationFile.resolveSibling(fermentationFile.getFileName() + ".tmp");
         try {
