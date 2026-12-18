@@ -454,6 +454,49 @@ public final class TavernVisitors {
             }
         }
 
+        // If no suitable chair is nearby, keep guests moving around the tavern
+        // instead of leaving them frozen at their spawn point.
+        if (visit.seat == null && !visit.seated && visit.age % 50 == 0) {
+            BlockPos center = visitor.blockPosition();
+            ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+            if (owner != null && owner.level() == level
+                    && visitor.distanceToSqr(owner) > 100.0) {
+                center = owner.blockPosition();
+            }
+            for (int attempt = 0; attempt < 12; attempt++) {
+                int dx = visitor.getRandom().nextInt(9) - 4;
+                int dz = visitor.getRandom().nextInt(9) - 4;
+                if (dx == 0 && dz == 0) continue;
+                BlockPos candidate = center.offset(dx, 0, dz);
+                if (!isWalkable(level, visitor, candidate)) continue;
+                visit.wanderTarget = candidate.immutable();
+                break;
+            }
+        }
+
+        if (visit.seat == null && !visit.seated && visit.wanderTarget != null) {
+            double targetX = visit.wanderTarget.getX() + 0.5;
+            double targetZ = visit.wanderTarget.getZ() + 0.5;
+            double dx = targetX - visitor.getX();
+            double dz = targetZ - visitor.getZ();
+            double distance = Math.sqrt(dx * dx + dz * dz);
+            if (distance <= 0.16) {
+                visit.wanderTarget = null;
+            } else {
+                double step = Math.min(0.035, distance);
+                double moveX = dx / distance * step;
+                double moveZ = dz / distance * step;
+                AABB nextBox = visitor.getBoundingBox().move(moveX, 0.0, moveZ);
+                if (level.noCollision(visitor, nextBox)) {
+                    visitor.setPos(visitor.getX() + moveX, visitor.getY(), visitor.getZ() + moveZ);
+                    visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                    visitor.setPose(Pose.STANDING);
+                } else {
+                    visit.wanderTarget = null;
+                }
+            }
+        }
+
         if (visit.seat != null && (!(level.getBlockState(visit.seat).getBlock() instanceof StairBlock || level.getBlockState(visit.seat).is(TavernBlocks.TAVERN_CHAIR))
             || !level.getBlockState(visit.seat.above()).isAir())) {
             releaseSeat(visitor.getUUID());
@@ -923,6 +966,7 @@ public final class TavernVisitors {
         private int nextIdleLookAt = 40;
         private int nextSpeechAt = 100;
         private float idleLookYaw;
+        private BlockPos wanderTarget;
 
         private Visit(UUID owner) {
             this.owner = owner;
