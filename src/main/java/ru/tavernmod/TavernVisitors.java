@@ -194,12 +194,20 @@ public final class TavernVisitors {
     }
 
     public static String pendingOrders(UUID ownerId) {
-        return VISITS.values().stream()
+        List<Visit> queue = VISITS.values().stream()
             .filter(visit -> visit.owner.equals(ownerId) && visit.seated && !visit.served && visit.order != null)
-            .map(visit -> itemName(visit.order).replace("|", "/").replace(";", ","))
-            .sorted()
+            .sorted(java.util.Comparator.comparingInt(visit -> visit.seatTime))
             .limit(8)
-            .collect(java.util.stream.Collectors.joining("|"));
+            .toList();
+        List<String> entries = new ArrayList<>();
+        for (int i = 0; i < queue.size(); i++) {
+            Visit visit = queue.get(i);
+            int waitedMinutes = Math.max(0, (visit.age - visit.seatTime) / 1200);
+            String urgency = waitedMinutes >= 5 ? " — ДОЛГО ЖДЁТ" : "";
+            entries.add("#" + (i + 1) + " — " + itemName(visit.order).replace("|", "/").replace(";", ",")
+                + " — " + waitedMinutes + " мин." + urgency);
+        }
+        return String.join("|", entries);
     }
 
     public static int spawnFor(ServerPlayer player, int requested) {
@@ -303,6 +311,12 @@ public final class TavernVisitors {
         "Не забудьте про мой заказ!",
         "У вас всегда так оживлённо?",
         "Приятная таверна. Загляну ещё."
+    };
+    private static final String[] WAIT_DIALOGUE = {
+        "Извините, мой заказ скоро будет готов?",
+        "Я уже немного проголодался.",
+        "Не хотелось бы ждать слишком долго.",
+        "Можно узнать, как продвигается мой заказ?"
     };
     private static final String[] BLOCKED_DIALOGUE = {
         "Извините, можно пройти?",
@@ -504,6 +518,15 @@ public final class TavernVisitors {
                 visitor.setYHeadRot(currentHeadYaw + net.minecraft.util.Mth.clamp(yawDifference, -3.0F, 3.0F));
             }
 
+            // Guests occasionally ask about an order that has been waiting for a while.
+            if (!visit.served && visit.age - visit.seatTime >= visit.nextWaitDialogueAt) {
+                ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                if (owner != null && visit.age >= visit.nextSpeechAt) {
+                    sayTo(owner, visit, visitor, WAIT_DIALOGUE);
+                }
+                visit.nextWaitDialogueAt += 1200;
+            }
+
             // Remind the tavern owner about an unserved order at reasonable intervals.
             if (!visit.served && visit.age - visit.seatTime >= visit.nextReminderAt) {
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
@@ -533,6 +556,12 @@ public final class TavernVisitors {
                     SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
             }
             if (!visit.served && visit.age - visit.seatTime > 2400) {
+                ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                int reputation = TavernEconomy.loseReputation(visit.owner, 1);
+                if (owner != null) {
+                    owner.sendSystemMessage(Component.literal("Посетитель ушёл, не дождавшись заказа. Репутация таверны: "
+                        + reputation + "/100."));
+                }
                 releaseSeat(visitor.getUUID());
                 VISITS.remove(visitor.getUUID());
                 visitor.discard();
@@ -710,6 +739,7 @@ public final class TavernVisitors {
         private boolean leaving;
         private int seatTime;
         private int nextReminderAt = 400;
+        private int nextWaitDialogueAt = 1200;
         private int nextIdleLookAt = 40;
         private int nextSpeechAt = 100;
         private float idleLookYaw;
