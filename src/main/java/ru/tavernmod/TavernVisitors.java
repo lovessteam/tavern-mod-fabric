@@ -92,7 +92,7 @@ public final class TavernVisitors {
                             AABB area = AABB.ofSize(player.position(), 64.0, 32.0, 64.0);
                             List<Villager> visitors = level.getEntitiesOfClass(
                                 Villager.class, area,
-                                villager -> VISITS.containsKey(villager.getUUID())
+                                villager -> {\n                                    Visit visit = VISITS.get(villager.getUUID());\n                                    return visit != null && visit.owner.equals(player.getUUID());\n                                }
                             );
                             visitors.forEach(visitor -> {
                                 releaseSeat(visitor.getUUID());
@@ -259,35 +259,42 @@ public final class TavernVisitors {
         }
 
         if (visit.seat != null && !visit.seated) {
-            double targetX = visit.seat.getX() + 0.5;
-            double targetY = visit.seat.getY();
-            double targetZ = visit.seat.getZ() + 0.5;
-            double dx = targetX - visitor.getX();
-            double dz = targetZ - visitor.getZ();
-            double distance = Math.sqrt(dx * dx + dz * dz);
-
-            if (distance > 0.18) {
-                double step = Math.min(0.055, distance);
-                double moveX = dx / distance * step;
-                double moveZ = dz / distance * step;
-                var nextBox = visitor.getBoundingBox().move(moveX, 0.0, moveZ);
-                if (level.noCollision(visitor, nextBox)) {
-                    visitor.setPos(visitor.getX() + moveX, visitor.getY(),
-                        visitor.getZ() + moveZ);
-                    visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
-                    visitor.setPose(Pose.STANDING);
+            if (visit.path == null) {
+                releaseSeat(visitor.getUUID());
+                visit.seat = null;
+            } else if (visit.pathIndex < visit.path.size()) {
+                BlockPos waypoint = visit.path.get(visit.pathIndex);
+                double targetX = waypoint.getX() + 0.5;
+                double targetZ = waypoint.getZ() + 0.5;
+                double dx = targetX - visitor.getX();
+                double dz = targetZ - visitor.getZ();
+                double distance = Math.sqrt(dx * dx + dz * dz);
+                if (distance <= 0.12) {
+                    visit.pathIndex++;
                 } else {
-                    // Do not teleport customers through walls or furniture. Release blocked seats
-                    // so the visitor can select another reachable table on a later tick.
-                    releaseSeat(visitor.getUUID());
-                    visit.seat = null;
-                    visit.seated = false;
-                    visitor.setPose(Pose.STANDING);
+                    double step = Math.min(0.055, distance);
+                    double moveX = dx / distance * step;
+                    double moveZ = dz / distance * step;
+                    var nextBox = visitor.getBoundingBox().move(moveX, 0.0, moveZ);
+                    if (level.noCollision(visitor, nextBox)) {
+                        visitor.setPos(visitor.getX() + moveX, visitor.getY(), visitor.getZ() + moveZ);
+                        visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                        visitor.setPose(Pose.STANDING);
+                    } else {
+                        releaseSeat(visitor.getUUID());
+                        visit.seat = null;
+                        visit.path = null;
+                        visitor.setPose(Pose.STANDING);
+                    }
                 }
             } else {
-                visitor.setPos(targetX, targetY, targetZ);
+                double targetX = visit.seat.getX() + 0.5;
+                double targetZ = visit.seat.getZ() + 0.5;
+                double dx = targetX - visitor.getX();
+                double dz = targetZ - visitor.getZ();
+                visitor.setPos(targetX, visit.seat.getY(), targetZ);
                 visitor.setPose(Pose.SITTING);
-                visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
+                visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
                 visit.seated = true;
                 visit.seatTime = visit.age;
                 if (visit.order == null) visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
@@ -351,6 +358,61 @@ public final class TavernVisitors {
             }
         }
         return best;
+    }
+
+    /**
+     * Breadth-first search on the tavern floor. Visitors follow the returned
+     * sequence of clear floor tiles and only approach a seat from an adjacent tile.
+     */
+    private static List<BlockPos> findPathToSeat(ServerLevel level, Villager visitor, BlockPos start, BlockPos seat) {
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        Map<BlockPos, BlockPos> previous = new HashMap<>();
+        Set<BlockPos> visited = new HashSet<>();
+        BlockPos origin = start.immutable();
+        queue.add(origin);
+        visited.add(origin);
+        BlockPos destination = null;
+        net.minecraft.core.Direction[] directions = {
+            net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH,
+            net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.EAST
+        };
+
+        while (!queue.isEmpty() && visited.size() <= 512) {
+            BlockPos current = queue.removeFirst();
+            if (current.distManhattan(seat) == 1) {
+                destination = current;
+                break;
+            }
+            for (net.minecraft.core.Direction direction : directions) {
+                BlockPos next = current.relative(direction).immutable();
+                if (visited.contains(next) || !isWalkable(level, visitor, next)) continue;
+                visited.add(next);
+                previous.put(next, current);
+                queue.addLast(next);
+            }
+        }
+
+        if (destination == null) return null;
+        List<BlockPos> reversed = new ArrayList<>();
+        BlockPos cursor = destination;
+        while (!cursor.equals(origin)) {
+            reversed.add(cursor);
+            cursor = previous.get(cursor);
+            if (cursor == null) return null;
+        }
+        java.util.Collections.reverse(reversed);
+        return reversed;
+    }
+
+    private static boolean isWalkable(ServerLevel level, Villager visitor, BlockPos feet) {
+        if (!level.getBlockState(feet).isAir()
+            || !level.getBlockState(feet.above()).isAir()
+            || !level.getBlockState(feet.below()).isSolid()) {
+            return false;
+        }
+        double dx = feet.getX() + 0.5 - visitor.getX();
+        double dz = feet.getZ() + 0.5 - visitor.getZ();
+        return level.noCollision(visitor, visitor.getBoundingBox().move(dx, 0.0, dz));
     }
 
     private static boolean isFoodOrder(Item item) {
