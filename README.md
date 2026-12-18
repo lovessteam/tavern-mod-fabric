@@ -11,14 +11,14 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 
 ### Реализовано
 - Тавернные монеты и серверная экономика с сохранением балансов в папке мира.
-- Команды: `/tavern balance`, `/tavern pay <игрок> <сумма>`, `/tavern give <игрок> <сумма>` (оператор), `/tavern reputation`, `/tavern stats`, `/tavern menu`, `/tavern shop list`, `/tavern shop buy <ингредиент> <количество>`, `/tavern upgrades list`, `/tavern upgrades buy <tables|advertising|kitchen>`.
-- Бочка для брожения и система выдержки красного и ягодного вина с разливом в бутылку.
+- Команды: `/tavern balance`, `/tavern pay <игрок> <сумма>`, `/tavern give <игрок> <сумма>` (оператор), `/tavern reputation`, `/tavern stats`, `/tavern menu`, `/tavern shop list`, `/tavern shop buy <ингредиент> <количество>`, `/tavern upgrades list`, `/tavern upgrades buy <tables|advertising|kitchen|cellar>`.
+- Бочка для брожения: красное/ягодное вино (3 виноградины/светящиеся ягоды), сидр (3 яблока) и медовуха (3 соты); напитки выдерживаются 2 минуты и разливаются в бутылку.
 - Виноградный куст и виноград.
 - Напитки: эль, сидр, медовуха, стаут, лагер, портер, красное и ягодное вино, ром, виски, водка, вишнёвый ликёр и Егермейстер.
 - Еда: тавернное рагу, мясной пирог, ягодный пирог и медовый хлеб; добавлены рецепты крафта.
 - Посетители: автоматическое появление с учётом репутации и улучшений, поиск свободных мест и маршрута по свободным клеткам пола, посадка, заказы, приём еды и напитков, оплата и рост репутации.
 - Магазин ингредиентов: покупка мяса, овощей, пшеницы, яиц, ягод, сахара, хлеба, мёда, бутылок и винограда за тавернные монеты; купленные продукты попадают в инвентарь и расходуются обычными рецептами крафта.
-- Улучшения таверны (сохранение в мире): столики увеличивают лимит гостей, реклама ускоряет их появление, улучшенная кухня повышает оплату заказов еды.
+- Улучшения таверны (сохранение в мире): столики увеличивают лимит гостей, реклама ускоряет их появление, улучшенная кухня повышает оплату заказов еды, погреб ускоряет брожение на 10% за уровень.
 - Команды оператора: `/tavern visitors spawn <количество>` (1–12) и `/tavern visitors clear`.
 - Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню с настройкой цен напитков и еды, магазин ингредиентов с выбором количества (1–64), улучшения с отображением стоимости и управление посетителями. Действия выполняются сервером и синхронизируют обновлённые данные.
 - Вещи мода размещены в подходящих вкладках творческого инвентаря; добавлены русская и английская локализации.
@@ -55,13 +55,13 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 ### Implemented
 - Tavern coins and server-side economy with world-save persistence.
 - Commands: `/tavern balance`, `/tavern pay <player> <amount>`, operator-only `/tavern give <player> <amount>`, `/tavern reputation`, `/tavern stats`, and `/tavern menu`.
-- Fermentation barrel with timed red and berry wine fermentation and bottling.
+- Fermentation barrel for red/berry wine (3 grapes/glow berries), cider (3 apples), and mead (3 honeycombs), with two-minute aging and bottling.
 - Grape bush and grapes.
 - Drinks: ale, cider, mead, stout, lager, porter, red and berry wine, rum, whiskey, vodka, cherry liqueur and Jägermeister.
 - Food: tavern stew, meat pie, berry tart and honey bread, with crafting recipes.
 - Visitors spawn automatically based on reputation, find seats, sit, order food or drinks, receive served items, pay, and improve tavern reputation.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
-- Open the standalone tavern screen with **O** for balance, reputation, statistics with separate food/drink order counts, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
+- Open the standalone tavern screen with **O** for balance, reputation, statistics with separate food/drink order counts, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), an active order queue with cancellation, revenue/expense/net profit statistics, upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
 - Creative inventory entries and Russian/English translations.
 - Custom pixel art: standalone 32×32 PNG textures for coins, mugs, drink bottles, food, a tap-equipped fermentation barrel and all four grape growth stages; item and block models use the mod textures.
 
