@@ -38,8 +38,7 @@ public final class TavernMenuNetworking {
                     if (item == null || price < 0) return "Такого товара нет в магазине";
                     int total = price * count;
                     if (!TavernEconomy.spend(id, total)) return "Недостаточно монет: нужно " + total;
-                    ItemStack stack = new ItemStack(item, count);
-                    if (!player.getInventory().add(stack)) {
+                    if (!TavernCommands.addPurchasedItems(player, item, count)) {
                         TavernEconomy.give(id, total);
                         return "Нет места в инвентаре, покупка отменена";
                     }
