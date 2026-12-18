@@ -39,13 +39,13 @@ public final class ModItems {
     public static final Item PORTER = registerDrink("porter", 2, 0.4F, 0, 0, 0, 0);
 
     // Other alcoholic drinks no longer cause nausea immediately.
-    public static final Item RED_WINE = registerDrink("red_wine", 1, 0.2F, 0, 15, 0, 0);
-    public static final Item BERRY_WINE = registerDrink("berry_wine", 2, 0.3F, 0, 14, 0, 0);
-    public static final Item CHERRY_LIQUEUR = registerDrink("cherry_liqueur", 2, 0.2F, 0, 16, 5, 0);
-    public static final Item JAGERMEISTER = registerDrink("jagermeister", 1, 0.1F, 0, 18, 8, 0);
-    public static final Item RUM = registerDrink("rum", 1, 0.1F, 0, 20, 10, 0);
-    public static final Item WHISKEY = registerDrink("whiskey", 1, 0.1F, 0, 22, 12, 0);
-    public static final Item VODKA = registerDrink("vodka", 1, 0.1F, 0, 25, 15, 0);
+    public static final Item RED_WINE = registerDrink("red_wine", 1, 0.2F, 0, 0, 0, 0);
+    public static final Item BERRY_WINE = registerDrink("berry_wine", 2, 0.3F, 0, 0, 0, 0);
+    public static final Item CHERRY_LIQUEUR = registerDrink("cherry_liqueur", 2, 0.2F, 0, 0, 0, 0);
+    public static final Item JAGERMEISTER = registerDrink("jagermeister", 1, 0.1F, 0, 0, 0, 0);
+    public static final Item RUM = registerDrink("rum", 1, 0.1F, 0, 0, 0, 0);
+    public static final Item WHISKEY = registerDrink("whiskey", 1, 0.1F, 0, 0, 0, 0);
+    public static final Item VODKA = registerDrink("vodka", 1, 0.1F, 0, 0, 0, 0);
     public static final Item RED_BULL = registerEnergyDrink();
 
     public static final Item TAVERN_STEW = registerFood("tavern_stew", 8, 0.8F);
@@ -103,7 +103,9 @@ public final class ModItems {
             ItemStack result = super.finishUsingItem(stack, level, entity);
             if (!level.isClientSide() && entity instanceof Player player) {
                 int count = ALCOHOL_DRINK_COUNTS.merge(player.getUUID(), 1, Integer::sum);
-                applyDrinkBonus(player, drinkId);
+                if (count <= 3) {
+                    applyDrinkBonus(player, drinkId);
+                }
                 if (count >= 4) {
                     player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 8 * 20, 0));
                 }
@@ -120,6 +122,24 @@ public final class ModItems {
             }
             case "mead" -> player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 30 * 20, 0));
             case "cider" -> player.addEffect(new MobEffectInstance(MobEffects.SPEED, 35 * 20, 0));
+            case "red_wine" -> player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 30 * 20, 0));
+            case "berry_wine" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 60 * 20, 0));
+            }
+            case "cherry_liqueur" -> player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 25 * 20, 0));
+            case "rum" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 30 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 30 * 20, 0));
+            }
+            case "whiskey" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 25 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 20, 0));
+            }
+            case "vodka" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 25 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 25 * 20, 0));
+            }
             case "ale", "stout", "lager", "porter" -> {
                 player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 12 * 20, 0));
