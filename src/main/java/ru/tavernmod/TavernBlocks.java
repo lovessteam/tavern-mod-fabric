@@ -365,6 +365,7 @@ public final class TavernBlocks {
                     x, y - 0.12, z, 1, 0.035, 0.015, 0.035, 0.01);
             }
             if (pour.ticksRemaining <= 0) {
+                pours.remove();
                 BATCHES.remove(key);
                 saveFermentation(server);
                 var finishedDrink = new net.minecraft.world.item.ItemStack(pour.result);
@@ -386,7 +387,6 @@ public final class TavernBlocks {
                         key.pos.getX() + 0.5, key.pos.getY() + 0.35, key.pos.getZ() + 0.5,
                         10, 0.18, 0.04, 0.18, 0.03);
                 }
-                pours.remove();
             }
         }
         if (++saveTickCounter >= 100) {
