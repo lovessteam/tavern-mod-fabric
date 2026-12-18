@@ -135,27 +135,48 @@ public final class TavernBlocks {
             }
 
             if (held.is(ModItems.GRAPES) && held.getCount() >= 3) {
-                held.shrink(3);
-                BATCHES.put(key, new FermentationBatch(ModItems.RED_WINE, FERMENTATION_TICKS));
-                saveFermentation(serverLevel.getServer());
-                serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
-                    SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.sendSystemMessage(Component.translatable("message.tavern.started_red_wine"));
+                startBatch(serverLevel, pos, key, player, held, ModItems.RED_WINE, 3,
+                    "message.tavern.started_red_wine");
                 return InteractionResult.SUCCESS;
             }
             if (held.is(Items.GLOW_BERRIES) && held.getCount() >= 3) {
-                held.shrink(3);
-                BATCHES.put(key, new FermentationBatch(ModItems.BERRY_WINE, FERMENTATION_TICKS));
-                saveFermentation(serverLevel.getServer());
-                serverLevel.playSound(null, pos, TavernSounds.BARREL_OPEN,
-                    SoundSource.BLOCKS, 0.8F, 1.0F);
-                player.sendSystemMessage(Component.translatable("message.tavern.started_berry_wine"));
+                startBatch(serverLevel, pos, key, player, held, ModItems.BERRY_WINE, 3,
+                    "message.tavern.started_berry_wine");
+                return InteractionResult.SUCCESS;
+            }
+            if (held.is(Items.APPLE) && held.getCount() >= 3) {
+                startBatch(serverLevel, pos, key, player, held, ModItems.CIDER, 3,
+                    "message.tavern.started_cider");
+                return InteractionResult.SUCCESS;
+            }
+            if (held.is(Items.HONEY_BOTTLE) && held.getCount() >= 2) {
+                startBatch(serverLevel, pos, key, player, held, ModItems.MEAD, 2,
+                    "message.tavern.started_mead");
                 return InteractionResult.SUCCESS;
             }
 
             player.sendSystemMessage(Component.translatable("message.tavern.barrel_instructions"));
             return InteractionResult.SUCCESS;
         });
+    }
+
+    private static void startBatch(ServerLevel level, BlockPos pos, BarrelKey key,
+                                   net.minecraft.world.entity.player.Player player,
+                                   net.minecraft.world.item.ItemStack ingredients,
+                                   Item result, int ingredientCount, String messageKey) {
+        ingredients.shrink(ingredientCount);
+        BATCHES.put(key, new FermentationBatch(result, FERMENTATION_TICKS));
+        saveFermentation(level.getServer());
+        level.playSound(null, pos, TavernSounds.BARREL_OPEN, SoundSource.BLOCKS, 0.8F, 1.0F);
+        player.sendSystemMessage(Component.translatable(messageKey));
+    }
+
+    private static String resultId(Item item) {
+        if (item == ModItems.RED_WINE) return "tavern:red_wine";
+        if (item == ModItems.BERRY_WINE) return "tavern:berry_wine";
+        if (item == ModItems.CIDER) return "tavern:cider";
+        if (item == ModItems.MEAD) return "tavern:mead";
+        throw new IllegalArgumentException("Unsupported fermentation result: " + item);
     }
 
     public static synchronized void loadFermentation(MinecraftServer server) {
@@ -176,6 +197,8 @@ public final class TavernBlocks {
                 Item result = switch (resultId) {
                     case "tavern:red_wine" -> ModItems.RED_WINE;
                     case "tavern:berry_wine" -> ModItems.BERRY_WINE;
+                    case "tavern:cider" -> ModItems.CIDER;
+                    case "tavern:mead" -> ModItems.MEAD;
                     default -> null;
                 };
                 if (result == null) continue;
@@ -216,8 +239,7 @@ public final class TavernBlocks {
             properties.setProperty(prefix + "x", Integer.toString(key.pos.getX()));
             properties.setProperty(prefix + "y", Integer.toString(key.pos.getY()));
             properties.setProperty(prefix + "z", Integer.toString(key.pos.getZ()));
-            properties.setProperty(prefix + "result",
-                batch.result == ModItems.RED_WINE ? "tavern:red_wine" : "tavern:berry_wine");
+            properties.setProperty(prefix + "result", resultId(batch.result));
             properties.setProperty(prefix + "remaining", Integer.toString(batch.ticksRemaining));
             properties.setProperty(prefix + "ready", Boolean.toString(batch.ready));
         }
