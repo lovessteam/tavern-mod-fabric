@@ -699,7 +699,7 @@ public final class TavernVisitors {
 
         BlockPos center = visitor.blockPosition();
         for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-8, -3, -8), center.offset(8, 3, 8))) {
+                center.offset(-5, -2, -5), center.offset(5, 2, 5))) {
             if (!(level.getBlockEntity(pos) instanceof Container container)) continue;
             for (int slot = 0; slot < container.getContainerSize(); slot++) {
                 if (!container.getItem(slot).is(visit.order)) continue;
@@ -707,8 +707,16 @@ public final class TavernVisitors {
                 if (food.isEmpty()) continue;
                 container.setChanged();
                 if (!TavernEconomy.give(visit.owner, price)) {
-                    container.setItem(slot, container.getItem(slot).isEmpty()
-                        ? food : container.getItem(slot));
+                    ItemStack remaining = container.getItem(slot);
+                    if (remaining.isEmpty()) {
+                        container.setItem(slot, food);
+                    } else if (ItemStack.isSameItemSameComponents(remaining, food)
+                            && remaining.getCount() < remaining.getMaxStackSize()) {
+                        remaining.grow(food.getCount());
+                    } else {
+                        level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level,
+                            pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, food));
+                    }
                     container.setChanged();
                     return false;
                 }
