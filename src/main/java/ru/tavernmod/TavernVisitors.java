@@ -286,8 +286,57 @@ public final class TavernVisitors {
         return spawned;
     }
 
+    private static final String[] LOOK_DIALOGUE = {
+        "Добрый вечер! У вас здесь уютно.",
+        "Хорошее место, чтобы отдохнуть.",
+        "Что сегодня посоветуете попробовать?",
+        "Кажется, сегодня будет отличный вечер.",
+        "Не забудьте про мой заказ!",
+        "У вас всегда так оживлённо?",
+        "Приятная таверна. Загляну ещё."
+    };
+    private static final String[] BLOCKED_DIALOGUE = {
+        "Извините, можно пройти?",
+        "Вы немного загораживаете дорогу.",
+        "Осторожнее, пожалуйста, я тут прохожу.",
+        "Позвольте протиснуться.",
+        "Не могли бы вы чуть отойти?"
+    };
+
+    private static void sayTo(ServerPlayer player, Visit visit, Villager visitor, String[] lines) {
+        if (visit.age < visit.nextSpeechAt) return;
+        player.sendSystemMessage(Component.literal("<Посетитель> "
+            + lines[visitor.getRandom().nextInt(lines.length)]));
+        visit.nextSpeechAt = visit.age + 160 + visitor.getRandom().nextInt(120);
+    }
+
+    private static void checkLookDialogue(Villager visitor, Visit visit, ServerLevel level) {
+        if (visit.age < visit.nextSpeechAt) return;
+        for (ServerPlayer player : level.players()) {
+            if (visitor.distanceToSqr(player) > 36.0 || !player.hasLineOfSight(visitor)) continue;
+            net.minecraft.world.phys.Vec3 toVisitor = visitor.getEyePosition()
+                .subtract(player.getEyePosition()).normalize();
+            if (player.getLookAngle().dot(toVisitor) >= 0.985) {
+                sayTo(player, visit, visitor, LOOK_DIALOGUE);
+                return;
+            }
+        }
+    }
+
+    private static void checkBlockingDialogue(Villager visitor, Visit visit, ServerLevel level, AABB nextBox) {
+        if (visit.age < visit.nextSpeechAt) return;
+        AABB blockedArea = nextBox.inflate(0.18, 0.05, 0.18);
+        for (ServerPlayer player : level.players()) {
+            if (blockedArea.intersects(player.getBoundingBox())) {
+                sayTo(player, visit, visitor, BLOCKED_DIALOGUE);
+                return;
+            }
+        }
+    }
+
     private static void updateVisitor(Villager visitor, Visit visit, ServerLevel level) {
         visit.age++;
+        checkLookDialogue(visitor, visit, level);
         if (visit.age > 7200) {
             releaseSeat(visitor.getUUID());
             VISITS.remove(visitor.getUUID());
@@ -324,6 +373,7 @@ public final class TavernVisitors {
                     visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
                     visitor.setPose(Pose.STANDING);
                 } else {
+                    checkBlockingDialogue(visitor, visit, level, nextBox);
                     // Recalculate the route if another entity or block obstructs the exit.
                     visit.path = findPathAway(level, visitor, visitor.blockPosition());
                     visit.pathIndex = 0;
@@ -381,6 +431,7 @@ public final class TavernVisitors {
                         visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
                         visitor.setPose(Pose.STANDING);
                     } else {
+                        checkBlockingDialogue(visitor, visit, level, nextBox);
                         releaseSeat(visitor.getUUID());
                         visit.seat = null;
                         visit.path = null;
@@ -651,6 +702,7 @@ public final class TavernVisitors {
         private int seatTime;
         private int nextReminderAt = 400;
         private int nextIdleLookAt = 40;
+        private int nextSpeechAt = 100;
         private float idleLookYaw;
 
         private Visit(UUID owner) {
