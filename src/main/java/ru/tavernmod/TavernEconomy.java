@@ -22,6 +22,8 @@ public final class TavernEconomy {
     public static final int STARTING_BALANCE = 25;
     private static final ConcurrentMap<UUID, Integer> BALANCES = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> REPUTATION = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<UUID, Integer> COMPLETED_ORDERS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<UUID, Integer> TOTAL_EARNINGS = new ConcurrentHashMap<>();
     private static Path saveFile;
 
     private TavernEconomy() {}
@@ -30,6 +32,8 @@ public final class TavernEconomy {
         saveFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-economy.properties");
         BALANCES.clear();
         REPUTATION.clear();
+        COMPLETED_ORDERS.clear();
+        TOTAL_EARNINGS.clear();
 
         if (!Files.exists(saveFile)) {
             save();
@@ -41,7 +45,15 @@ public final class TavernEconomy {
             properties.load(input);
             for (String key : properties.stringPropertyNames()) {
                 try {
-                    if (key.startsWith("reputation.")) {
+                    if (key.startsWith("orders.")) {
+                        UUID playerId = UUID.fromString(key.substring("orders.".length()));
+                        int orders = Integer.parseInt(properties.getProperty(key));
+                        if (orders >= 0) COMPLETED_ORDERS.put(playerId, orders);
+                    } else if (key.startsWith("earnings.")) {
+                        UUID playerId = UUID.fromString(key.substring("earnings.".length()));
+                        int earnings = Integer.parseInt(properties.getProperty(key));
+                        if (earnings >= 0) TOTAL_EARNINGS.put(playerId, earnings);
+                    } else if (key.startsWith("reputation.")) {
                         UUID playerId = UUID.fromString(key.substring("reputation.".length()));
                         int reputation = Integer.parseInt(properties.getProperty(key));
                         if (reputation >= 0) REPUTATION.put(playerId, Math.min(100, reputation));
@@ -73,6 +85,16 @@ public final class TavernEconomy {
         save();
         return STARTING_BALANCE;
     }
+
+    public static synchronized void recordOrder(UUID playerId, int amount) {
+        if (amount <= 0) return;
+        COMPLETED_ORDERS.merge(playerId, 1, (oldValue, one) -> oldValue == Integer.MAX_VALUE ? oldValue : oldValue + one);
+        TOTAL_EARNINGS.merge(playerId, amount, (oldValue, added) -> oldValue > Integer.MAX_VALUE - added ? Integer.MAX_VALUE : oldValue + added);
+        save();
+    }
+
+    public static synchronized int completedOrders(UUID playerId) { return COMPLETED_ORDERS.getOrDefault(playerId, 0); }
+    public static synchronized int totalEarnings(UUID playerId) { return TOTAL_EARNINGS.getOrDefault(playerId, 0); }
 
     public static synchronized int reputation(UUID playerId) {
         return REPUTATION.getOrDefault(playerId, 0);
@@ -126,6 +148,8 @@ public final class TavernEconomy {
             properties.setProperty(playerId.toString(), Integer.toString(balance)));
         REPUTATION.forEach((playerId, reputation) ->
             properties.setProperty("reputation." + playerId, Integer.toString(reputation)));
+        COMPLETED_ORDERS.forEach((playerId, orders) -> properties.setProperty("orders." + playerId, Integer.toString(orders)));
+        TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));
 
         Path temporaryFile = saveFile.resolveSibling(saveFile.getFileName() + ".tmp");
         try {
