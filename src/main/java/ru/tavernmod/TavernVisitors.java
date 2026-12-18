@@ -264,7 +264,7 @@ public final class TavernVisitors {
             if (!(created instanceof Villager visitor)) continue;
 
             visitor.setPos(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5);
-            if (!level.noCollision(visitor)) {
+            if (!level.noCollision(visitor, visitor.getBoundingBox())) {
                 visitor.discard();
                 continue;
             }
