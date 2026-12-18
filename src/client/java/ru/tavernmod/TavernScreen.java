@@ -11,6 +11,7 @@ public final class TavernScreen extends Screen {
     private static String lastMessage = "Подключение к таверне...";
     private static int balance, reputation, orders, earnings, foodOrders, drinkOrders, visitors, seated, waiting;
     private static int tables, advertising, kitchen, drinkPrice = 3, foodPrice = 5;
+    private static String[] pendingOrders = new String[0];
     private int purchaseQuantity = 1;
     private int page;
     private Button statusButton;
@@ -40,6 +41,7 @@ public final class TavernScreen extends Screen {
                 drinkPrice = Integer.parseInt(p[12]);
                 foodPrice = Integer.parseInt(p[13]);
                 lastMessage = p[14];
+                pendingOrders = p.length > 15 && !p[15].isEmpty() ? p[15].split("\\|") : new String[0];
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -64,7 +66,7 @@ public final class TavernScreen extends Screen {
         int left = (width - panelWidth) / 2;
         int top = Math.max(8, (height - 330) / 2);
         int gap = 6;
-        int tabWidth = (panelWidth - 24 - gap * 3) / 4;
+        int tabWidth = (panelWidth - 24 - gap * 4) / 5;
 
         addRenderableWidget(Button.builder(Component.literal("Обзор"), b -> setPage(0))
             .bounds(left + 12, top + 28, tabWidth, 20).build());
@@ -72,8 +74,10 @@ public final class TavernScreen extends Screen {
             .bounds(left + 12 + tabWidth + gap, top + 28, tabWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Магазин"), b -> setPage(2))
             .bounds(left + 12 + (tabWidth + gap) * 2, top + 28, tabWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Улучшения"), b -> setPage(3))
+        addRenderableWidget(Button.builder(Component.literal("Улучш."), b -> setPage(3))
             .bounds(left + 12 + (tabWidth + gap) * 3, top + 28, tabWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Заказы"), b -> setPage(4))
+            .bounds(left + 12 + (tabWidth + gap) * 4, top + 28, tabWidth, 20).build());
 
         statusButton = Button.builder(Component.literal(lastMessage), b -> request("refresh"))
             .bounds(left + 12, top + 274, panelWidth - 24, 20).build();
@@ -178,6 +182,17 @@ public final class TavernScreen extends Screen {
             addInfo(x + 54, y + 156, 220, "Количество: " + purchaseQuantity + " шт.");
             addLocalButton(x + 282, y + 156, 48, "+", () -> { purchaseQuantity = Math.min(64, purchaseQuantity + 1); refreshPage(); });
             addInfo(x, y + 184, panelWidthSafe(), "Цена указана за всю выбранную партию (монеты).");
+        } else if (page == 4) {
+            addInfo(x, y - 22, panelWidthSafe(), "ОЖИДАЮТ ПОДАЧИ: " + pendingOrders.length);
+            if (pendingOrders.length == 0) {
+                addInfo(x, y + 8, panelWidthSafe(), "Пока нет заказов, ожидающих подачи.");
+                addInfo(x, y + 36, panelWidthSafe(), "Посетители сделают заказ, когда сядут за столик.");
+            } else {
+                for (int i = 0; i < pendingOrders.length; i++) {
+                    addInfo(x, y + i * 25, panelWidthSafe(),
+                        (i + 1) + ". " + pendingOrders[i] + " — ожидает подачи");
+                }
+            }
         } else {
             addInfo(x, y, w, "Столы: " + tables + "/3");
             addActionButton(right, y, w, (TavernEconomy.upgradeCost("tables", tables) < 0 ? "MAX" : "Купить — " + TavernEconomy.upgradeCost("tables", tables)), "upgrade:tables");
