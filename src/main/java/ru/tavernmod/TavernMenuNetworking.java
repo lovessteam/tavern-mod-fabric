@@ -1,0 +1,91 @@
+package ru.tavernmod;
+
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.UUID;
+
+public final class TavernMenuNetworking {
+    private TavernMenuNetworking() {}
+
+    public static void register() {
+        PayloadTypeRegistry.playC2S().register(TavernMenuRequest.TYPE, TavernMenuRequest.CODEC);
+        PayloadTypeRegistry.playS2C().register(TavernMenuResponse.TYPE, TavernMenuResponse.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(TavernMenuRequest.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            String message = handle(player, payload.action());
+            sendState(player, message);
+        });
+    }
+
+    private static String handle(ServerPlayer player, String action) {
+        UUID id = player.getUUID();
+        String[] parts = action.split(":");
+        if (parts.length == 0) return "Неизвестное действие";
+        try {
+            switch (parts[0]) {
+                case "refresh" -> { return "Данные обновлены"; }
+                case "buy" -> {
+                    if (parts.length != 3) return "Неверные параметры покупки";
+                    String name = parts[1];
+                    int count = Integer.parseInt(parts[2]);
+                    if (count < 1 || count > 64) return "Количество должно быть от 1 до 64";
+                    Item item = TavernCommands.shopItem(name);
+                    int price = TavernCommands.shopPrice(name);
+                    if (item == null || price < 0) return "Такого товара нет в магазине";
+                    int total = price * count;
+                    if (!TavernEconomy.spend(id, total)) return "Недостаточно монет: нужно " + total;
+                    ItemStack stack = new ItemStack(item, count);
+                    if (!player.getInventory().add(stack)) {
+                        TavernEconomy.give(id, total);
+                        return "Нет места в инвентаре, покупка отменена";
+                    }
+                    return "Куплено: " + count + " шт. за " + total + " монет";
+                }
+                case "upgrade" -> {
+                    if (parts.length != 2) return "Не выбрано улучшение";
+                    String name = parts[1];
+                    int level = TavernEconomy.upgradeLevel(id, name);
+                    int cost = TavernEconomy.upgradeCost(name, level);
+                    if (cost < 0) return "Улучшение уже максимального уровня или не существует";
+                    if (!TavernEconomy.purchaseUpgrade(id, name)) return "Не хватает монет: нужно " + cost;
+                    return "Улучшение приобретено: " + name + " " + (level + 1) + "/3";
+                }
+                case "visitor_spawn" -> {
+                    int spawned = TavernVisitors.spawnFor(player, 1);
+                    return spawned > 0 ? "Новый посетитель приглашён" : "Нет свободных мест или рядом нет подходящей площадки";
+                }
+                case "visitor_clear" -> {
+                    int removed = TavernVisitors.clearFor(player);
+                    return "Убрано посетителей: " + removed;
+                }
+                default -> { return "Неизвестное действие"; }
+            }
+        } catch (RuntimeException exception) {
+            return "Не удалось выполнить действие";
+        }
+    }
+
+    private static void sendState(ServerPlayer player, String message) {
+        UUID id = player.getUUID();
+        int reputation = TavernEconomy.reputation(id);
+        int active = TavernVisitors.activeCount(id);
+        int seated = TavernVisitors.seatedCount(id);
+        int waiting = Math.max(0, active - seated);
+        String data = TavernEconomy.balance(id) + ";"
+            + reputation + ";"
+            + TavernEconomy.completedOrders(id) + ";"
+            + TavernEconomy.totalEarnings(id) + ";"
+            + active + ";"
+            + seated + ";"
+            + waiting + ";"
+            + TavernEconomy.upgradeLevel(id, "tables") + ";"
+            + TavernEconomy.upgradeLevel(id, "advertising") + ";"
+            + TavernEconomy.upgradeLevel(id, "kitchen") + ";"
+            + message.replace(';', ',');
+        ServerPlayNetworking.send(player, new TavernMenuResponse(data));
+    }
+}
