@@ -2,9 +2,9 @@
   "textures": {
     "side": "tavern:block/barrel_side",
     "top": "tavern:block/barrel_top",
-    "bottom": "minecraft:block/barrel_bottom",
+    "bottom": "tavern:block/barrel_top",
     "tap": "tavern:block/barrel_tap",
-    "band": "minecraft:block/iron_block",
+    "band": "tavern:block/barrel_band",
     "particle": "tavern:block/barrel_side"
   },
   "elements": [
@@ -36,7 +36,7 @@
           "texture": "#side"
         },
         "down": {
-          "texture": "#side"
+          "texture": "#bottom"
         }
       }
     },
@@ -85,16 +85,16 @@
       ],
       "faces": {
         "north": {
-          "texture": "#top"
+          "texture": "#side"
         },
         "south": {
-          "texture": "#top"
+          "texture": "#side"
         },
         "east": {
-          "texture": "#top"
+          "texture": "#side"
         },
         "west": {
-          "texture": "#top"
+          "texture": "#side"
         },
         "up": {
           "texture": "#top"
