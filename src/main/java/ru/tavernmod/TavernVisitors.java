@@ -637,6 +637,18 @@ public final class TavernVisitors {
                             + " — поднеси его к столику (" + quotedPrice + " монет)."));
                     }
                 } else {
+                    // Guests who ordered more than once may leave a small tip.
+                    if (visit.orderCount > 1 && visitor.getRandom().nextInt(100) < 45) {
+                        int tip = 1 + visitor.getRandom().nextInt(Math.min(3, visit.orderCount));
+                        if (TavernEconomy.give(visit.owner, tip)) {
+                            TavernEconomy.recordTip(visit.owner, tip);
+                            ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                            if (owner != null) {
+                                owner.sendSystemMessage(Component.literal("Довольный посетитель оставил чаевые: +"
+                                    + tip + " монеты."));
+                            }
+                        }
+                    }
                     visit.path = findPathAway(level, visitor, visitor.blockPosition());
                     visit.pathIndex = 0;
                     visit.leaving = true;
