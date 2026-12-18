@@ -194,8 +194,8 @@ public final class TavernScreen extends Screen {
                 addInfo(x, y + 36, panelWidthSafe(), "Новые заказы появятся после посадки гостей.");
             } else {
                 for (int i = 0; i < pendingOrders.length; i++) {
-                    addInfo(x, y + i * 25, panelWidthSafe(),
-                        pendingOrders[i]);
+                    addInfo(x, y + i * 25, 270, pendingOrders[i]);
+                    addActionButton(x + 276, y + i * 25, 60, "Отмена", "cancel_order:" + i);
                 }
             }
         } else {
