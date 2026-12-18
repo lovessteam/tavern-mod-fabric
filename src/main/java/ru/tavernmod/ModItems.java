@@ -31,21 +31,21 @@ public final class ModItems {
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
 
     // Beer, cider and mead give mild beneficial effects; intoxication is tracked separately.
-    public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
-    public static final Item CIDER = registerDrink("cider", 2, 0.3F, 0, 0, 0, 0);
-    public static final Item MEAD = registerDrink("mead", 2, 0.4F, 0, 0, 0, 0);
-    public static final Item STOUT = registerDrink("stout", 2, 0.4F, 0, 0, 0, 0);
-    public static final Item LAGER = registerDrink("lager", 2, 0.3F, 0, 0, 0, 0);
-    public static final Item PORTER = registerDrink("porter", 2, 0.4F, 0, 0, 0, 0);
+    public static final Item ALE = "ale", 1, 0.2F, 0, 0, 0, 0);
+    public static final Item CIDER = "cider", 2, 0.3F, 0, 0, 0, 0);
+    public static final Item MEAD = "mead", 2, 0.4F, 0, 0, 0, 0);
+    public static final Item STOUT = "stout", 2, 0.4F, 0, 0, 0, 0);
+    public static final Item LAGER = "lager", 2, 0.3F, 0, 0, 0, 0);
+    public static final Item PORTER = "porter", 2, 0.4F, 0, 0, 0, 0);
 
     // Other alcoholic drinks no longer cause nausea immediately.
-    public static final Item RED_WINE = registerDrink("red_wine", 1, 0.2F, 30, 15, 0, 0);
-    public static final Item BERRY_WINE = registerDrink("berry_wine", 2, 0.3F, 28, 14, 0, 0);
-    public static final Item CHERRY_LIQUEUR = registerDrink("cherry_liqueur", 2, 0.2F, 32, 16, 5, 0);
-    public static final Item JAGERMEISTER = registerDrink("jagermeister", 1, 0.1F, 35, 18, 8, 0);
-    public static final Item RUM = registerDrink("rum", 1, 0.1F, 40, 20, 10, 0);
-    public static final Item WHISKEY = registerDrink("whiskey", 1, 0.1F, 45, 22, 12, 0);
-    public static final Item VODKA = registerDrink("vodka", 1, 0.1F, 50, 25, 15, 0);
+    public static final Item RED_WINE = "red_wine", 1, 0.2F, 0, 15, 0, 0);
+    public static final Item BERRY_WINE = "berry_wine", 2, 0.3F, 0, 14, 0, 0);
+    public static final Item CHERRY_LIQUEUR = "cherry_liqueur", 2, 0.2F, 0, 16, 5, 0);
+    public static final Item JAGERMEISTER = "jagermeister", 1, 0.1F, 0, 18, 8, 0);
+    public static final Item RUM = "rum", 1, 0.1F, 0, 20, 10, 0);
+    public static final Item WHISKEY = "whiskey", 1, 0.1F, 0, 22, 12, 0);
+    public static final Item VODKA = "vodka", 1, 0.1F, 0, 25, 15, 0);
     public static final Item RED_BULL = registerEnergyDrink();
 
     public static final Item TAVERN_STEW = registerFood("tavern_stew", 8, 0.8F);
