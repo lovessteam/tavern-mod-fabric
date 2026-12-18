@@ -321,6 +321,7 @@ public final class TavernBlocks {
             }
             if (pour.ticksRemaining <= 0) {
                 BATCHES.remove(key);
+                saveFermentation(server);
                 var finishedDrink = new net.minecraft.world.item.ItemStack(pour.result);
                 net.minecraft.server.level.ServerPlayer recipient = server.getPlayerList().getPlayer(pour.playerId);
                 if (recipient != null) {
