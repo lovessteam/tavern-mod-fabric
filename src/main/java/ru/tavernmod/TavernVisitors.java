@@ -47,6 +47,23 @@ public final class TavernVisitors {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
             dispatcher.register(Commands.literal("tavern")
                 .then(Commands.literal("visitors")
+                    .then(Commands.literal("status")
+                        .executes(context -> {
+                            ServerPlayer player = context.getSource().getPlayerOrException();
+                            UUID ownerId = player.getUUID();
+                            long active = VISITS.values().stream()
+                                .filter(visit -> visit.owner.equals(ownerId)).count();
+                            long seated = VISITS.values().stream()
+                                .filter(visit -> visit.owner.equals(ownerId) && visit.seated).count();
+                            long waiting = VISITS.values().stream()
+                                .filter(visit -> visit.owner.equals(ownerId) && !visit.seated).count();
+                            int maximum = maximumVisitors(TavernEconomy.reputation(ownerId));
+                            context.getSource().sendSuccess(() -> Component.literal(
+                                "Посетители: " + active + "/" + maximum
+                                    + " | за столиками: " + seated + " | ожидают места: " + waiting + "."),
+                                false);
+                            return 1;
+                        }))
                     .then(Commands.literal("spawn")
                         .then(Commands.argument("количество", IntegerArgumentType.integer(1, 12))
                             .executes(context -> {
