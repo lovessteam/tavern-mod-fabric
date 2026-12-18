@@ -23,6 +23,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 
 import java.util.ArrayDeque;
@@ -591,6 +592,11 @@ public final class TavernVisitors {
                 }
             }
 
+            // Food orders can be self-served from nearby tavern storage containers.
+            if (!visit.served && isFoodOrder(visit.order) && visit.age % 20 == 0) {
+                tryServeFoodFromNearbyStorage(level, visitor, visit);
+            }
+
             // Guests occasionally ask about an order that has been waiting for a while.
             if (!visit.served && visit.age - visit.seatTime >= visit.nextWaitDialogueAt) {
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
@@ -685,6 +691,43 @@ public final class TavernVisitors {
                 visitor.discard();
             }
         }
+    }
+
+    private static boolean tryServeFoodFromNearbyStorage(ServerLevel level, Villager visitor, Visit visit) {
+        int price = orderPrice(visit.order, visit.owner) + TavernEconomy.foodOrderBonus(visit.owner);
+        if (TavernEconomy.balance(visit.owner) > Integer.MAX_VALUE - price) return false;
+
+        BlockPos center = visitor.blockPosition();
+        for (BlockPos pos : BlockPos.betweenClosed(
+                center.offset(-8, -3, -8), center.offset(8, 3, 8))) {
+            if (!(level.getBlockEntity(pos) instanceof Container container)) continue;
+            for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                if (!container.getItem(slot).is(visit.order)) continue;
+                ItemStack food = container.removeItem(slot, 1);
+                if (food.isEmpty()) continue;
+                container.setChanged();
+                if (!TavernEconomy.give(visit.owner, price)) {
+                    container.setItem(slot, container.getItem(slot).isEmpty()
+                        ? food : container.getItem(slot));
+                    container.setChanged();
+                    return false;
+                }
+                TavernEconomy.recordOrder(visit.owner, price, true);
+                visit.served = true;
+                visit.servedAt = visit.age;
+                visitor.setItemSlot(EquipmentSlot.MAINHAND, food);
+                visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
+                int reputation = TavernEconomy.addReputation(visit.owner, 1);
+                ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                if (owner != null) {
+                    owner.sendSystemMessage(Component.literal("Посетитель сам взял еду из ближайшего сундука: "
+                        + itemName(visit.order) + ". Получено " + price
+                        + " монет. Репутация: " + reputation + "/100."));
+                }
+                return true;
+            }
+        }
+        return false;
     }
 
     private static net.minecraft.core.Direction seatTableDirection(ServerLevel level, BlockPos seat) {
