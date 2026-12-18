@@ -6,35 +6,42 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
 /**
- * Compact client-side control panel. Actions are sent as normal server commands,
- * so the server remains authoritative for balances, reputation and statistics.
+ * Tavern dashboard. Commands are handled by the server, which remains
+ * authoritative for all player balances, reputation and visitor state.
  */
 public final class TavernScreen extends Screen {
     public TavernScreen() {
-        super(Component.literal("Таверна"));
+        super(Component.literal("Управление таверной"));
     }
 
     @Override
     protected void init() {
-        int panelWidth = 256;
+        int panelWidth = 292;
         int left = (this.width - panelWidth) / 2;
-        int top = (this.height - 222) / 2;
-        int center = left + panelWidth / 2;
+        int top = (this.height - 246) / 2;
+        int columnGap = 8;
+        int buttonWidth = (panelWidth - 24) / 2;
+        int right = left + 12 + buttonWidth + columnGap;
 
         addRenderableWidget(Button.builder(Component.literal("Баланс"), button -> runTavernCommand("balance"))
-            .bounds(center - 116, top + 38, 108, 20).build());
+            .bounds(left + 12, top + 34, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Репутация"), button -> runTavernCommand("reputation"))
-            .bounds(center + 8, top + 38, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Статистика"), button -> runTavernCommand("stats"))
-            .bounds(center - 116, top + 66, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Меню заказов"), button -> runTavernCommand("menu"))
-            .bounds(center + 8, top + 66, 108, 20).build());
+            .bounds(right, top + 34, buttonWidth, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("Статистика дохода"), button -> runTavernCommand("stats"))
+            .bounds(left + 12, top + 62, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Меню и цены"), button -> runTavernCommand("menu"))
+            .bounds(right, top + 62, buttonWidth, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("Статус посетителей"), button -> runTavernCommand("visitors status"))
+            .bounds(left + 12, top + 100, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Позвать посетителя"), button -> runTavernCommand("visitors spawn 1"))
-            .bounds(center - 116, top + 94, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Убрать посетителей"), button -> runTavernCommand("visitors clear"))
-            .bounds(center + 8, top + 94, 108, 20).build());
+            .bounds(right, top + 100, buttonWidth, 20).build());
+
+        addRenderableWidget(Button.builder(Component.literal("Убрать своих посетителей"), button -> runTavernCommand("visitors clear"))
+            .bounds(left + 12, top + 128, panelWidth - 24, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Закрыть"), button -> onClose())
-            .bounds(center - 40, top + 178, 80, 20).build());
+            .bounds(this.width / 2 - 48, top + 194, 96, 20).build());
     }
 
     private void runTavernCommand(String command) {
