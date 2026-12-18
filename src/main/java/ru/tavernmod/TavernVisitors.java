@@ -534,17 +534,28 @@ public final class TavernVisitors {
                     nearbyPlayer = candidate;
                 }
             }
+            net.minecraft.core.Direction tableDirection = seatTableDirection(level, visit.seat);
+            if (tableDirection != null) {
+                float tableYaw = (float) Math.toDegrees(Math.atan2(
+                    -tableDirection.getStepX(), tableDirection.getStepZ()));
+                visitor.setYRot(tableYaw);
+            }
             if (nearbyPlayer != null) {
                 double dx = nearbyPlayer.getX() - visitor.getX();
                 double dz = nearbyPlayer.getZ() - visitor.getZ();
-                float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                float targetYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                float relativeYaw = visitor.getYRot()
+                    + net.minecraft.util.Mth.clamp(
+                        net.minecraft.util.Mth.wrapDegrees(targetYaw - visitor.getYRot()), -55.0F, 55.0F);
                 if (visit.age % 10 == 0) {
-                    visitor.setYRot(yaw);
-                    visitor.setYHeadRot(yaw);
+                    float currentHeadYaw = visitor.getYHeadRot();
+                    float difference = net.minecraft.util.Mth.wrapDegrees(relativeYaw - currentHeadYaw);
+                    visitor.setYHeadRot(currentHeadYaw
+                        + net.minecraft.util.Mth.clamp(difference, -6.0F, 6.0F));
                 }
                 visit.nextIdleLookAt = visit.age + 60 + visitor.getRandom().nextInt(100);
             } else {
-                // With nobody nearby, guests occasionally glance around the room.
+                // Keep the body facing the table while the head occasionally looks around.
                 if (visit.age >= visit.nextIdleLookAt) {
                     visit.idleLookYaw = visitor.getYRot()
                         + visitor.getRandom().nextInt(111) - 55;
@@ -552,7 +563,8 @@ public final class TavernVisitors {
                 }
                 float currentHeadYaw = visitor.getYHeadRot();
                 float yawDifference = net.minecraft.util.Mth.wrapDegrees(visit.idleLookYaw - currentHeadYaw);
-                visitor.setYHeadRot(currentHeadYaw + net.minecraft.util.Mth.clamp(yawDifference, -3.0F, 3.0F));
+                visitor.setYHeadRot(currentHeadYaw
+                    + net.minecraft.util.Mth.clamp(yawDifference, -3.0F, 3.0F));
             }
 
             // Guests occasionally ask about an order that has been waiting for a while.
