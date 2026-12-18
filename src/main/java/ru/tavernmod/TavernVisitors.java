@@ -222,7 +222,7 @@ public final class TavernVisitors {
         Map.Entry<UUID, Visit> selected = queue.get(orderIndex);
         releaseSeat(selected.getKey());
         VISITS.remove(selected.getKey());
-        for (ServerLevel level : player.serverLevel().getServer().getAllLevels()) {
+        for (ServerLevel level : ((ServerLevel) player.level()).getServer().getAllLevels()) {
             Entity entity = level.getEntity(selected.getKey());
             if (entity instanceof Villager visitor) {
                 visitor.discard();
