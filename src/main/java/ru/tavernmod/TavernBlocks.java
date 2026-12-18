@@ -79,7 +79,7 @@ public final class TavernBlocks {
     private static Block registerBarrel() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "fermenting_barrel");
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
-        Block block = new BarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(blockKey));
+        Block block = new FermentingBarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(blockKey));
         Registry.register(BuiltInRegistries.BLOCK, id, block);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
@@ -187,7 +187,7 @@ public final class TavernBlocks {
                 held.shrink(1);
                 ACTIVE_POURS.put(key, new PouringBatch(batch.result, player.getUUID(), 32));
                 serverLevel.setBlock(pos, serverLevel.getBlockState(pos)
-                    .setValue(BarrelBlock.OPEN, true), 3);
+                    .setValue(FermentingBarrelBlock.OPEN, true), 3);
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
                     SoundSource.BLOCKS, 0.9F, 1.0F);
                 player.sendSystemMessage(Component.translatable("message.tavern.pouring"));
@@ -507,7 +507,7 @@ public final class TavernBlocks {
             BarrelKey key = entry.getKey();
             PouringBatch pour = entry.getValue();
             if (--pour.ticksRemaining % 4 == 0) {
-                net.minecraft.core.Direction facing = key.level.getBlockState(key.pos).hasProperty(BarrelBlock.FACING)
+                net.minecraft.core.Direction facing = key.level.getBlockState(key.pos).hasProperty(FermentingBarrelBlock.FACING)
                     ? key.level.getBlockState(key.pos).getValue(BarrelBlock.FACING)
                     : net.minecraft.core.Direction.NORTH;
                 double x = key.pos.getX() + 0.5 + facing.getStepX() * 0.56;
