@@ -149,8 +149,8 @@ public final class TavernBlocks {
                     "message.tavern.started_cider");
                 return InteractionResult.SUCCESS;
             }
-            if (held.is(Items.HONEY_BOTTLE) && held.getCount() >= 2) {
-                startBatch(serverLevel, pos, key, player, held, ModItems.MEAD, 2,
+            if (held.is(Items.HONEYCOMB) && held.getCount() >= 3) {
+                startBatch(serverLevel, pos, key, player, held, ModItems.MEAD, 3,
                     "message.tavern.started_mead");
                 return InteractionResult.SUCCESS;
             }
