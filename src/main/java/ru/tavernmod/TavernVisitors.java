@@ -570,8 +570,9 @@ public final class TavernVisitors {
             // A guest can pick up their exact drink order from a stocked wine rack.
             if (!visit.served && !isFoodOrder(visit.order) && visit.age % 20 == 0) {
                 int drinkPrice = orderPrice(visit.order, visit.owner);
-                if (TavernEconomy.give(visit.owner, drinkPrice)
-                        && TavernBlocks.takeDrinkFromRack(level, visitor.blockPosition(), visit.order)) {
+                if (TavernEconomy.balance(visit.owner) <= Integer.MAX_VALUE - drinkPrice
+                        && TavernBlocks.takeDrinkFromRack(level, visitor.blockPosition(), visit.order)
+                        && TavernEconomy.give(visit.owner, drinkPrice)) {
                     TavernEconomy.recordOrder(visit.owner, drinkPrice, false);
                     visit.served = true;
                     visit.servedAt = visit.age;
