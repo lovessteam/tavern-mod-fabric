@@ -24,6 +24,7 @@ public final class TavernEconomy {
     private static final ConcurrentMap<UUID, Integer> REPUTATION = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> COMPLETED_ORDERS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> TOTAL_EARNINGS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Integer> UPGRADES = new ConcurrentHashMap<>();
     private static Path saveFile;
 
     private TavernEconomy() {}
@@ -34,6 +35,7 @@ public final class TavernEconomy {
         REPUTATION.clear();
         COMPLETED_ORDERS.clear();
         TOTAL_EARNINGS.clear();
+        UPGRADES.clear();
 
         if (!Files.exists(saveFile)) {
             save();
@@ -45,7 +47,11 @@ public final class TavernEconomy {
             properties.load(input);
             for (String key : properties.stringPropertyNames()) {
                 try {
-                    if (key.startsWith("orders.")) {
+                    if (key.startsWith("upgrade.")) {
+                        String upgradeKey = key.substring("upgrade.".length());
+                        int level = Integer.parseInt(properties.getProperty(key));
+                        if (level >= 0 && level <= 3) UPGRADES.put(upgradeKey, level);
+                    } else if (key.startsWith("orders.")) {
                         UUID playerId = UUID.fromString(key.substring("orders.".length()));
                         int orders = Integer.parseInt(properties.getProperty(key));
                         if (orders >= 0) COMPLETED_ORDERS.put(playerId, orders);
@@ -95,6 +101,52 @@ public final class TavernEconomy {
 
     public static synchronized int completedOrders(UUID playerId) { return COMPLETED_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int totalEarnings(UUID playerId) { return TOTAL_EARNINGS.getOrDefault(playerId, 0); }
+
+    public static synchronized boolean spend(UUID playerId, int amount) {
+        if (amount <= 0) return false;
+        int current = balance(playerId);
+        if (current < amount) return false;
+        BALANCES.put(playerId, current - amount);
+        save();
+        return true;
+    }
+
+    public static synchronized int upgradeLevel(UUID playerId, String upgrade) {
+        return UPGRADES.getOrDefault(upgrade + "." + playerId, 0);
+    }
+
+    public static int upgradeCost(String upgrade, int currentLevel) {
+        if (currentLevel < 0 || currentLevel >= 3) return -1;
+        int base = switch (upgrade) {
+            case "tables" -> 50;
+            case "advertising" -> 75;
+            case "kitchen" -> 100;
+            default -> -1;
+        };
+        return base < 0 ? -1 : base * (currentLevel + 1);
+    }
+
+    public static synchronized boolean purchaseUpgrade(UUID playerId, String upgrade) {
+        int level = upgradeLevel(playerId, upgrade);
+        int cost = upgradeCost(upgrade, level);
+        if (cost < 0 || !spend(playerId, cost)) return false;
+        UPGRADES.put(upgrade + "." + playerId, level + 1);
+        save();
+        return true;
+    }
+
+    public static synchronized int foodOrderBonus(UUID playerId) {
+        return upgradeLevel(playerId, "kitchen");
+    }
+
+    public static synchronized int visitorCapacityBonus(UUID playerId) {
+        return upgradeLevel(playerId, "tables") * 2;
+    }
+
+    public static synchronized int arrivalInterval(UUID playerId, int baseInterval) {
+        int reductionPercent = upgradeLevel(playerId, "advertising") * 10;
+        return Math.max(300, baseInterval * (100 - reductionPercent) / 100);
+    }
 
     public static synchronized int reputation(UUID playerId) {
         return REPUTATION.getOrDefault(playerId, 0);
@@ -150,6 +202,7 @@ public final class TavernEconomy {
             properties.setProperty("reputation." + playerId, Integer.toString(reputation)));
         COMPLETED_ORDERS.forEach((playerId, orders) -> properties.setProperty("orders." + playerId, Integer.toString(orders)));
         TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));
+        UPGRADES.forEach((key, level) -> properties.setProperty("upgrade." + key, Integer.toString(level)));
 
         Path temporaryFile = saveFile.resolveSibling(saveFile.getFileName() + ".tmp");
         try {
