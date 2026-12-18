@@ -1,13 +1,20 @@
 package ru.tavernmod;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -17,20 +24,21 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 public final class ModItems {
+    private static final Map<UUID, Integer> ALCOHOL_DRINK_COUNTS = new HashMap<>();
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
 
-    // Mild drinks: short nausea and a little sluggishness.
-    public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 8, 0, 0);
-    public static final Item CIDER = registerDrink("cider", 2, 0.3F, 0, 9, 0, 0);
-    public static final Item MEAD = registerDrink("mead", 2, 0.4F, 0, 10, 0, 0);
-    public static final Item STOUT = registerDrink("stout", 2, 0.4F, 0, 11, 0, 0);
-    public static final Item LAGER = registerDrink("lager", 2, 0.3F, 0, 8, 0, 0);
-    public static final Item PORTER = registerDrink("porter", 2, 0.4F, 22, 11, 0, 0);
+    // Beer, cider and mead give mild beneficial effects; intoxication is tracked separately.
+    public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
+    public static final Item CIDER = registerDrink("cider", 2, 0.3F, 0, 0, 0, 0);
+    public static final Item MEAD = registerDrink("mead", 2, 0.4F, 0, 0, 0, 0);
+    public static final Item STOUT = registerDrink("stout", 2, 0.4F, 0, 0, 0, 0);
+    public static final Item LAGER = registerDrink("lager", 2, 0.3F, 0, 0, 0, 0);
+    public static final Item PORTER = registerDrink("porter", 2, 0.4F, 0, 0, 0, 0);
 
-    // Wines and liqueurs have a stronger and longer intoxication effect.
+    // Other alcoholic drinks no longer cause nausea immediately.
     public static final Item RED_WINE = registerDrink("red_wine", 1, 0.2F, 30, 15, 0, 0);
     public static final Item BERRY_WINE = registerDrink("berry_wine", 2, 0.3F, 28, 14, 0, 0);
     public static final Item CHERRY_LIQUEUR = registerDrink("cherry_liqueur", 2, 0.2F, 32, 16, 5, 0);
@@ -78,8 +86,47 @@ public final class ModItems {
             .sound(SoundEvents.GENERIC_DRINK)
             .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
             .build();
-        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        Item item = new AlcoholDrinkItem(new Item.Properties().setId(key).food(food, consumable), path);
         return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static final class AlcoholDrinkItem extends Item {
+        private final String drinkId;
+
+        private AlcoholDrinkItem(Properties properties, String drinkId) {
+            super(properties);
+            this.drinkId = drinkId;
+        }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (!level.isClientSide() && entity instanceof Player player) {
+                int count = ALCOHOL_DRINK_COUNTS.merge(player.getUUID(), 1, Integer::sum);
+                applyDrinkBonus(player, drinkId);
+                if (count >= 4) {
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 8 * 20, 0));
+                }
+            }
+            return result;
+        }
+    }
+
+    private static void applyDrinkBonus(Player player, String drinkId) {
+        switch (drinkId) {
+            case "jagermeister" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 35 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 0));
+            }
+            case "mead" -> player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 30 * 20, 0));
+            case "cider" -> player.addEffect(new MobEffectInstance(MobEffects.SPEED, 35 * 20, 0));
+            case "ale", "stout", "lager", "porter" -> {
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 12 * 20, 0));
+            }
+            default -> {
+            }
+        }
     }
 
     private static Item registerEnergyDrink() {
