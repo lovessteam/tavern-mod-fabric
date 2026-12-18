@@ -18,19 +18,19 @@
       "faces": {
         "north": {
           "uv": [
-            64,
+            4,
             0,
-            96,
-            32
+            6,
+            2
           ],
           "texture": "#layer0"
         },
         "south": {
           "uv": [
-            64,
+            4,
             0,
-            96,
-            32
+            6,
+            2
           ],
           "texture": "#layer0"
         }
