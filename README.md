@@ -17,7 +17,7 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Команды оператора: `/tavern visitors spawn <количество>` (1–12) и `/tavern visitors clear`.
 - Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню заказов и команды управления посетителями (последние две команды требуют права оператора).
 - Вещи мода размещены в подходящих вкладках творческого инвентаря; добавлены русская и английская локализации.
-- Добавлен собственный пиксель-арт: атлас 256×256 с отдельными тайлами 32×32 для монет, кружек, напитков, еды, бочки и четырёх стадий роста винограда; модели предметов и блоков подключены к текстурам мода.
+- Добавлен собственный пиксель-арт: отдельные PNG 32×32 для монет, кружек, бутылок напитков, еды, бочки с краном и четырёх стадий роста винограда; модели предметов и блоков подключены напрямую к текстурам мода.
 
 ### Экономика и посетители
 - За заказ напитка начисляется 3 монеты, за еду — 5 монет.
@@ -53,7 +53,7 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
 - Open the client tavern menu with **O** for quick access to balance, reputation, statistics, the order menu and visitor controls (the visitor commands require operator permissions).
 - Creative inventory entries and Russian/English translations.
-- Custom pixel art: a 256×256 atlas with 32×32 tiles for coins, mugs, drinks, food, the fermentation barrel and all four grape growth stages; item and block models use the mod textures.
+- Custom pixel art: standalone 32×32 PNG textures for coins, mugs, drink bottles, food, a tap-equipped fermentation barrel and all four grape growth stages; item and block models use the mod textures.
 
 ### Economy and visitors
 - Drink orders pay 3 coins; food orders pay 5.
