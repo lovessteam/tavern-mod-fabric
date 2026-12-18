@@ -313,10 +313,12 @@ public final class TavernVisitors {
                 boolean foodOrder = isFoodOrder(visit.order);
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
-                if (owner != null) int quotedPrice = orderPrice(visit.order)
-                    + (isFoodOrder(visit.order) ? TavernEconomy.foodOrderBonus(visit.owner) : 0);
-                owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
-                    + ". Поднеси заказ посетителю (" + quotedPrice + " монет)."));
+                if (owner != null) {
+                    int quotedPrice = orderPrice(visit.order)
+                        + (isFoodOrder(visit.order) ? TavernEconomy.foodOrderBonus(visit.owner) : 0);
+                    owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
+                        + ". Поднеси заказ посетителю (" + quotedPrice + " монет)."));
+                }
             }
         }
 
