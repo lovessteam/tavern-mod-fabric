@@ -10,6 +10,7 @@ public final class TavernMod implements ModInitializer {
     public void onInitialize() {
         ModItems.initialize();
         TavernBlocks.initialize();
+        TavernCreativeTabs.initialize();
         TavernSounds.initialize();
         TavernMenuNetworking.register();
         TavernCommands.register();
