@@ -28,15 +28,18 @@ jobs:
       - name: Prepare downloadable mod
         shell: bash
         run: |
+          VERSION="$(sed -n 's/^mod_version=//p' gradle.properties | head -n 1)"
+          test -n "$VERSION"
           mkdir -p release
           JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
-          cp "$JAR" release/tavern-1.0.0-fabric.jar
+          cp "$JAR" "release/tavern-$VERSION-fabric.jar"
+          echo "MOD_VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: tavern-1.0.0-fabric
-          path: release/tavern-1.0.0-fabric.jar
+          name: tavern-${{ env.MOD_VERSION }}-fabric
+          path: release/tavern-${{ env.MOD_VERSION }}-fabric.jar
           if-no-files-found: error
           retention-days: 30
       - name: Publish GitHub Release
@@ -45,4 +48,4 @@ jobs:
         with:
           name: Tavern Mod ${{ github.ref_name }}
           generate_release_notes: true
-          files: release/tavern-1.0.0-fabric.jar
+          files: release/tavern-${{ env.MOD_VERSION }}-fabric.jar
