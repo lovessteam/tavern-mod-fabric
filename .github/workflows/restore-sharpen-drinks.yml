@@ -1,0 +1,62 @@
+name: Restore and sharpen Red Bull drink textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-sharpen-drinks.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sharpen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore drink assets from the Red Bull version
+        run: |
+          git restore --source=ec04898d0b6ddeaed78271ceb6cfc244f116c5a5 -- \
+            src/main/resources/assets/tavern/models/item/ale.json \
+            src/main/resources/assets/tavern/models/item/berry_wine.json \
+            src/main/resources/assets/tavern/models/item/cherry_liqueur.json \
+            src/main/resources/assets/tavern/models/item/cider.json \
+            src/main/resources/assets/tavern/models/item/jagermeister.json \
+            src/main/resources/assets/tavern/models/item/lager.json \
+            src/main/resources/assets/tavern/models/item/mead.json \
+            src/main/resources/assets/tavern/models/item/porter.json \
+            src/main/resources/assets/tavern/models/item/red_bull.json \
+            src/main/resources/assets/tavern/models/item/red_wine.json \
+            src/main/resources/assets/tavern/models/item/rum.json \
+            src/main/resources/assets/tavern/models/item/stout.json \
+            src/main/resources/assets/tavern/models/item/vodka.json \
+            src/main/resources/assets/tavern/models/item/whiskey.json \
+            src/main/resources/assets/tavern/textures/item/drinks_atlas.png
+      - name: Apply subtle sharpness enhancement without redesign
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from PIL import Image, ImageFilter
+          p = "src/main/resources/assets/tavern/textures/item/drinks_atlas.png"
+          im = Image.open(p).convert("RGBA")
+          rgb = im.convert("RGB")
+          sharp = rgb.filter(ImageFilter.UnsharpMask(radius=1.0, percent=115, threshold=2))
+          sharp.putalpha(im.getchannel("A"))
+          sharp.save(p, optimize=True)
+          PY
+      - name: Commit restored and sharpened assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main/resources/assets/tavern/models/item src/main/resources/assets/tavern/textures/item/drinks_atlas.png
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit."
+            exit 0
+          fi
+          git commit -m "Restore and sharpen Red Bull drink textures"
+          git push origin HEAD:main
