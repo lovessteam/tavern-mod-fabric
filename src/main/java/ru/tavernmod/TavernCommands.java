@@ -135,7 +135,8 @@ public final class TavernCommands {
                         return 0;
                     }
 
-                    if (!addPurchasedItems(player, item, count)) {
+                    TavernEconomy.recordExpense(player.getUUID(), total);
+                     if (!addPurchasedItems(player, item, count)) {
                         TavernEconomy.give(player.getUUID(), total);
                         context.getSource().sendFailure(Component.literal(
                             "В инвентаре недостаточно места; покупка отменена."));
