@@ -216,6 +216,14 @@ public final class TavernEconomy {
         return updated;
     }
 
+    public static synchronized int loseReputation(UUID playerId, int amount) {
+        if (amount <= 0) return reputation(playerId);
+        int updated = Math.max(0, reputation(playerId) - amount);
+        REPUTATION.put(playerId, updated);
+        save();
+        return updated;
+    }
+
     public static String reputationLevel(int reputation) {
         if (reputation >= 80) return "Легендарная";
         if (reputation >= 50) return "Знаменитая";
