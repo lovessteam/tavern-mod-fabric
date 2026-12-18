@@ -135,14 +135,14 @@ public final class TavernCommands {
                         return 0;
                     }
 
-                    TavernEconomy.recordExpense(player.getUUID(), total);
-                     if (!addPurchasedItems(player, item, count)) {
+                    if (!addPurchasedItems(player, item, count)) {
                         TavernEconomy.give(player.getUUID(), total);
                         context.getSource().sendFailure(Component.literal(
                             "В инвентаре недостаточно места; покупка отменена."));
                         return 0;
                     }
 
+                    TavernEconomy.recordExpense(player.getUUID(), total);
                     context.getSource().sendSuccess(() -> Component.literal(
                         "Куплено: " + count + " × " + item.getName(new ItemStack(item)).getString()
                             + " за " + total + " монет."), false);
