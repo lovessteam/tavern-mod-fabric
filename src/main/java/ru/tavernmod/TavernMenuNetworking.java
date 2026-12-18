@@ -60,6 +60,12 @@ public final class TavernMenuNetworking {
                     if (!TavernEconomy.purchaseUpgrade(id, name)) return "Не хватает монет: нужно " + cost;
                     return "Улучшение приобретено: " + name + " " + (level + 1) + "/3";
                 }
+                case "cancel_order" -> {
+                    if (parts.length != 2) return "Не указан номер заказа";
+                    int orderIndex = Integer.parseInt(parts[1]);
+                    return TavernVisitors.cancelPendingOrder(player, orderIndex)
+                        ? "Заказ отменён" : "Этот заказ уже недоступен";
+                }
                 case "visitor_spawn" -> {
                     int spawned = TavernVisitors.spawnFor(player, 1);
                     return spawned > 0 ? "Новый посетитель приглашён" : "Нет свободных мест или рядом нет подходящей площадки";
