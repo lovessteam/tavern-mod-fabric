@@ -48,12 +48,20 @@ public final class TavernVisitors {
             dispatcher.register(Commands.literal("tavern")
                 .then(Commands.literal("visitors")
                     .then(Commands.literal("spawn")
-                        .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                         .then(Commands.argument("количество", IntegerArgumentType.integer(1, 12))
                             .executes(context -> {
                                 ServerPlayer player = context.getSource().getPlayerOrException();
                                 int count = IntegerArgumentType.getInteger(context, "количество");
-                                int spawned = spawnAround(player, count);
+                                long active = VISITS.values().stream()
+                                    .filter(visit -> visit.owner.equals(player.getUUID())).count();
+                                int available = Math.max(0, maximumVisitors(
+                                    TavernEconomy.reputation(player.getUUID())) - (int) active);
+                                if (available == 0) {
+                                    context.getSource().sendFailure(Component.literal(
+                                        "В таверне уже максимальное количество посетителей для вашей репутации."));
+                                    return 0;
+                                }
+                                int spawned = spawnAround(player, Math.min(count, available));
                                 context.getSource().sendSuccess(
                                     () -> Component.literal("Посетителей создано: " + spawned + "."),
                                     false
@@ -61,7 +69,6 @@ public final class TavernVisitors {
                                 return spawned;
                             })))
                     .then(Commands.literal("clear")
-                        .requires(Commands.hasPermission(Commands.LEVEL_ADMINS))
                         .executes(context -> {
                             ServerPlayer player = context.getSource().getPlayerOrException();
                             ServerLevel level = (ServerLevel) player.level();
