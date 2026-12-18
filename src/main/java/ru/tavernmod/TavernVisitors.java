@@ -93,12 +93,16 @@ public final class TavernVisitors {
                 player.sendSystemMessage(Component.literal("Посетитель ждёт: " + itemName(visit.order) + "."));
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
+            int orderPrice = orderPrice(visit.order);
+            if (!TavernEconomy.give(visit.owner, orderPrice)) {
+                player.sendSystemMessage(Component.literal("Не удалось принять оплату: баланс таверны переполнен."));
+                return net.minecraft.world.InteractionResult.SUCCESS;
+            }
             held.shrink(1);
             visit.served = true;
             visit.servedAt = visit.age;
             visitor.swing(hand, SwingAnimation.DEFAULT);
-            int orderPrice = orderPrice(visit.order);
-            TavernEconomy.give(visit.owner, orderPrice);
+            visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(visit.order));
             int reputation = TavernEconomy.addReputation(visit.owner, 1);
             player.sendSystemMessage(Component.literal("Заказ подан! Получено " + orderPrice
                 + " тавернные монеты. Репутация таверны: " + reputation + "/100."));
@@ -226,6 +230,7 @@ public final class TavernVisitors {
             releaseSeat(visitor.getUUID());
             visit.seat = null;
             visit.seated = false;
+            visitor.setPose(Pose.STANDING);
         }
 
         if (visit.seat != null && !visit.seated) {
@@ -248,7 +253,7 @@ public final class TavernVisitors {
                 visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
                 visit.seated = true;
                 visit.seatTime = visit.age;
-                visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
+                if (visit.order == null) visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
                 boolean foodOrder = isFoodOrder(visit.order);
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
@@ -265,12 +270,12 @@ public final class TavernVisitors {
                 visitor.discard();
                 return;
             }
-            if ((visit.age - visit.seatTime) % 60 == 0) {
+            if (visit.served && (visit.age - visit.servedAt) % 60 == 0) {
                 visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
                 level.playSound(null, visitor.blockPosition(), TavernSounds.VISITOR_SIP,
                     SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
             }
-            if (visit.age - visit.seatTime > 2400) {
+            if (!visit.served && visit.age - visit.seatTime > 2400) {
                 releaseSeat(visitor.getUUID());
                 VISITS.remove(visitor.getUUID());
                 visitor.discard();
