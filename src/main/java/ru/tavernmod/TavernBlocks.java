@@ -53,7 +53,7 @@ public final class TavernBlocks {
     private static Block registerFurniture(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, name);
         ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
-        Block block = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().setId(key));
+        Block block = new TavernFurnitureBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().setId(key), name);
         Registry.register(BuiltInRegistries.BLOCK, id, block);
         Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
         return block;
