@@ -176,6 +176,7 @@ public final class TavernEconomy {
             case "tables" -> 50;
             case "advertising" -> 75;
             case "kitchen" -> 100;
+            case "cellar" -> 125;
             default -> -1;
         };
         return base < 0 ? -1 : base * (currentLevel + 1);
@@ -189,6 +190,11 @@ public final class TavernEconomy {
         recordExpense(playerId, cost);
         save();
         return true;
+    }
+
+    public static synchronized int fermentationTime(UUID playerId, int baseTicks) {
+        int reductionPercent = upgradeLevel(playerId, "cellar") * 10;
+        return Math.max(20 * 30, baseTicks * (100 - reductionPercent) / 100);
     }
 
     public static synchronized int foodOrderBonus(UUID playerId) {
