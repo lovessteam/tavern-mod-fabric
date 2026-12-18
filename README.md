@@ -61,7 +61,7 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - Food: tavern stew, meat pie, berry tart and honey bread, with crafting recipes.
 - Visitors spawn automatically based on reputation, find seats, sit, order food or drinks, receive served items, pay, and improve tavern reputation.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
-- Open the standalone tavern screen with **O** for balance, reputation, statistics, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
+- Open the standalone tavern screen with **O** for balance, reputation, statistics with separate food/drink order counts, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
 - Creative inventory entries and Russian/English translations.
 - Custom pixel art: standalone 32×32 PNG textures for coins, mugs, drink bottles, food, a tap-equipped fermentation barrel and all four grape growth stages; item and block models use the mod textures.
 
