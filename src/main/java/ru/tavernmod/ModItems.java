@@ -1,11 +1,9 @@
 package ru.tavernmod;
 
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.core.Registry;
@@ -37,30 +35,7 @@ public final class ModItems {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FOOD_AND_DRINKS).register(entries -> {
-            entries.accept(WOODEN_MUG);
-            entries.accept(ALCOHOL_BOTTLE);
-            entries.accept(GRAPES);
-            entries.accept(ALE);
-            entries.accept(CIDER);
-            entries.accept(MEAD);
-            entries.accept(STOUT);
-            entries.accept(LAGER);
-            entries.accept(PORTER);
-            entries.accept(RED_WINE);
-            entries.accept(BERRY_WINE);
-            entries.accept(RUM);
-            entries.accept(WHISKEY);
-            entries.accept(VODKA);
-            entries.accept(CHERRY_LIQUEUR);
-            entries.accept(JAGERMEISTER);
-            entries.accept(TAVERN_STEW);
-            entries.accept(MEAT_PIE);
-            entries.accept(BERRY_TART);
-            entries.accept(HONEY_BREAD);
-        });
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(entries ->
-            entries.accept(TAVERN_COIN));
+        // Loading this class registers all tavern items.
     }
 
     private static Item registerFood(String path, int nutrition, float saturation, boolean alwaysEdible) {
