@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 public final class TavernScreen extends Screen {
     private static TavernScreen current;
     private static String lastMessage = "Подключение к таверне...";
-    private static int balance, reputation, orders, earnings, foodOrders, drinkOrders, visitors, seated, waiting;
+    private static int balance, reputation, orders, earnings, expenses, netProfit, foodOrders, drinkOrders, visitors, seated, waiting;
     private static int tables, advertising, kitchen, drinkPrice = 3, foodPrice = 5;
     private static String[] pendingOrders = new String[0];
     private int purchaseQuantity = 1;
@@ -134,15 +134,17 @@ public final class TavernScreen extends Screen {
         if (page == 0) {
             addInfo(x, y, w, "Монеты: " + balance);
             addInfo(right, y, w, "Репутация: " + reputation + "/100");
-            addInfo(x, y + 26, w, "Заказов выполнено: " + orders);
-            addInfo(right, y + 26, w, "Общий доход: " + earnings);
-            addInfo(x, y + 52, w, "Заказы еды: " + foodOrders);
-            addInfo(right, y + 52, w, "Заказы напитков: " + drinkOrders);
-            addInfo(x, y + 78, w, "Посетителей: " + visitors);
-            addInfo(right, y + 78, w, "За столиками: " + seated);
-            addInfo(x, y + 104, w, "Ожидают: " + waiting);
-            addActionButton(right, y + 104, w, "Позвать посетителя", "visitor_spawn");
-            addActionButton(x, y + 134, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
+            addInfo(x, y + 25, w, "Выполнено заказов: " + orders);
+            addInfo(right, y + 25, w, "Выручка: " + earnings);
+            addInfo(x, y + 50, w, "Расходы: " + expenses);
+            addInfo(right, y + 50, w, "Чистая прибыль: " + netProfit);
+            addInfo(x, y + 75, w, "Заказы еды: " + foodOrders);
+            addInfo(right, y + 75, w, "Заказы напитков: " + drinkOrders);
+            addInfo(x, y + 100, w, "Посетителей: " + visitors);
+            addInfo(right, y + 100, w, "За столиками: " + seated);
+            addInfo(x, y + 125, w, "Ожидают места: " + waiting);
+            addActionButton(right, y + 125, w, "Позвать посетителя", "visitor_spawn");
+            addActionButton(x, y + 155, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
         } else if (page == 1) {
             String[] drinks = {"Эль", "Сидр", "Медовуха", "Стаут", "Лагер", "Портер",
                 "Красное вино", "Ягодное вино", "Ром", "Виски", "Водка",
@@ -156,10 +158,10 @@ public final class TavernScreen extends Screen {
             for (int i = 0; i < food.length; i++) {
                 addCompactInfo(right, y + i * 18, w, food[i]);
             }
-            addInfo(x, y + 160, w, "Цена напитка: " + drinkPrice);
+            addInfo(x, y + 160, w, "13 напитков — цена: " + drinkPrice);
             addLocalButton(x, y + 184, 48, "−", () -> action("price:drink:-1"));
             addLocalButton(x + 54, y + 184, 48, "+", () -> action("price:drink:1"));
-            addInfo(right, y + 160, w, "Цена еды: " + foodPrice);
+            addInfo(right, y + 160, w, "4 блюда — цена: " + foodPrice);
             addLocalButton(right, y + 184, 48, "−", () -> action("price:food:-1"));
             addLocalButton(right + 54, y + 184, 48, "+", () -> action("price:food:1"));
         } else if (page == 2) {
@@ -183,14 +185,14 @@ public final class TavernScreen extends Screen {
             addLocalButton(x + 282, y + 156, 48, "+", () -> { purchaseQuantity = Math.min(64, purchaseQuantity + 1); refreshPage(); });
             addInfo(x, y + 184, panelWidthSafe(), "Цена указана за всю выбранную партию (монеты).");
         } else if (page == 4) {
-            addInfo(x, y - 22, panelWidthSafe(), "ОЖИДАЮТ ПОДАЧИ: " + pendingOrders.length);
+            addInfo(x, y - 22, panelWidthSafe(), "АКТИВНЫЕ ЗАКАЗЫ: " + pendingOrders.length + " (обновляй меню для актуальных данных)");
             if (pendingOrders.length == 0) {
-                addInfo(x, y + 8, panelWidthSafe(), "Пока нет заказов, ожидающих подачи.");
-                addInfo(x, y + 36, panelWidthSafe(), "Посетители сделают заказ, когда сядут за столик.");
+                addInfo(x, y + 8, panelWidthSafe(), "Нет заказов, ожидающих подачи.");
+                addInfo(x, y + 36, panelWidthSafe(), "Новые заказы появятся после посадки гостей.");
             } else {
                 for (int i = 0; i < pendingOrders.length; i++) {
                     addInfo(x, y + i * 25, panelWidthSafe(),
-                        (i + 1) + ". " + pendingOrders[i] + " — ожидает подачи");
+                        pendingOrders[i]);
                 }
             }
         } else {
