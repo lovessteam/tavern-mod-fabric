@@ -86,6 +86,8 @@ public final class TavernMenuNetworking {
             + reputation + ";"
             + TavernEconomy.completedOrders(id) + ";"
             + TavernEconomy.totalEarnings(id) + ";"
+            + TavernEconomy.foodOrders(id) + ";"
+            + TavernEconomy.drinkOrders(id) + ";"
             + active + ";"
             + seated + ";"
             + waiting + ";"
