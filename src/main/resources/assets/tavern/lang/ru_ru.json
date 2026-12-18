@@ -48,5 +48,6 @@
   "message.tavern.pouring": "Разливаю напиток по бутылке...",
   "message.tavern.rack_full": "На винном стеллаже нет свободных мест.",
   "message.tavern.rack_stored": "Бутылка поставлена на стеллаж.",
-  "message.tavern.rack_removed": "Бутылка снята со стеллажа."
+  "message.tavern.rack_removed": "Бутылка снята со стеллажа.",
+  "itemGroup.tavern.tavern": "Таверна"
 }
