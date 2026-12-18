@@ -452,7 +452,7 @@ public final class TavernVisitors {
             }
         }
 
-        if (visit.seat != null && (!(level.getBlockState(visit.seat).getBlock() instanceof StairBlock)
+        if (visit.seat != null && (!(level.getBlockState(visit.seat).getBlock() instanceof StairBlock || level.getBlockState(visit.seat).is(TavernBlocks.TAVERN_CHAIR))
             || !level.getBlockState(visit.seat.above()).isAir())) {
             releaseSeat(visitor.getUUID());
             visit.seat = null;
@@ -605,7 +605,7 @@ public final class TavernVisitors {
 
         for (BlockPos pos : BlockPos.betweenClosed(
             center.offset(-radius, -2, -radius), center.offset(radius, 2, radius))) {
-            if (!(level.getBlockState(pos).getBlock() instanceof StairBlock)
+            if (!(level.getBlockState(pos).getBlock() instanceof StairBlock || level.getBlockState(pos).is(TavernBlocks.TAVERN_CHAIR))
                 || !level.getBlockState(pos.above()).isAir()) {
                 continue;
             }
@@ -613,7 +613,7 @@ public final class TavernVisitors {
             boolean hasTable = false;
             for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
                 BlockPos beside = pos.relative(direction).above();
-                if (level.getBlockState(beside).isSolid()) {
+                if (level.getBlockState(beside).isSolid() || level.getBlockState(beside.below()).is(TavernBlocks.TAVERN_TABLE)) {
                     hasTable = true;
                     break;
                 }
