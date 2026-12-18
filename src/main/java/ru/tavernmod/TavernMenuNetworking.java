@@ -94,7 +94,8 @@ public final class TavernMenuNetworking {
             + TavernEconomy.upgradeLevel(id, "kitchen") + ";"
             + TavernEconomy.drinkPrice(id) + ";"
             + TavernEconomy.foodPrice(id) + ";"
-            + message.replace(';', ',');
+            + message.replace(';', ',') + ";"
+            + TavernVisitors.pendingOrders(id);
         ServerPlayNetworking.send(player, new TavernMenuResponse(data));
     }
 }
