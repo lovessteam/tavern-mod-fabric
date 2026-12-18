@@ -3,6 +3,7 @@ package ru.tavernmod;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.List;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -122,34 +123,39 @@ public final class TavernBlocks {
             BlockState clickedState = level.getBlockState(hit.getBlockPos());
             if (clickedState.is(WINE_RACK)) {
                 if (level.isClientSide()) return InteractionResult.SUCCESS;
-                if (heldStack.is(ModItems.ALCOHOL_BOTTLE)) {
-                    var slot = !clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT)
-                        ? TavernFurnitureBlock.SLOT_LEFT
-                        : !clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE)
-                            ? TavernFurnitureBlock.SLOT_MIDDLE
-                            : !clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT)
-                                ? TavernFurnitureBlock.SLOT_RIGHT : null;
-                    if (slot == null) {
+                String rackItemId = rackItemId(heldStack.getItem());
+                if (rackItemId != null) {
+                    int slotIndex = !clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT) ? 0
+                        : !clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE) ? 1
+                        : !clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT) ? 2 : -1;
+                    if (slotIndex < 0) {
                         player.sendSystemMessage(Component.translatable("message.tavern.rack_full"));
                         return InteractionResult.SUCCESS;
                     }
+                    var slot = slotIndex == 0 ? TavernFurnitureBlock.SLOT_LEFT
+                        : slotIndex == 1 ? TavernFurnitureBlock.SLOT_MIDDLE : TavernFurnitureBlock.SLOT_RIGHT;
                     if (!player.getAbilities().instabuild) heldStack.shrink(1);
                     level.setBlock(hit.getBlockPos(), clickedState.setValue(slot, true), 3);
+                    RACK_ITEMS.put(new RackKey((ServerLevel) level, hit.getBlockPos().immutable(), slotIndex), heldStack.getItem());
+                    saveFermentation(((ServerLevel) level).getServer());
                     level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.GLASS_PLACE,
                         SoundSource.BLOCKS, 0.7F, 1.0F);
                     player.sendSystemMessage(Component.translatable("message.tavern.rack_stored"));
                     return InteractionResult.SUCCESS;
                 }
                 if (heldStack.isEmpty()) {
-                    var slot = clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT)
-                        ? TavernFurnitureBlock.SLOT_LEFT
-                        : clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE)
-                            ? TavernFurnitureBlock.SLOT_MIDDLE
-                            : clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT)
-                                ? TavernFurnitureBlock.SLOT_RIGHT : null;
-                    if (slot == null) return InteractionResult.PASS;
+                    int slotIndex = clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT) ? 0
+                        : clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE) ? 1
+                        : clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT) ? 2 : -1;
+                    if (slotIndex < 0) return InteractionResult.PASS;
+                    var slot = slotIndex == 0 ? TavernFurnitureBlock.SLOT_LEFT
+                        : slotIndex == 1 ? TavernFurnitureBlock.SLOT_MIDDLE : TavernFurnitureBlock.SLOT_RIGHT;
                     level.setBlock(hit.getBlockPos(), clickedState.setValue(slot, false), 3);
-                    var bottle = new net.minecraft.world.item.ItemStack(ModItems.ALCOHOL_BOTTLE);
+                    Item storedItem = RACK_ITEMS.remove(new RackKey((ServerLevel) level,
+                        hit.getBlockPos().immutable(), slotIndex));
+                    var bottle = new net.minecraft.world.item.ItemStack(
+                        storedItem == null ? ModItems.ALCOHOL_BOTTLE : storedItem);
+                    saveFermentation(((ServerLevel) level).getServer());
                     if (!player.getInventory().add(bottle)) {
                         level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level,
                             player.getX(), player.getY() + 0.5, player.getZ(), bottle));
@@ -239,7 +245,7 @@ public final class TavernBlocks {
         player.sendSystemMessage(Component.translatable(messageKey));
     }
 
-    private static String rackItemId(Item item) {
+    public static String rackItemId(Item item) {
         if (item == ModItems.ALE) return "tavern:ale";
         if (item == ModItems.CIDER) return "tavern:cider";
         if (item == ModItems.MEAD) return "tavern:mead";
