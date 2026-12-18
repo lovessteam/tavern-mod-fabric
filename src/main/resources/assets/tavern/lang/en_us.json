@@ -34,5 +34,6 @@
   "block.tavern.grape_bush": "Grape Bush",
   "item.tavern.meat_pie": "Meat Pie",
   "item.tavern.berry_tart": "Berry Tart",
-  "item.tavern.honey_bread": "Honey Bread"
+  "item.tavern.honey_bread": "Honey Bread",
+  "key.categories.tavern": "Таверна"
 }
