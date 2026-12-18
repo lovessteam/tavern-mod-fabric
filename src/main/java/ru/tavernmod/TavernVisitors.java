@@ -228,22 +228,34 @@ public final class TavernVisitors {
     }
 
     private static int spawnAround(ServerPlayer player, int requested) {
+        if (requested <= 0) return 0;
         ServerLevel level = (ServerLevel) player.level();
         BlockPos origin = player.blockPosition();
         int spawned = 0;
+        Set<BlockPos> tried = new HashSet<>();
 
-        for (int i = 0; i < requested; i++) {
-            double angle = (Math.PI * 2.0 * i) / requested;
-            int radius = 2 + (i % 3);
+        // Spread candidates around the tavern instead of repeatedly trying one blocked tile.
+        for (int attempt = 0; attempt < 48 && spawned < requested; attempt++) {
+            double angle = attempt * 2.399963229728653;
+            int radius = 2 + (attempt % 4);
             int x = origin.getX() + (int) Math.round(Math.cos(angle) * radius);
             int z = origin.getZ() + (int) Math.round(Math.sin(angle) * radius);
-            BlockPos feet = new BlockPos(x, origin.getY(), z);
 
-            if (!level.getBlockState(feet.below()).isSolid()
-                || !level.getBlockState(feet).isAir()
-                || !level.getBlockState(feet.above()).isAir()) {
-                continue;
+            BlockPos feet = null;
+            for (int verticalOffset = 2; verticalOffset >= -2; verticalOffset--) {
+                BlockPos candidate = new BlockPos(x, origin.getY() + verticalOffset, z);
+                if (!tried.add(candidate)) continue;
+                if (!level.getBlockState(candidate.below()).isSolid()
+                    || !level.getBlockState(candidate).isAir()
+                    || !level.getBlockState(candidate.above()).isAir()
+                    || !level.getFluidState(candidate).isEmpty()
+                    || !level.getFluidState(candidate.above()).isEmpty()) {
+                    continue;
+                }
+                feet = candidate;
+                break;
             }
+            if (feet == null) continue;
 
             var villagerType = BuiltInRegistries.ENTITY_TYPE.getValue(
                 Identifier.withDefaultNamespace("villager")
@@ -251,7 +263,11 @@ public final class TavernVisitors {
             Entity created = villagerType.create(level, EntitySpawnReason.COMMAND);
             if (!(created instanceof Villager visitor)) continue;
 
-            visitor.setPos(x + 0.5, feet.getY(), z + 0.5);
+            visitor.setPos(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5);
+            if (!level.noCollision(visitor)) {
+                visitor.discard();
+                continue;
+            }
             visitor.setNoAi(true);
             visitor.setPersistenceRequired();
             visitor.setCustomName(Component.literal("Посетитель"));
@@ -262,6 +278,8 @@ public final class TavernVisitors {
             if (level.addFreshEntity(visitor)) {
                 VISITS.put(visitor.getUUID(), new Visit(player.getUUID()));
                 spawned++;
+            } else {
+                visitor.discard();
             }
         }
 
