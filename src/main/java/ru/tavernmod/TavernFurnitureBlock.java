@@ -9,11 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
+    public static final BooleanProperty SLOT_LEFT = BooleanProperty.create("slot_left");
+    public static final BooleanProperty SLOT_MIDDLE = BooleanProperty.create("slot_middle");
+    public static final BooleanProperty SLOT_RIGHT = BooleanProperty.create("slot_right");
     private static final VoxelShape TABLE = Shapes.or(
         box(0, 12, 0, 16, 16, 16),
         box(2, 0, 2, 5, 12, 5), box(11, 0, 2, 14, 12, 5),
@@ -35,9 +39,11 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
         box(1, 5, 2, 15, 7, 14), box(1, 12, 2, 15, 14, 14));
 
     private final VoxelShape shape;
+    private final boolean wineRack;
 
     public TavernFurnitureBlock(BlockBehaviour.Properties properties, String kind) {
         super(properties);
+        this.wineRack = "wine_rack".equals(kind);
         this.shape = switch (kind) {
             case "tavern_table" -> TABLE;
             case "tavern_chair" -> CHAIR;
@@ -46,12 +52,17 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
             case "wine_rack" -> WINE_RACK;
             default -> Shapes.block();
         };
-        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+        BlockState initial = defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
+        if (wineRack) {
+            initial = initial.setValue(SLOT_LEFT, false).setValue(SLOT_MIDDLE, false).setValue(SLOT_RIGHT, false);
+        }
+        registerDefaultState(initial);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
         builder.add(BlockStateProperties.HORIZONTAL_FACING);
+        if (wineRack) builder.add(SLOT_LEFT, SLOT_MIDDLE, SLOT_RIGHT);
     }
 
     @Override
