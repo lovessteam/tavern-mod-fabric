@@ -45,6 +45,20 @@ public final class TavernBlocks {
     public static final Block FERMENTING_BARREL = registerBarrel();
     public static final Block GRAPE_BUSH = registerGrapeBush();
 
+    public static final Block TAVERN_TABLE = registerFurniture("tavern_table");
+    public static final Block TAVERN_CHAIR = registerFurniture("tavern_chair");
+    public static final Block BAR_COUNTER = registerFurniture("bar_counter");
+    public static final Block BOTTLE_SHELF = registerFurniture("bottle_shelf");
+
+    private static Block registerFurniture(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, name);
+        ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, id);
+        Block block = new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion().setId(key));
+        Registry.register(BuiltInRegistries.BLOCK, id, block);
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id))));
+        return block;
+    }
+
     private TavernBlocks() {}
 
     private static Block registerGrapeBush() {
@@ -75,6 +89,10 @@ public final class TavernBlocks {
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
             entries.accept(FERMENTING_BARREL);
             entries.accept(GRAPE_BUSH);
+            entries.accept(TAVERN_TABLE);
+            entries.accept(TAVERN_CHAIR);
+            entries.accept(BAR_COUNTER);
+            entries.accept(BOTTLE_SHELF);
         });
 
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);

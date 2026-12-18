@@ -38,5 +38,9 @@
   "item.tavern.berry_tart": "Ягодный пирог",
   "item.tavern.honey_bread": "Медовый хлеб",
   "key.categories.tavern": "Таверна",
-  "key.categories.tavern.controls": "Управление таверной"
+  "key.categories.tavern.controls": "Управление таверной",
+  "block.tavern.tavern_table": "Стол",
+  "block.tavern.tavern_chair": "Стул",
+  "block.tavern.bar_counter": "Барная стойка",
+  "block.tavern.bottle_shelf": "Полка для бутылок"
 }

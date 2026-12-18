@@ -38,5 +38,9 @@
   "item.tavern.berry_tart": "Berry Tart",
   "item.tavern.honey_bread": "Honey Bread",
   "key.categories.tavern": "Таверна",
-  "key.categories.tavern.controls": "Tavern Controls"
+  "key.categories.tavern.controls": "Tavern Controls",
+  "block.tavern.tavern_table": "Tavern Table",
+  "block.tavern.tavern_chair": "Tavern Chair",
+  "block.tavern.bar_counter": "Bar Counter",
+  "block.tavern.bottle_shelf": "Bottle Shelf"
 }
