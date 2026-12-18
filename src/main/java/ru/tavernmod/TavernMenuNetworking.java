@@ -12,8 +12,8 @@ public final class TavernMenuNetworking {
     private TavernMenuNetworking() {}
 
     public static void register() {
-        PayloadTypeRegistry.playC2S().register(TavernMenuRequest.TYPE, TavernMenuRequest.CODEC);
-        PayloadTypeRegistry.playS2C().register(TavernMenuResponse.TYPE, TavernMenuResponse.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(TavernMenuRequest.TYPE, TavernMenuRequest.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(TavernMenuResponse.TYPE, TavernMenuResponse.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TavernMenuRequest.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             String message = handle(player, payload.action());
