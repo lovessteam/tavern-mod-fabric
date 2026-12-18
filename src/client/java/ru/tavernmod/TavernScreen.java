@@ -10,7 +10,8 @@ public final class TavernScreen extends Screen {
     private static TavernScreen current;
     private static String lastMessage = "Подключение к таверне...";
     private static int balance, reputation, orders, earnings, visitors, seated, waiting;
-    private static int tables, advertising, kitchen;
+    private static int tables, advertising, kitchen, drinkPrice = 3, foodPrice = 5;
+    private int purchaseQuantity = 1;
     private int page;
     private Button statusButton;
     private Button infoButton;
@@ -22,7 +23,7 @@ public final class TavernScreen extends Screen {
 
     public static void receive(String data) {
         String[] p = data.split(";", -1);
-        if (p.length >= 11) {
+        if (p.length >= 13) {
             try {
                 balance = Integer.parseInt(p[0]);
                 reputation = Integer.parseInt(p[1]);
@@ -34,7 +35,9 @@ public final class TavernScreen extends Screen {
                 tables = Integer.parseInt(p[7]);
                 advertising = Integer.parseInt(p[8]);
                 kitchen = Integer.parseInt(p[9]);
-                lastMessage = p[10];
+                drinkPrice = Integer.parseInt(p[10]);
+                foodPrice = Integer.parseInt(p[11]);
+                lastMessage = p[12];
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -93,6 +96,11 @@ public final class TavernScreen extends Screen {
         init();
     }
 
+    private void addLocalButton(int x, int y, int w, String label, Runnable callback) {
+        addRenderableWidget(Button.builder(Component.literal(label), b -> callback.run())
+            .bounds(x, y, w, 22).build());
+    }
+
     private void addActionButton(int x, int y, int w, String label, String action) {
         addRenderableWidget(Button.builder(Component.literal(label), b -> action(action))
             .bounds(x, y, w, 22).build());
@@ -125,14 +133,20 @@ public final class TavernScreen extends Screen {
                 "Красное вино", "Ягодное вино", "Ром", "Виски", "Водка",
                 "Вишнёвый ликёр", "Егермейстер"};
             String[] food = {"Тавернное рагу", "Мясной пирог", "Ягодный тарт", "Медовый хлеб"};
+            addInfo(x, y - 22, w, "НАПИТКИ");
+            addInfo(right, y - 22, w, "БЛЮДА");
             for (int i = 0; i < drinks.length; i++) {
-                addInfo(x, y + i * 19, w, drinks[i] + " — 3 монеты");
+                addInfo(x, y + i * 15, w, drinks[i]);
             }
             for (int i = 0; i < food.length; i++) {
-                addInfo(right, y + i * 25, w, food[i] + " — 5 монет");
+                addInfo(right, y + i * 22, w, food[i]);
             }
-            addInfo(right, y + 112, w, "Кухня повышает доход с еды");
-            addInfo(x, y + 160, panelWidthSafe(), "Подай гостю заказанный предмет, чтобы получить оплату.");
+            addInfo(x, y + 190, w, "Цена напитка: " + drinkPrice);
+            addLocalButton(x, y + 214, 48, "−", () -> action("price:drink:-1"));
+            addLocalButton(x + 54, y + 214, 48, "+", () -> action("price:drink:1"));
+            addInfo(right, y + 190, w, "Цена еды: " + foodPrice);
+            addLocalButton(right, y + 214, 48, "−", () -> action("price:food:-1"));
+            addLocalButton(right + 54, y + 214, 48, "+", () -> action("price:food:1"));
         } else if (page == 2) {
             String[][] goods = {
                 {"beef","Говядина — 4","4"}, {"carrot","Морковь — 2","2"},
@@ -145,16 +159,18 @@ public final class TavernScreen extends Screen {
             for (int i = 0; i < goods.length; i++) {
                 int col = i % 2, row = i / 2;
                 addActionButton(x + col * (w + 6), y + row * 25, w, goods[i][1],
-                    "buy:" + goods[i][0] + ":1");
+                    "buy:" + goods[i][0] + ":" + purchaseQuantity);
             }
-            addInfo(x, y + 156, panelWidthSafe(), "Нажми на товар, чтобы купить 1 штуку.");
+            addLocalButton(x, y + 156, 48, "−", () -> { purchaseQuantity = Math.max(1, purchaseQuantity - 1); refreshPage(); });
+            addInfo(x + 54, y + 156, 220, "Количество: " + purchaseQuantity + " шт.");
+            addLocalButton(x + 282, y + 156, 48, "+", () -> { purchaseQuantity = Math.min(64, purchaseQuantity + 1); refreshPage(); });
         } else {
             addInfo(x, y, w, "Столы: " + tables + "/3");
-            addActionButton(right, y, w, "Улучшить столы", "upgrade:tables");
+            addActionButton(right, y, w, "Купить — " + TavernEconomy.upgradeCost("tables", tables), "upgrade:tables");
             addInfo(x, y + 32, w, "Реклама: " + advertising + "/3");
-            addActionButton(right, y + 32, w, "Улучшить рекламу", "upgrade:advertising");
+            addActionButton(right, y + 32, w, "Купить — " + TavernEconomy.upgradeCost("advertising", advertising), "upgrade:advertising");
             addInfo(x, y + 64, w, "Кухня: " + kitchen + "/3");
-            addActionButton(right, y + 64, w, "Улучшить кухню", "upgrade:kitchen");
+            addActionButton(right, y + 64, w, "Купить — " + TavernEconomy.upgradeCost("kitchen", kitchen), "upgrade:kitchen");
             addInfo(x, y + 100, panelWidthSafe(), "Столы: +2 места за уровень. Реклама: гости чаще.");
             addInfo(x, y + 126, panelWidthSafe(), "Кухня: +1 монета за заказ еды за уровень.");
         }
