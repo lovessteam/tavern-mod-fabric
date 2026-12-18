@@ -18,7 +18,7 @@ public final class TavernScreen extends Screen {
     protected void init() {
         int panelWidth = 292;
         int left = (this.width - panelWidth) / 2;
-        int top = (this.height - 246) / 2;
+        int top = (this.height - 260) / 2;
         int columnGap = 8;
         int buttonWidth = (panelWidth - 24) / 2;
         int right = left + 12 + buttonWidth + columnGap;
@@ -33,15 +33,20 @@ public final class TavernScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Меню и цены"), button -> runTavernCommand("menu"))
             .bounds(right, top + 62, buttonWidth, 20).build());
 
+        addRenderableWidget(Button.builder(Component.literal("Магазин ингредиентов"), button -> runTavernCommand("shop list"))
+            .bounds(left + 12, top + 90, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Улучшения"), button -> runTavernCommand("upgrades list"))
+            .bounds(right, top + 90, buttonWidth, 20).build());
+
         addRenderableWidget(Button.builder(Component.literal("Статус посетителей"), button -> runTavernCommand("visitors status"))
-            .bounds(left + 12, top + 100, buttonWidth, 20).build());
+            .bounds(left + 12, top + 126, buttonWidth, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Позвать посетителя"), button -> runTavernCommand("visitors spawn 1"))
-            .bounds(right, top + 100, buttonWidth, 20).build());
+            .bounds(right, top + 126, buttonWidth, 20).build());
 
         addRenderableWidget(Button.builder(Component.literal("Убрать своих посетителей"), button -> runTavernCommand("visitors clear"))
-            .bounds(left + 12, top + 128, panelWidth - 24, 20).build());
+            .bounds(left + 12, top + 154, panelWidth - 24, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Закрыть"), button -> onClose())
-            .bounds(this.width / 2 - 48, top + 194, 96, 20).build());
+            .bounds(this.width / 2 - 48, top + 218, 96, 20).build());
     }
 
     private void runTavernCommand(String command) {
