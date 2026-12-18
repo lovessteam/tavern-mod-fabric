@@ -41,6 +41,7 @@ public final class TavernCreativeTabs {
                     output.accept(ModItems.VODKA);
                     output.accept(ModItems.CHERRY_LIQUEUR);
                     output.accept(ModItems.JAGERMEISTER);
+                    output.accept(ModItems.RED_BULL);
                     output.accept(ModItems.TAVERN_STEW);
                     output.accept(ModItems.MEAT_PIE);
                     output.accept(ModItems.BERRY_TART);

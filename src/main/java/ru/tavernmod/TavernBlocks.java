@@ -247,6 +247,7 @@ public final class TavernBlocks {
         if (item == ModItems.VODKA) return "tavern:vodka";
         if (item == ModItems.CHERRY_LIQUEUR) return "tavern:cherry_liqueur";
         if (item == ModItems.JAGERMEISTER) return "tavern:jagermeister";
+        if (item == ModItems.RED_BULL) return "tavern:red_bull";
         if (item == ModItems.ALCOHOL_BOTTLE) return "tavern:alcohol_bottle";
         return null;
     }
@@ -266,6 +267,7 @@ public final class TavernBlocks {
             case "tavern:vodka" -> ModItems.VODKA;
             case "tavern:cherry_liqueur" -> ModItems.CHERRY_LIQUEUR;
             case "tavern:jagermeister" -> ModItems.JAGERMEISTER;
+            case "tavern:red_bull" -> ModItems.RED_BULL;
             case "tavern:alcohol_bottle" -> ModItems.ALCOHOL_BOTTLE;
             default -> null;
         };

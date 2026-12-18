@@ -42,7 +42,7 @@ public final class TavernVisitors {
     private static final Item[] MENU = {ModItems.ALE, ModItems.CIDER, ModItems.MEAD, ModItems.STOUT,
         ModItems.LAGER, ModItems.PORTER, ModItems.RED_WINE, ModItems.BERRY_WINE,
         ModItems.RUM, ModItems.WHISKEY, ModItems.VODKA, ModItems.CHERRY_LIQUEUR,
-        ModItems.JAGERMEISTER, ModItems.TAVERN_STEW, ModItems.MEAT_PIE,
+        ModItems.JAGERMEISTER, ModItems.RED_BULL, ModItems.TAVERN_STEW, ModItems.MEAT_PIE,
         ModItems.BERRY_TART, ModItems.HONEY_BREAD};
     private static final int DRINK_ORDER_PRICE = 3;
     private static final int FOOD_ORDER_PRICE = 5;

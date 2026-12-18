@@ -49,5 +49,6 @@
   "message.tavern.rack_full": "На винном стеллаже нет свободных мест.",
   "message.tavern.rack_stored": "Бутылка поставлена на стеллаж.",
   "message.tavern.rack_removed": "Бутылка снята со стеллажа.",
+  "item.tavern.red_bull": "Red Bull",
   "itemGroup.tavern.tavern": "Таверна"
 }

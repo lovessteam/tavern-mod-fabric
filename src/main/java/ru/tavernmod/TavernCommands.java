@@ -72,7 +72,8 @@ public final class TavernCommands {
             || item == ModItems.STOUT || item == ModItems.LAGER || item == ModItems.PORTER
             || item == ModItems.RED_WINE || item == ModItems.BERRY_WINE || item == ModItems.RUM
             || item == ModItems.WHISKEY || item == ModItems.VODKA
-            || item == ModItems.CHERRY_LIQUEUR || item == ModItems.JAGERMEISTER;
+            || item == ModItems.CHERRY_LIQUEUR || item == ModItems.JAGERMEISTER
+            || item == ModItems.RED_BULL;
     }
 
     public static void register() {

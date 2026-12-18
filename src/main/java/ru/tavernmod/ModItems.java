@@ -38,6 +38,7 @@ public final class ModItems {
     public static final Item RUM = registerDrink("rum", 1, 0.1F, 40, 20, 10, 0);
     public static final Item WHISKEY = registerDrink("whiskey", 1, 0.1F, 45, 22, 12, 0);
     public static final Item VODKA = registerDrink("vodka", 1, 0.1F, 50, 25, 15, 0);
+    public static final Item RED_BULL = registerEnergyDrink();
 
     public static final Item TAVERN_STEW = registerFood("tavern_stew", 8, 0.8F);
     public static final Item MEAT_PIE = registerFood("meat_pie", 7, 0.7F);
@@ -71,6 +72,28 @@ public final class ModItems {
         if (weaknessSeconds > 0) {
             effects.add(new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0));
         }
+        Consumable consumable = Consumable.builder()
+            .consumeSeconds(1.6F)
+            .animation(ItemUseAnimation.DRINK)
+            .sound(SoundEvents.GENERIC_DRINK)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
+            .build();
+        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static Item registerEnergyDrink() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "red_bull");
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties food = new FoodProperties.Builder()
+            .nutrition(2)
+            .saturationModifier(0.3F)
+            .alwaysEdible()
+            .build();
+        List<MobEffectInstance> effects = List.of(
+            new MobEffectInstance(MobEffects.SPEED, 45 * 20, 0),
+            new MobEffectInstance(MobEffects.HASTE, 30 * 20, 0)
+        );
         Consumable consumable = Consumable.builder()
             .consumeSeconds(1.6F)
             .animation(ItemUseAnimation.DRINK)

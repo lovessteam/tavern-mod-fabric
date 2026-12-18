@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sugar",
+    "minecraft:glowstone_dust",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "tavern:red_bull",
+    "count": 1
+  }
+}
