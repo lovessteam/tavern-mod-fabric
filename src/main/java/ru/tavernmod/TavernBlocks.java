@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
+    private static final Map<RackKey, Item> RACK_ITEMS = new HashMap<>();
     private static final Map<BarrelKey, PouringBatch> ACTIVE_POURS = new HashMap<>();
     private static Path fermentationFile;
     private static int saveTickCounter;
@@ -238,6 +239,70 @@ public final class TavernBlocks {
         player.sendSystemMessage(Component.translatable(messageKey));
     }
 
+    private static String rackItemId(Item item) {
+        if (item == ModItems.ALE) return "tavern:ale";
+        if (item == ModItems.CIDER) return "tavern:cider";
+        if (item == ModItems.MEAD) return "tavern:mead";
+        if (item == ModItems.STOUT) return "tavern:stout";
+        if (item == ModItems.LAGER) return "tavern:lager";
+        if (item == ModItems.PORTER) return "tavern:porter";
+        if (item == ModItems.RED_WINE) return "tavern:red_wine";
+        if (item == ModItems.BERRY_WINE) return "tavern:berry_wine";
+        if (item == ModItems.RUM) return "tavern:rum";
+        if (item == ModItems.WHISKEY) return "tavern:whiskey";
+        if (item == ModItems.VODKA) return "tavern:vodka";
+        if (item == ModItems.CHERRY_LIQUEUR) return "tavern:cherry_liqueur";
+        if (item == ModItems.JAGERMEISTER) return "tavern:jagermeister";
+        if (item == ModItems.ALCOHOL_BOTTLE) return "tavern:alcohol_bottle";
+        return null;
+    }
+
+    private static Item rackItem(String id) {
+        return switch (id) {
+            case "tavern:ale" -> ModItems.ALE;
+            case "tavern:cider" -> ModItems.CIDER;
+            case "tavern:mead" -> ModItems.MEAD;
+            case "tavern:stout" -> ModItems.STOUT;
+            case "tavern:lager" -> ModItems.LAGER;
+            case "tavern:porter" -> ModItems.PORTER;
+            case "tavern:red_wine" -> ModItems.RED_WINE;
+            case "tavern:berry_wine" -> ModItems.BERRY_WINE;
+            case "tavern:rum" -> ModItems.RUM;
+            case "tavern:whiskey" -> ModItems.WHISKEY;
+            case "tavern:vodka" -> ModItems.VODKA;
+            case "tavern:cherry_liqueur" -> ModItems.CHERRY_LIQUEUR;
+            case "tavern:jagermeister" -> ModItems.JAGERMEISTER;
+            case "tavern:alcohol_bottle" -> ModItems.ALCOHOL_BOTTLE;
+            default -> null;
+        };
+    }
+
+    public static boolean takeDrinkFromRack(ServerLevel level, BlockPos center, Item requested) {
+        for (Map.Entry<RackKey, Item> entry : List.copyOf(RACK_ITEMS.entrySet())) {
+            RackKey key = entry.getKey();
+            if (key.level != level || entry.getValue() != requested
+                    || key.pos.distSqr(center) > 100
+                    || !level.getBlockState(key.pos).is(WINE_RACK)) continue;
+            BlockState state = level.getBlockState(key.pos);
+            var property = switch (key.slot) {
+                case 0 -> TavernFurnitureBlock.SLOT_LEFT;
+                case 1 -> TavernFurnitureBlock.SLOT_MIDDLE;
+                default -> TavernFurnitureBlock.SLOT_RIGHT;
+            };
+            if (!state.getValue(property)) {
+                RACK_ITEMS.remove(key);
+                continue;
+            }
+            level.setBlock(key.pos, state.setValue(property, false), 3);
+            RACK_ITEMS.remove(key);
+            saveFermentation(level.getServer());
+            level.playSound(null, key.pos, net.minecraft.sounds.SoundEvents.GLASS_PLACE,
+                SoundSource.BLOCKS, 0.55F, 0.8F);
+            return true;
+        }
+        return false;
+    }
+
     private static String resultId(Item item) {
         if (item == ModItems.RED_WINE) return "tavern:red_wine";
         if (item == ModItems.BERRY_WINE) return "tavern:berry_wine";
@@ -250,6 +315,7 @@ public final class TavernBlocks {
         fermentationFile = server.getWorldPath(LevelResource.ROOT).resolve("tavern-fermentation.properties");
         BATCHES.clear();
         ACTIVE_POURS.clear();
+        RACK_ITEMS.clear();
         saveTickCounter = 0;
         if (!Files.exists(fermentationFile)) return;
 
@@ -284,6 +350,27 @@ public final class TavernBlocks {
                         FermentationBatch batch = new FermentationBatch(result, remaining);
                         batch.ready = ready || remaining <= 0;
                         BATCHES.put(new BarrelKey(level, pos), batch);
+                    }
+                    break;
+                }
+            }
+            int rackCount = Integer.parseInt(properties.getProperty("rackCount", "0"));
+            for (int i = 0; i < rackCount; i++) {
+                String prefix = "rack." + i + ".";
+                String dimension = properties.getProperty(prefix + "dimension");
+                String itemId = properties.getProperty(prefix + "item");
+                if (dimension == null || itemId == null) continue;
+                Item item = rackItem(itemId);
+                if (item == null) continue;
+                int x = Integer.parseInt(properties.getProperty(prefix + "x"));
+                int y = Integer.parseInt(properties.getProperty(prefix + "y"));
+                int z = Integer.parseInt(properties.getProperty(prefix + "z"));
+                int slot = Integer.parseInt(properties.getProperty(prefix + "slot", "0"));
+                for (ServerLevel level : server.getAllLevels()) {
+                    if (!level.dimension().toString().equals(dimension)) continue;
+                    BlockPos pos = new BlockPos(x, y, z);
+                    if (level.getBlockState(pos).is(WINE_RACK)) {
+                        RACK_ITEMS.put(new RackKey(level, pos, slot), item);
                     }
                     break;
                 }
@@ -356,6 +443,18 @@ public final class TavernBlocks {
             properties.setProperty(prefix + "remaining", Integer.toString(pour.ticksRemaining));
         }
         properties.setProperty("pourCount", Integer.toString(pourIndex));
+        int rackIndex = 0;
+        for (Map.Entry<RackKey, Item> entry : RACK_ITEMS.entrySet()) {
+            RackKey key = entry.getKey();
+            String prefix = "rack." + rackIndex++ + ".";
+            properties.setProperty(prefix + "dimension", key.level.dimension().toString());
+            properties.setProperty(prefix + "x", Integer.toString(key.pos.getX()));
+            properties.setProperty(prefix + "y", Integer.toString(key.pos.getY()));
+            properties.setProperty(prefix + "z", Integer.toString(key.pos.getZ()));
+            properties.setProperty(prefix + "slot", Integer.toString(key.slot));
+            properties.setProperty(prefix + "item", rackItemId(entry.getValue()));
+        }
+        properties.setProperty("rackCount", Integer.toString(rackIndex));
 
         Path temporaryFile = fermentationFile.resolveSibling(fermentationFile.getFileName() + ".tmp");
         try {
@@ -440,6 +539,7 @@ public final class TavernBlocks {
     }
 
     private record BarrelKey(ServerLevel level, BlockPos pos) {}
+    private record RackKey(ServerLevel level, BlockPos pos, int slot) {}
 
     private static final class PouringBatch {
         private final Item result;
