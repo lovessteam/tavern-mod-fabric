@@ -185,6 +185,35 @@ public final class TavernVisitors {
         });
     }
 
+    public static int activeCount(UUID ownerId) {
+        return (int) VISITS.values().stream().filter(visit -> visit.owner.equals(ownerId)).count();
+    }
+
+    public static int seatedCount(UUID ownerId) {
+        return (int) VISITS.values().stream().filter(visit -> visit.owner.equals(ownerId) && visit.seated).count();
+    }
+
+    public static int spawnFor(ServerPlayer player, int requested) {
+        int available = Math.max(0, maximumVisitors(TavernEconomy.reputation(player.getUUID()), player.getUUID())
+            - activeCount(player.getUUID()));
+        return spawnAround(player, Math.min(Math.max(0, requested), available));
+    }
+
+    public static int clearFor(ServerPlayer player) {
+        ServerLevel level = (ServerLevel) player.level();
+        AABB area = AABB.ofSize(player.position(), 64.0, 32.0, 64.0);
+        List<Villager> visitors = level.getEntitiesOfClass(Villager.class, area, villager -> {
+            Visit visit = VISITS.get(villager.getUUID());
+            return visit != null && visit.owner.equals(player.getUUID());
+        });
+        visitors.forEach(visitor -> {
+            releaseSeat(visitor.getUUID());
+            VISITS.remove(visitor.getUUID());
+            visitor.discard();
+        });
+        return visitors.size();
+    }
+
     private static int arrivalInterval(int reputation) {
         if (reputation >= 80) return 2400;
         if (reputation >= 50) return 3600;
