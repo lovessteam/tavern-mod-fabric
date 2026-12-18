@@ -50,7 +50,7 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
     }
 
     @Override
-    protected BlockState getStateForPlacement(BlockPlaceContext context) {
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
         return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
             context.getHorizontalDirection().getOpposite());
     }
