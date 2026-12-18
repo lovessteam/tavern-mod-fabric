@@ -150,7 +150,8 @@ public final class TavernBlocks {
                     level.setBlock(hit.getBlockPos(), clickedState.setValue(slot, false), 3);
                     var bottle = new net.minecraft.world.item.ItemStack(ModItems.ALCOHOL_BOTTLE);
                     if (!player.getInventory().add(bottle)) {
-                        player.drop(bottle, false);
+                        level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level,
+                            player.getX(), player.getY() + 0.5, player.getZ(), bottle));
                     }
                     level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.GLASS_PLACE,
                         SoundSource.BLOCKS, 0.7F, 0.85F);
