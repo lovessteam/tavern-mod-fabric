@@ -124,7 +124,7 @@ public final class TavernVisitors {
                 player.sendSystemMessage(Component.literal("Посетитель ждёт: " + itemName(visit.order) + "."));
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
-            int orderPrice = orderPrice(visit.order);
+            int orderPrice = orderPrice(visit.order, visit.owner);
             if (isFoodOrder(visit.order)) orderPrice += TavernEconomy.foodOrderBonus(visit.owner);
             if (!TavernEconomy.give(visit.owner, orderPrice)) {
                 player.sendSystemMessage(Component.literal("Не удалось принять оплату: баланс таверны переполнен."));
@@ -343,7 +343,7 @@ public final class TavernVisitors {
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
                 if (owner != null) {
-                    int quotedPrice = orderPrice(visit.order)
+                    int quotedPrice = orderPrice(visit.order, visit.owner)
                         + (isFoodOrder(visit.order) ? TavernEconomy.foodOrderBonus(visit.owner) : 0);
                     owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
                         + ". Поднеси заказ посетителю (" + quotedPrice + " монет)."));
@@ -465,10 +465,10 @@ public final class TavernVisitors {
             || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD;
     }
 
-    private static int orderPrice(Item item) {
-        return item == ModItems.TAVERN_STEW || item == ModItems.MEAT_PIE
-            || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD
-            ? FOOD_ORDER_PRICE : DRINK_ORDER_PRICE;
+    private static int orderPrice(Item item, UUID owner) {
+        boolean food = item == ModItems.TAVERN_STEW || item == ModItems.MEAT_PIE
+            || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD;
+        return food ? TavernEconomy.foodPrice(owner) : TavernEconomy.drinkPrice(owner);
     }
 
     private static String itemName(Item item) {
