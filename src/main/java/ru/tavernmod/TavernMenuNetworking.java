@@ -37,12 +37,11 @@ public final class TavernMenuNetworking {
                     if (item == null || price < 0) return "Такого товара нет в магазине";
                     int total = price * count;
                     if (!TavernEconomy.spend(id, total)) return "Недостаточно монет: нужно " + total;
-                    TavernEconomy.recordExpense(id, total);
                     if (!TavernCommands.addPurchasedItems(player, item, count)) {
                         TavernEconomy.give(id, total);
-                        TavernEconomy.recordExpense(id, -total);
                         return "Нет места в инвентаре, покупка отменена";
                     }
+                    TavernEconomy.recordExpense(id, total);
                     return "Куплено: " + count + " шт. за " + total + " монет";
                 }
                 case "price" -> {
