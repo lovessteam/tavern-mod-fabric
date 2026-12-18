@@ -121,15 +121,18 @@ public final class TavernScreen extends Screen {
             addActionButton(right, y + 78, w, "Позвать посетителя", "visitor_spawn");
             addActionButton(x, y + 108, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
         } else if (page == 1) {
-            addInfo(x, y, w, "Напитки — 3 монеты за заказ");
-            addInfo(right, y, w, "Еда — 5 монет за заказ");
-            addInfo(x, y + 28, w, "Эль, сидр, медовуха");
-            addInfo(right, y + 28, w, "Стаут, лагер, портер");
-            addInfo(x, y + 56, w, "Красное и ягодное вино");
-            addInfo(right, y + 56, w, "Ром, виски, водка");
-            addInfo(x, y + 84, w, "Вишнёвый ликёр, Егермейстер");
-            addInfo(right, y + 84, w, "Рагу, пирог, тарт, хлеб");
-            addInfo(x, y + 112, panelWidthSafe(), "Гости заказывают автоматически; подавай предмет из заказа.");
+            String[] drinks = {"Эль", "Сидр", "Медовуха", "Стаут", "Лагер", "Портер",
+                "Красное вино", "Ягодное вино", "Ром", "Виски", "Водка",
+                "Вишнёвый ликёр", "Егермейстер"};
+            String[] food = {"Тавернное рагу", "Мясной пирог", "Ягодный тарт", "Медовый хлеб"};
+            for (int i = 0; i < drinks.length; i++) {
+                addInfo(x, y + i * 19, w, drinks[i] + " — 3 монеты");
+            }
+            for (int i = 0; i < food.length; i++) {
+                addInfo(right, y + i * 25, w, food[i] + " — 5 монет");
+            }
+            addInfo(right, y + 112, w, "Кухня повышает доход с еды");
+            addInfo(x, y + 160, panelWidthSafe(), "Подай гостю заказанный предмет, чтобы получить оплату.");
         } else if (page == 2) {
             String[][] goods = {
                 {"beef","Говядина — 4","4"}, {"carrot","Морковь — 2","2"},
@@ -173,7 +176,15 @@ public final class TavernScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         extractBackground(graphics, mouseX, mouseY, partialTick);
+        int panelWidth = 360;
+        int left = (width - panelWidth) / 2;
+        int top = Math.max(8, (height - 330) / 2);
+        graphics.fill(left - 2, top - 2, left + panelWidth + 2, top + 334, 0xE6000000);
+        graphics.fill(left, top, left + panelWidth, top + 330, 0xE61B2925);
+        graphics.fill(left, top, left + panelWidth, top + 2, 0xFFB88A4A);
+        graphics.fill(left, top + 25, left + panelWidth, top + 26, 0xFF52685C);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.centeredText(font, "Т А В Е Р Н А Я", width / 2, top - 17, 0xFFFFD58A);
     }
 
     @Override
