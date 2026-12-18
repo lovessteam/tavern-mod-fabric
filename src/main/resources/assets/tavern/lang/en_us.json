@@ -17,10 +17,10 @@
   "subtitles.tavern.barrel_pour": "Drink is poured",
   "block.tavern.fermenting_barrel": "Fermentation Barrel",
   "block.tavern.grape_bush": "Grape Bush",
-  "block.tavern.tavern_table": "Tavern Table",
-  "block.tavern.tavern_chair": "Tavern Chair",
+  "block.tavern.tavern_table": "Dining Table",
+  "block.tavern.tavern_chair": "Wooden Chair",
   "block.tavern.bar_counter": "Bar Counter",
-  "block.tavern.bottle_shelf": "Bottle Shelf",
+  "block.tavern.bottle_shelf": "Wall Bottle Shelf",
   "block.tavern.wine_rack": "Wine Rack",
   "item.tavern.stout": "Stout",
   "item.tavern.lager": "Lager",
@@ -53,5 +53,10 @@
   "message.tavern.rack_stored": "Bottle placed on the rack.",
   "message.tavern.rack_removed": "Bottle taken from the rack.",
   "itemGroup.tavern.tavern": "Tavern",
-  "jei.tavern.fermentation": "Barrel Fermentation"
+  "jei.tavern.fermentation": "Barrel Fermentation",
+  "item.tavern.tavern_table": "Dining Table",
+  "item.tavern.tavern_chair": "Wooden Chair",
+  "item.tavern.bar_counter": "Bar Counter",
+  "item.tavern.bottle_shelf": "Wall Bottle Shelf",
+  "item.tavern.wine_rack": "Wine Rack"
 }
