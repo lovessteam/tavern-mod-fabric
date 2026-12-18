@@ -152,7 +152,7 @@ public final class TavernScreen extends Screen {
         } else if (page == 1) {
             String[] drinks = {"Эль", "Сидр", "Медовуха", "Стаут", "Лагер", "Портер",
                 "Красное вино", "Ягодное вино", "Ром", "Виски", "Водка",
-                "Вишнёвый ликёр", "Егермейстер"};
+                "Вишнёвый ликёр", "Егермейстер", "Red Bull"};
             String[] food = {"Тавернное рагу", "Мясной пирог", "Ягодный тарт", "Медовый хлеб"};
             addInfo(x, y - 22, w, "НАПИТКИ");
             addInfo(right, y - 22, w, "БЛЮДА");
@@ -162,7 +162,7 @@ public final class TavernScreen extends Screen {
             for (int i = 0; i < food.length; i++) {
                 addCompactInfo(right, y + i * 18, w, food[i]);
             }
-            addInfo(x, y + 160, w, "13 напитков — цена: " + drinkPrice);
+            addInfo(x, y + 160, w, "14 напитков — цена: " + drinkPrice);
             addLocalButton(x, y + 184, 48, "−", () -> action("price:drink:-1"));
             addLocalButton(x + 54, y + 184, 48, "+", () -> action("price:drink:1"));
             addInfo(right, y + 160, w, "4 блюда — цена: " + foodPrice);
@@ -236,8 +236,17 @@ public final class TavernScreen extends Screen {
         graphics.fill(left, top, left + panelWidth, top + 330, 0xE61B2925);
         graphics.fill(left, top, left + panelWidth, top + 2, 0xFFB88A4A);
         graphics.fill(left, top + 25, left + panelWidth, top + 26, 0xFF52685C);
+        if (page == 1) {
+            int contentTop = top + 48;
+            graphics.fill(left + 8, contentTop, left + 178, top + 270, 0xB92D2118);
+            graphics.fill(left + 182, contentTop, left + 352, top + 270, 0xB92D2118);
+            graphics.fill(left + 8, contentTop, left + 178, contentTop + 2, 0xFFD09A55);
+            graphics.fill(left + 182, contentTop, left + 352, contentTop + 2, 0xFFD09A55);
+            graphics.fill(left + 178, contentTop + 8, left + 182, top + 262, 0xFF6D5035);
+        }
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        graphics.centeredText(font, "Т А В Е Р Н А Я", width / 2, top - 17, 0xFFFFD58A);
+        graphics.centeredText(font, page == 1 ? "М Е Н Ю   Т А В Е Р Н Ы" : "Т А В Е Р Н А Я",
+            width / 2, top - 17, 0xFFFFD58A);
     }
 
     @Override
