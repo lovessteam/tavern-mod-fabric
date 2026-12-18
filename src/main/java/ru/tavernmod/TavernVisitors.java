@@ -423,12 +423,25 @@ public final class TavernVisitors {
                     nearbyPlayer = candidate;
                 }
             }
-            if (nearbyPlayer != null && visit.age % 10 == 0) {
+            if (nearbyPlayer != null) {
                 double dx = nearbyPlayer.getX() - visitor.getX();
                 double dz = nearbyPlayer.getZ() - visitor.getZ();
                 float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
-                visitor.setYRot(yaw);
-                visitor.setYHeadRot(yaw);
+                if (visit.age % 10 == 0) {
+                    visitor.setYRot(yaw);
+                    visitor.setYHeadRot(yaw);
+                }
+                visit.nextIdleLookAt = visit.age + 60 + visitor.getRandom().nextInt(100);
+            } else {
+                // With nobody nearby, guests occasionally glance around the room.
+                if (visit.age >= visit.nextIdleLookAt) {
+                    visit.idleLookYaw = visitor.getYRot()
+                        + visitor.getRandom().nextInt(111) - 55;
+                    visit.nextIdleLookAt = visit.age + 50 + visitor.getRandom().nextInt(90);
+                }
+                float currentHeadYaw = visitor.getYHeadRot();
+                float yawDifference = net.minecraft.util.Mth.wrapDegrees(visit.idleLookYaw - currentHeadYaw);
+                visitor.setYHeadRot(currentHeadYaw + net.minecraft.util.Mth.clamp(yawDifference, -3.0F, 3.0F));
             }
 
             // Remind the tavern owner about an unserved order at reasonable intervals.
@@ -637,6 +650,8 @@ public final class TavernVisitors {
         private boolean leaving;
         private int seatTime;
         private int nextReminderAt = 400;
+        private int nextIdleLookAt = 40;
+        private float idleLookYaw;
 
         private Visit(UUID owner) {
             this.owner = owner;
