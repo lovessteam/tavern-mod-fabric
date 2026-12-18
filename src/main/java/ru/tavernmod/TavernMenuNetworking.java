@@ -45,6 +45,13 @@ public final class TavernMenuNetworking {
                     }
                     return "Куплено: " + count + " шт. за " + total + " монет";
                 }
+                case "price" -> {
+                    if (parts.length != 3) return "Неверные параметры цены";
+                    int delta = Integer.parseInt(parts[2]);
+                    if (delta != -1 && delta != 1) return "Цена меняется на 1 монету";
+                    if (!TavernEconomy.changePrice(id, parts[1], delta)) return "Цена должна быть от 1 до 64 монет";
+                    return "Новая цена сохранена";
+                }
                 case "upgrade" -> {
                     if (parts.length != 2) return "Не выбрано улучшение";
                     String name = parts[1];
@@ -85,6 +92,8 @@ public final class TavernMenuNetworking {
             + TavernEconomy.upgradeLevel(id, "tables") + ";"
             + TavernEconomy.upgradeLevel(id, "advertising") + ";"
             + TavernEconomy.upgradeLevel(id, "kitchen") + ";"
+            + TavernEconomy.drinkPrice(id) + ";"
+            + TavernEconomy.foodPrice(id) + ";"
             + message.replace(';', ',');
         ServerPlayNetworking.send(player, new TavernMenuResponse(data));
     }
