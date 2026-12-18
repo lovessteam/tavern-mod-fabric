@@ -44,7 +44,7 @@ public final class TavernScreen extends Screen {
                 drinkPrice = Integer.parseInt(p[14]);
                 foodPrice = Integer.parseInt(p[15]);
                 lastMessage = p[16];
-                pendingOrders = p[17].isEmpty() ? new String[0] : p[17].split("\\\\|");
+                pendingOrders = p[17].isEmpty() ? new String[0] : p[17].split("\\|");
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -188,7 +188,7 @@ public final class TavernScreen extends Screen {
             addLocalButton(x + 282, y + 156, 48, "+", () -> { purchaseQuantity = Math.min(64, purchaseQuantity + 1); refreshPage(); });
             addInfo(x, y + 184, panelWidthSafe(), "Цена указана за всю выбранную партию (монеты).");
         } else if (page == 4) {
-            addInfo(x, y - 22, panelWidthSafe(), "АКТИВНЫЕ ЗАКАЗЫ: " + pendingOrders.length + " (обновляй меню для актуальных данных)");
+            addInfo(x, y - 22, panelWidthSafe(), "АКТИВНЫЕ ЗАКАЗЫ: " + pendingOrders.length);
             if (pendingOrders.length == 0) {
                 addInfo(x, y + 8, panelWidthSafe(), "Нет заказов, ожидающих подачи.");
                 addInfo(x, y + 36, panelWidthSafe(), "Новые заказы появятся после посадки гостей.");
