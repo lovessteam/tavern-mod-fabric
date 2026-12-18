@@ -295,6 +295,47 @@ public final class TavernVisitors {
             return;
         }
 
+        if (visit.leaving) {
+            if (visit.path == null || visit.pathIndex >= visit.path.size()) {
+                VISITS.remove(visitor.getUUID());
+                visitor.discard();
+                return;
+            }
+            BlockPos waypoint = visit.path.get(visit.pathIndex);
+            double targetX = waypoint.getX() + 0.5;
+            double targetZ = waypoint.getZ() + 0.5;
+            double dx = targetX - visitor.getX();
+            double dz = targetZ - visitor.getZ();
+            double distance = Math.sqrt(dx * dx + dz * dz);
+            if (distance <= 0.12) {
+                visit.pathIndex++;
+                if (visit.pathIndex >= visit.path.size()) {
+                    VISITS.remove(visitor.getUUID());
+                    visitor.discard();
+                    return;
+                }
+            } else {
+                double step = Math.min(0.055, distance);
+                double moveX = dx / distance * step;
+                double moveZ = dz / distance * step;
+                AABB nextBox = visitor.getBoundingBox().move(moveX, 0.0, moveZ);
+                if (level.noCollision(visitor, nextBox)) {
+                    visitor.setPos(visitor.getX() + moveX, visitor.getY(), visitor.getZ() + moveZ);
+                    visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                    visitor.setPose(Pose.STANDING);
+                } else {
+                    // Recalculate the route if another entity or block obstructs the exit.
+                    visit.path = findPathAway(level, visitor, visitor.blockPosition());
+                    visit.pathIndex = 0;
+                    if (visit.path == null || visit.path.isEmpty()) {
+                        VISITS.remove(visitor.getUUID());
+                        visitor.discard();
+                    }
+                }
+            }
+            return;
+        }
+
         if (visit.seat == null && visit.age % 40 == 0) {
             visit.seat = findSeat(level, visitor.blockPosition(), 12, visitor.getUUID());
             if (visit.seat != null) {
@@ -372,9 +413,16 @@ public final class TavernVisitors {
         if (visit.seated) {
             visitor.setPose(Pose.SITTING);
             if (visit.served && visit.age - visit.servedAt > 1200) {
+                visit.path = findPathAway(level, visitor, visitor.blockPosition());
+                visit.pathIndex = 0;
+                visit.leaving = true;
+                visit.seated = false;
                 releaseSeat(visitor.getUUID());
-                VISITS.remove(visitor.getUUID());
-                visitor.discard();
+                visitor.setPose(Pose.STANDING);
+                if (visit.path == null || visit.path.isEmpty()) {
+                    VISITS.remove(visitor.getUUID());
+                    visitor.discard();
+                }
                 return;
             }
             if (visit.served && (visit.age - visit.servedAt) % 60 == 0) {
@@ -467,6 +515,50 @@ public final class TavernVisitors {
         return reversed;
     }
 
+    /**
+     * Finds a clear same-floor route away from the tavern seating area.
+     * The visitor walks at least six blocks from its seat before despawning.
+     */
+    private static List<BlockPos> findPathAway(ServerLevel level, Villager visitor, BlockPos start) {
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        Map<BlockPos, BlockPos> previous = new HashMap<>();
+        Set<BlockPos> visited = new HashSet<>();
+        BlockPos origin = start.immutable();
+        queue.add(origin);
+        visited.add(origin);
+        BlockPos destination = null;
+        net.minecraft.core.Direction[] directions = {
+            net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH,
+            net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.EAST
+        };
+
+        while (!queue.isEmpty() && visited.size() <= 512) {
+            BlockPos current = queue.removeFirst();
+            if (!current.equals(origin) && current.distManhattan(origin) >= 6) {
+                destination = current;
+                break;
+            }
+            for (net.minecraft.core.Direction direction : directions) {
+                BlockPos next = current.relative(direction).immutable();
+                if (visited.contains(next) || !isWalkable(level, visitor, next)) continue;
+                visited.add(next);
+                previous.put(next, current);
+                queue.addLast(next);
+            }
+        }
+
+        if (destination == null) return null;
+        List<BlockPos> reversed = new ArrayList<>();
+        BlockPos cursor = destination;
+        while (!cursor.equals(origin)) {
+            reversed.add(cursor);
+            cursor = previous.get(cursor);
+            if (cursor == null) return null;
+        }
+        java.util.Collections.reverse(reversed);
+        return reversed;
+    }
+
     private static boolean isWalkable(ServerLevel level, Villager visitor, BlockPos feet) {
         if (!level.getBlockState(feet).isAir()
             || !level.getBlockState(feet.above()).isAir()
@@ -513,6 +605,7 @@ public final class TavernVisitors {
         private List<BlockPos> path;
         private int pathIndex;
         private boolean seated;
+        private boolean leaving;
         private int seatTime;
 
         private Visit(UUID owner) {
