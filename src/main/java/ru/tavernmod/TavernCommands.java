@@ -93,7 +93,7 @@ public final class TavernCommands {
 
             root.then(Commands.literal("stock").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
-                ServerLevel level = player.serverLevel();
+                ServerLevel level = (ServerLevel) player.level();
                 BlockPos center = player.blockPosition();
                 int food = 0;
                 int drinks = 0;
