@@ -26,6 +26,10 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
         box(2, 13, 12, 14, 16, 14));
     private static final VoxelShape COUNTER = Shapes.or(
         box(0, 0, 2, 16, 13, 14), box(0, 13, 0, 16, 16, 16));
+    private static final VoxelShape WINE_RACK = Shapes.or(
+        box(1, 0, 2, 3, 16, 4), box(13, 0, 2, 15, 16, 4),
+        box(1, 2, 3, 15, 4, 14), box(1, 7, 3, 15, 9, 14), box(1, 12, 3, 15, 14, 14),
+        box(3, 4, 5, 5, 7, 12), box(7, 4, 5, 9, 7, 12), box(11, 4, 5, 13, 7, 12));
     private static final VoxelShape SHELF = Shapes.or(
         box(1, 0, 2, 3, 16, 4), box(13, 0, 2, 15, 16, 4),
         box(1, 5, 2, 15, 7, 14), box(1, 12, 2, 15, 14, 14));
@@ -39,6 +43,7 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
             case "tavern_chair" -> CHAIR;
             case "bar_counter" -> COUNTER;
             case "bottle_shelf" -> SHELF;
+            case "wine_rack" -> WINE_RACK;
             default -> Shapes.block();
         };
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
