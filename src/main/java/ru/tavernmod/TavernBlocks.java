@@ -165,7 +165,8 @@ public final class TavernBlocks {
                                    net.minecraft.world.item.ItemStack ingredients,
                                    Item result, int ingredientCount, String messageKey) {
         ingredients.shrink(ingredientCount);
-        BATCHES.put(key, new FermentationBatch(result, FERMENTATION_TICKS));
+        int duration = TavernEconomy.fermentationTime(player.getUUID(), FERMENTATION_TICKS);
+        BATCHES.put(key, new FermentationBatch(result, duration));
         saveFermentation(level.getServer());
         level.playSound(null, pos, TavernSounds.BARREL_OPEN, SoundSource.BLOCKS, 0.8F, 1.0F);
         player.sendSystemMessage(Component.translatable(messageKey));
