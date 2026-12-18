@@ -14,7 +14,7 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Команды: `/tavern balance`, `/tavern pay <игрок> <сумма>`, `/tavern give <игрок> <сумма>` (оператор), `/tavern reputation`, `/tavern stats`, `/tavern menu`, `/tavern shop list`, `/tavern shop buy <ингредиент> <количество>`, `/tavern upgrades list`, `/tavern upgrades buy <tables|advertising|kitchen|cellar>`.
 - Бочка для брожения: красное/ягодное вино (3 виноградины/светящиеся ягоды), сидр (3 яблока) и медовуха (3 соты); напитки выдерживаются 2 минуты и разливаются в бутылку.
 - Виноградный куст и виноград.
-- Напитки: эль, сидр, медовуха, стаут, лагер, портер, красное и ягодное вино, ром, виски, водка, вишнёвый ликёр и Егермейстер; при употреблении срабатывают эффекты опьянения, сила и длительность зависят от напитка.
+- Напитки: эль, сидр, медовуха, стаут, лагер, портер, красное и ягодное вино, ром, виски, водка, вишнёвый ликёр и Егермейстер; отдельно добавлен безалкогольный Red Bull с эффектами скорости и спешки.
 - Еда: тавернное рагу, мясной пирог, ягодный пирог и медовый хлеб; добавлены рецепты крафта.
 - Посетители: автоматическое появление с учётом репутации и улучшений, поиск свободных мест и маршрута по свободным клеткам пола, посадка, заказы, приём еды и напитков, оплата и рост репутации.
 - Магазин ингредиентов: покупка мяса, овощей, пшеницы, яиц, ягод, сахара, хлеба, мёда, бутылок и винограда за тавернные монеты; купленные продукты попадают в инвентарь и расходуются обычными рецептами крафта.
@@ -22,7 +22,7 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Команды оператора: `/tavern visitors spawn <количество>` (1–12) и `/tavern visitors clear`.
 - Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню с настройкой цен напитков и еды, магазин ингредиентов с выбором количества (1–64), улучшения с отображением стоимости и управление посетителями. Действия выполняются сервером и синхронизируют обновлённые данные.
 - Все предметы и блоки мода собраны в отдельной вкладке творческого инвентаря «Таверна»; добавлены русская и английская локализации.
-- Добавлен собственный пиксель-арт: отдельные PNG 32×32 для монет, кружек, бутылок напитков, еды, бочки с краном и четырёх стадий роста винограда; модели предметов и блоков подключены напрямую к текстурам мода.
+- Добавлен собственный пиксель-арт: отдельный атлас реалистичных спрайтов напитков с бутылками и банкой Red Bull; модели предметов подключены к соответствующим участкам атласа.
 
 ### Экономика и посетители
 - Базовые цены по умолчанию: напитки — 3 монеты, еда — 5 монет. В меню клавишей **O** владелец может менять обе цены кнопками; диапазон — 1–64 монеты, цены сохраняются отдельно для каждого игрока/владельца таверны.
@@ -57,7 +57,7 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - Commands: `/tavern balance`, `/tavern pay <player> <amount>`, operator-only `/tavern give <player> <amount>`, `/tavern reputation`, `/tavern stats`, and `/tavern menu`.
 - Fermentation barrel for red/berry wine (3 grapes/glow berries), cider (3 apples), and mead (3 honeycombs), with two-minute aging and bottling.
 - Grape bush and grapes.
-- Drinks: ale, cider, mead, stout, lager, porter, red and berry wine, rum, whiskey, vodka, cherry liqueur and Jägermeister.
+- Drinks: ale, cider, mead, stout, lager, porter, red and berry wine, rum, whiskey, vodka, cherry liqueur, Jägermeister and non-alcoholic Red Bull energy drink.
 - Food: tavern stew, meat pie, berry tart and honey bread, with crafting recipes.
 - Visitors spawn automatically based on reputation, find seats, sit, order food or drinks, receive served items, pay, and improve tavern reputation.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
