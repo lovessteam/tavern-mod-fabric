@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 public final class TavernScreen extends Screen {
     private static TavernScreen current;
     private static String lastMessage = "Подключение к таверне...";
-    private static int balance, reputation, orders, earnings, visitors, seated, waiting;
+    private static int balance, reputation, orders, earnings, foodOrders, drinkOrders, visitors, seated, waiting;
     private static int tables, advertising, kitchen, drinkPrice = 3, foodPrice = 5;
     private int purchaseQuantity = 1;
     private int page;
@@ -23,21 +23,23 @@ public final class TavernScreen extends Screen {
 
     public static void receive(String data) {
         String[] p = data.split(";", -1);
-        if (p.length >= 13) {
+        if (p.length >= 15) {
             try {
                 balance = Integer.parseInt(p[0]);
                 reputation = Integer.parseInt(p[1]);
                 orders = Integer.parseInt(p[2]);
                 earnings = Integer.parseInt(p[3]);
-                visitors = Integer.parseInt(p[4]);
-                seated = Integer.parseInt(p[5]);
-                waiting = Integer.parseInt(p[6]);
-                tables = Integer.parseInt(p[7]);
-                advertising = Integer.parseInt(p[8]);
-                kitchen = Integer.parseInt(p[9]);
-                drinkPrice = Integer.parseInt(p[10]);
-                foodPrice = Integer.parseInt(p[11]);
-                lastMessage = p[12];
+                foodOrders = Integer.parseInt(p[4]);
+                drinkOrders = Integer.parseInt(p[5]);
+                visitors = Integer.parseInt(p[6]);
+                seated = Integer.parseInt(p[7]);
+                waiting = Integer.parseInt(p[8]);
+                tables = Integer.parseInt(p[9]);
+                advertising = Integer.parseInt(p[10]);
+                kitchen = Integer.parseInt(p[11]);
+                drinkPrice = Integer.parseInt(p[12]);
+                foodPrice = Integer.parseInt(p[13]);
+                lastMessage = p[14];
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -123,11 +125,13 @@ public final class TavernScreen extends Screen {
             addInfo(right, y, w, "Репутация: " + reputation + "/100");
             addInfo(x, y + 26, w, "Заказов выполнено: " + orders);
             addInfo(right, y + 26, w, "Общий доход: " + earnings);
-            addInfo(x, y + 52, w, "Посетителей: " + visitors);
-            addInfo(right, y + 52, w, "За столиками: " + seated);
-            addInfo(x, y + 78, w, "Ожидают: " + waiting);
-            addActionButton(right, y + 78, w, "Позвать посетителя", "visitor_spawn");
-            addActionButton(x, y + 108, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
+            addInfo(x, y + 52, w, "Заказы еды: " + foodOrders);
+            addInfo(right, y + 52, w, "Заказы напитков: " + drinkOrders);
+            addInfo(x, y + 78, w, "Посетителей: " + visitors);
+            addInfo(right, y + 78, w, "За столиками: " + seated);
+            addInfo(x, y + 104, w, "Ожидают: " + waiting);
+            addActionButton(right, y + 104, w, "Позвать посетителя", "visitor_spawn");
+            addActionButton(x, y + 134, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
         } else if (page == 1) {
             String[] drinks = {"Эль", "Сидр", "Медовуха", "Стаут", "Лагер", "Портер",
                 "Красное вино", "Ягодное вино", "Ром", "Виски", "Водка",
