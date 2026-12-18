@@ -96,7 +96,10 @@ public final class TavernVisitors {
                             AABB area = AABB.ofSize(player.position(), 64.0, 32.0, 64.0);
                             List<Villager> visitors = level.getEntitiesOfClass(
                                 Villager.class, area,
-                                villager -> {\n                                    Visit visit = VISITS.get(villager.getUUID());\n                                    return visit != null && visit.owner.equals(player.getUUID());\n                                }
+                                villager -> {
+                                    Visit visit = VISITS.get(villager.getUUID());
+                                    return visit != null && visit.owner.equals(player.getUUID());
+                                }
                             );
                             visitors.forEach(visitor -> {
                                 releaseSeat(visitor.getUUID());
@@ -310,8 +313,10 @@ public final class TavernVisitors {
                 boolean foodOrder = isFoodOrder(visit.order);
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
-                if (owner != null) owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
-                    + ". Поднеси заказ посетителю (" + orderPrice(visit.order) + " монет)."));
+                if (owner != null) int quotedPrice = orderPrice(visit.order)
+                    + (isFoodOrder(visit.order) ? TavernEconomy.foodOrderBonus(visit.owner) : 0);
+                owner.sendSystemMessage(Component.literal("Новый заказ: " + itemName(visit.order)
+                    + ". Поднеси заказ посетителю (" + quotedPrice + " монет)."));
             }
         }
 
