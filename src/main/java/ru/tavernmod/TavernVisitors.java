@@ -244,10 +244,22 @@ public final class TavernVisitors {
 
             if (distance > 0.18) {
                 double step = Math.min(0.055, distance);
-                visitor.setPos(visitor.getX() + dx / distance * step, visitor.getY(),
-                    visitor.getZ() + dz / distance * step);
-                visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
-                visitor.setPose(Pose.STANDING);
+                double moveX = dx / distance * step;
+                double moveZ = dz / distance * step;
+                var nextBox = visitor.getBoundingBox().move(moveX, 0.0, moveZ);
+                if (level.noCollision(visitor, nextBox)) {
+                    visitor.setPos(visitor.getX() + moveX, visitor.getY(),
+                        visitor.getZ() + moveZ);
+                    visitor.setYRot((float) (Math.toDegrees(Math.atan2(-dx, dz))));
+                    visitor.setPose(Pose.STANDING);
+                } else {
+                    // Do not teleport customers through walls or furniture. Release blocked seats
+                    // so the visitor can select another reachable table on a later tick.
+                    releaseSeat(visitor.getUUID());
+                    visit.seat = null;
+                    visit.seated = false;
+                    visitor.setPose(Pose.STANDING);
+                }
             } else {
                 visitor.setPos(targetX, targetY, targetZ);
                 visitor.setPose(Pose.SITTING);
