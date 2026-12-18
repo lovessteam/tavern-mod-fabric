@@ -146,7 +146,6 @@ public final class TavernBlocks {
                     return InteractionResult.SUCCESS;
                 }
                 held.shrink(1);
-                BATCHES.remove(key);
                 ACTIVE_POURS.put(key, new PouringBatch(batch.result, player.getUUID(), 32));
                 serverLevel.setBlock(pos, serverLevel.getBlockState(pos)
                     .setValue(BarrelBlock.OPEN, true), 3);
@@ -321,8 +320,9 @@ public final class TavernBlocks {
                     x, y - 0.12, z, 1, 0.035, 0.015, 0.035, 0.01);
             }
             if (pour.ticksRemaining <= 0) {
+                BATCHES.remove(key);
                 var finishedDrink = new net.minecraft.world.item.ItemStack(pour.result);
-                ServerPlayer recipient = server.getPlayerList().getPlayer(pour.playerId);
+                net.minecraft.server.level.ServerPlayer recipient = server.getPlayerList().getPlayer(pour.playerId);
                 if (recipient != null) {
                     if (!recipient.addItem(finishedDrink)) {
                         key.level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(key.level,
