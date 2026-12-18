@@ -102,7 +102,7 @@ public final class TavernEconomy {
 
     public static synchronized int addReputation(UUID playerId, int amount) {
         if (amount <= 0) return reputation(playerId);
-        int updated = Math.min(100, reputation(playerId) + amount);
+        int updated = (int) Math.min(100L, (long) reputation(playerId) + amount);
         REPUTATION.put(playerId, updated);
         save();
         return updated;
