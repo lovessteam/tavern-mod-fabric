@@ -52,5 +52,6 @@
   "message.tavern.rack_full": "The wine rack is full.",
   "message.tavern.rack_stored": "Bottle placed on the rack.",
   "message.tavern.rack_removed": "Bottle taken from the rack.",
-  "itemGroup.tavern.tavern": "Tavern"
+  "itemGroup.tavern.tavern": "Tavern",
+  "jei.tavern.fermentation": "Barrel Fermentation"
 }

@@ -11,6 +11,9 @@
     ],
     "client": [
       "ru.tavernmod.TavernClient"
+    ],
+    "jei_mod_plugin": [
+      "ru.tavernmod.TavernJeiPlugin"
     ]
   },
   "depends": {

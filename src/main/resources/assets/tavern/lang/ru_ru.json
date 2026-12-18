@@ -52,5 +52,6 @@
   "message.tavern.rack_full": "На винном стеллаже нет свободных мест.",
   "message.tavern.rack_stored": "Бутылка поставлена на стеллаж.",
   "message.tavern.rack_removed": "Бутылка снята со стеллажа.",
-  "itemGroup.tavern.tavern": "Таверна"
+  "itemGroup.tavern.tavern": "Таверна",
+  "jei.tavern.fermentation": "Брожение в бочке"
 }
