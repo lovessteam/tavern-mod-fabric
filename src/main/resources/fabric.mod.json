@@ -3,7 +3,7 @@
   "id": "tavern",
   "version": "${version}",
   "name": "Tavern Mod 3.0",
-  "description": "A Minecraft tavern-themed mod starter.",
+  "description": "A Minecraft tavern-themed mod.",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -18,5 +18,8 @@
     "minecraft": "~26.3",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "jei": "*"
   }
 }
