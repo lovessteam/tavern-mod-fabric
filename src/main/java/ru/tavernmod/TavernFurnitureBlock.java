@@ -53,16 +53,14 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
             default -> Shapes.block();
         };
         BlockState initial = defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
-        if (wineRack) {
-            initial = initial.setValue(SLOT_LEFT, false).setValue(SLOT_MIDDLE, false).setValue(SLOT_RIGHT, false);
-        }
+        initial = initial.setValue(SLOT_LEFT, false).setValue(SLOT_MIDDLE, false).setValue(SLOT_RIGHT, false);
         registerDefaultState(initial);
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
         builder.add(BlockStateProperties.HORIZONTAL_FACING);
-        if (wineRack) builder.add(SLOT_LEFT, SLOT_MIDDLE, SLOT_RIGHT);
+        builder.add(SLOT_LEFT, SLOT_MIDDLE, SLOT_RIGHT);
     }
 
     @Override
