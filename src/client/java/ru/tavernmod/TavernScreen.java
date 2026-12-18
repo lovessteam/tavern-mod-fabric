@@ -10,7 +10,7 @@ public final class TavernScreen extends Screen {
     private static TavernScreen current;
     private static String lastMessage = "Подключение к таверне...";
     private static int balance, reputation, orders, earnings, expenses, netProfit, foodOrders, drinkOrders, visitors, seated, waiting;
-    private static int tables, advertising, kitchen, drinkPrice = 3, foodPrice = 5;
+    private static int tables, advertising, kitchen, cellar, drinkPrice = 3, foodPrice = 5;
     private static String[] pendingOrders = new String[0];
     private int purchaseQuantity = 1;
     private int page;
@@ -25,7 +25,7 @@ public final class TavernScreen extends Screen {
 
     public static void receive(String data) {
         String[] p = data.split(";", -1);
-        if (p.length >= 18) {
+        if (p.length >= 19) {
             try {
                 balance = Integer.parseInt(p[0]);
                 reputation = Integer.parseInt(p[1]);
@@ -45,6 +45,7 @@ public final class TavernScreen extends Screen {
                 foodPrice = Integer.parseInt(p[15]);
                 lastMessage = p[16];
                 pendingOrders = p[17].isEmpty() ? new String[0] : p[17].split("\\|");
+                cellar = Integer.parseInt(p[18]);
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -205,8 +206,10 @@ public final class TavernScreen extends Screen {
             addActionButton(right, y + 32, w, (TavernEconomy.upgradeCost("advertising", advertising) < 0 ? "MAX" : "Купить — " + TavernEconomy.upgradeCost("advertising", advertising)), "upgrade:advertising");
             addInfo(x, y + 64, w, "Кухня: " + kitchen + "/3");
             addActionButton(right, y + 64, w, (TavernEconomy.upgradeCost("kitchen", kitchen) < 0 ? "MAX" : "Купить — " + TavernEconomy.upgradeCost("kitchen", kitchen)), "upgrade:kitchen");
-            addInfo(x, y + 100, panelWidthSafe(), "Столы: +2 места за уровень. Реклама: гости чаще.");
-            addInfo(x, y + 126, panelWidthSafe(), "Кухня: +1 монета за заказ еды за уровень.");
+            addInfo(x, y + 96, w, "Погреб: " + cellar + "/3");
+            addActionButton(right, y + 96, w, (TavernEconomy.upgradeCost("cellar", cellar) < 0 ? "MAX" : "Купить — " + TavernEconomy.upgradeCost("cellar", cellar)), "upgrade:cellar");
+            addInfo(x, y + 132, panelWidthSafe(), "Столы: +2 места/уровень. Реклама: больше гостей.");
+            addInfo(x, y + 156, panelWidthSafe(), "Кухня: +1 монета за еду. Погреб: брожение быстрее на 10%/уровень.");
         }
     }
 
