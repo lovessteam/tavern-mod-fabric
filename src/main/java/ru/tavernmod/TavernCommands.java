@@ -30,6 +30,16 @@ public final class TavernCommands {
                             () -> Component.literal("Твой баланс: " + balance + " таверн. монет."), false);
                         return 1;
                     }))
+                .then(Commands.literal("stats")
+                    .executes(context -> {
+                        ServerPlayer player = context.getSource().getPlayerOrException();
+                        int orders = TavernEconomy.completedOrders(player.getUUID());
+                        int earnings = TavernEconomy.totalEarnings(player.getUUID());
+                        context.getSource().sendSuccess(() -> Component.literal(
+                            "Статистика таверны: выполнено заказов — " + orders
+                                + ", заработано монет — " + earnings + "."), false);
+                        return 1;
+                    }))
                 .then(Commands.literal("reputation")
                     .executes(context -> {
                         ServerPlayer player = context.getSource().getPlayerOrException();
