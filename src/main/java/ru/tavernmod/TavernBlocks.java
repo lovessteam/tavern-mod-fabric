@@ -49,6 +49,7 @@ public final class TavernBlocks {
     public static final Block TAVERN_CHAIR = registerFurniture("tavern_chair");
     public static final Block BAR_COUNTER = registerFurniture("bar_counter");
     public static final Block BOTTLE_SHELF = registerFurniture("bottle_shelf");
+    public static final Block WINE_RACK = registerFurniture("wine_rack");
 
     private static Block registerFurniture(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, name);
@@ -93,6 +94,7 @@ public final class TavernBlocks {
             entries.accept(TAVERN_CHAIR);
             entries.accept(BAR_COUNTER);
             entries.accept(BOTTLE_SHELF);
+            entries.accept(WINE_RACK);
         });
 
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
@@ -146,6 +148,10 @@ public final class TavernBlocks {
                 }
                 BATCHES.remove(key);
                 saveFermentation(serverLevel.getServer());
+                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER,
+                    pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 14, 0.22, 0.12, 0.22, 0.02);
+                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH,
+                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.18, 0.08, 0.18, 0.04);
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
                     SoundSource.BLOCKS, 0.9F, 1.0F);
                 player.sendSystemMessage(Component.translatable("message.tavern.wine_ready"));
