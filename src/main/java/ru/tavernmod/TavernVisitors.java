@@ -499,7 +499,13 @@ public final class TavernVisitors {
                 double dz = targetZ - visitor.getZ();
                 visitor.setPos(targetX, visit.seat.getY(), targetZ);
                 visitor.setPose(Pose.SITTING);
-                visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                net.minecraft.core.Direction tableDirection = seatTableDirection(level, visit.seat);
+                if (tableDirection != null) {
+                    visitor.setYRot((float) Math.toDegrees(Math.atan2(
+                        -tableDirection.getStepX(), tableDirection.getStepZ())));
+                } else {
+                    visitor.setYRot((float) Math.toDegrees(Math.atan2(-dx, dz)));
+                }
                 visit.seated = true;
                 visit.seatTime = visit.age;
                 if (visit.order == null) visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
@@ -604,6 +610,16 @@ public final class TavernVisitors {
                 visitor.discard();
             }
         }
+    }
+
+    private static net.minecraft.core.Direction seatTableDirection(ServerLevel level, BlockPos seat) {
+        net.minecraft.core.Direction fallback = null;
+        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos beside = seat.relative(direction);
+            if (level.getBlockState(beside).is(TavernBlocks.TAVERN_TABLE)) return direction;
+            if (fallback == null && level.getBlockState(beside.above()).isSolid()) fallback = direction;
+        }
+        return fallback;
     }
 
     private static BlockPos findSeat(ServerLevel level, BlockPos center, int radius, UUID visitorId) {
