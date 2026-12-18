@@ -2,25 +2,46 @@
   "visitor_sip": {
     "subtitle": "subtitles.tavern.visitor_sip",
     "sounds": [
-      { "name": "minecraft:item.honey_bottle.drink", "type": "event" }
+      {
+        "name": "minecraft:item.honey_bottle.drink",
+        "type": "event"
+      }
     ]
   },
   "barrel_open": {
     "subtitle": "subtitles.tavern.barrel_open",
     "sounds": [
-      { "name": "minecraft:block.barrel.open", "type": "event" }
+      {
+        "name": "minecraft:block.barrel.open",
+        "type": "event"
+      }
     ]
   },
   "barrel_bubble": {
     "subtitle": "subtitles.tavern.barrel_bubble",
     "sounds": [
-      { "name": "minecraft:block.brewing_stand.brew", "type": "event" }
+      {
+        "name": "minecraft:block.brewing_stand.brew",
+        "type": "event"
+      }
     ]
   },
   "barrel_pour": {
     "subtitle": "subtitles.tavern.barrel_pour",
     "sounds": [
-      { "name": "minecraft:item.bottle.empty", "type": "event" }
+      {
+        "name": "minecraft:item.bottle.empty",
+        "type": "event"
+      }
+    ]
+  },
+  "visitor_eat": {
+    "subtitle": "subtitles.tavern.visitor_eat",
+    "sounds": [
+      {
+        "name": "minecraft:entity.generic.eat",
+        "type": "event"
+      }
     ]
   }
 }
