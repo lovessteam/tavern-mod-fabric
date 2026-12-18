@@ -24,9 +24,13 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.InteractionHand;
 
+import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public final class TavernVisitors {
@@ -57,7 +61,7 @@ public final class TavernVisitors {
                                 .filter(visit -> visit.owner.equals(ownerId) && visit.seated).count();
                             long waiting = VISITS.values().stream()
                                 .filter(visit -> visit.owner.equals(ownerId) && !visit.seated).count();
-                            int maximum = maximumVisitors(TavernEconomy.reputation(ownerId));
+                            int maximum = maximumVisitors(TavernEconomy.reputation(ownerId), ownerId);
                             context.getSource().sendSuccess(() -> Component.literal(
                                 "Посетители: " + active + "/" + maximum
                                     + " | за столиками: " + seated + " | ожидают места: " + waiting + "."),
@@ -72,7 +76,7 @@ public final class TavernVisitors {
                                 long active = VISITS.values().stream()
                                     .filter(visit -> visit.owner.equals(player.getUUID())).count();
                                 int available = Math.max(0, maximumVisitors(
-                                    TavernEconomy.reputation(player.getUUID())) - (int) active);
+                                    TavernEconomy.reputation(player.getUUID()), player.getUUID()) - (int) active);
                                 if (available == 0) {
                                     context.getSource().sendFailure(Component.literal(
                                         "В таверне уже максимальное количество посетителей для вашей репутации."));
@@ -118,6 +122,7 @@ public final class TavernVisitors {
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
             int orderPrice = orderPrice(visit.order);
+            if (isFoodOrder(visit.order)) orderPrice += TavernEconomy.foodOrderBonus(visit.owner);
             if (!TavernEconomy.give(visit.owner, orderPrice)) {
                 player.sendSystemMessage(Component.literal("Не удалось принять оплату: баланс таверны переполнен."));
                 return net.minecraft.world.InteractionResult.SUCCESS;
@@ -142,8 +147,8 @@ public final class TavernVisitors {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 UUID ownerId = player.getUUID();
                 int reputation = TavernEconomy.reputation(ownerId);
-                int interval = arrivalInterval(reputation);
-                int maximumVisitors = maximumVisitors(reputation);
+                int interval = TavernEconomy.arrivalInterval(ownerId, arrivalInterval(reputation));
+                int maximumVisitors = maximumVisitors(reputation, ownerId);
                 long activeVisitors = VISITS.values().stream()
                     .filter(visit -> visit.owner.equals(ownerId)).count();
                 if (activeVisitors >= maximumVisitors) {
@@ -185,12 +190,9 @@ public final class TavernVisitors {
         return 9600;
     }
 
-    private static int maximumVisitors(int reputation) {
-        if (reputation >= 80) return 8;
-        if (reputation >= 50) return 5;
-        if (reputation >= 25) return 3;
-        if (reputation >= 10) return 2;
-        return 1;
+    private static int maximumVisitors(int reputation, UUID ownerId) {
+        int base = reputation >= 80 ? 8 : reputation >= 50 ? 5 : reputation >= 25 ? 3 : reputation >= 10 ? 2 : 1;
+        return base + TavernEconomy.visitorCapacityBonus(ownerId);
     }
 
     private static int spawnAround(ServerPlayer player, int requested) {
@@ -246,7 +248,13 @@ public final class TavernVisitors {
         if (visit.seat == null && visit.age % 40 == 0) {
             visit.seat = findSeat(level, visitor.blockPosition(), 12, visitor.getUUID());
             if (visit.seat != null) {
-                SEAT_OWNERS.put(seatKey(level, visit.seat), visitor.getUUID());
+                visit.path = findPathToSeat(level, visitor, visitor.blockPosition(), visit.seat);
+                if (visit.path == null) {
+                    visit.seat = null;
+                } else {
+                    visit.pathIndex = 0;
+                    SEAT_OWNERS.put(seatKey(level, visit.seat), visitor.getUUID());
+                }
             }
         }
 
@@ -255,6 +263,7 @@ public final class TavernVisitors {
             releaseSeat(visitor.getUUID());
             visit.seat = null;
             visit.seated = false;
+            visit.path = null;
             visitor.setPose(Pose.STANDING);
         }
 
@@ -447,6 +456,8 @@ public final class TavernVisitors {
         private int servedAt;
         private int age;
         private BlockPos seat;
+        private List<BlockPos> path;
+        private int pathIndex;
         private boolean seated;
         private int seatTime;
 
