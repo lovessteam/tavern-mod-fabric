@@ -42,5 +42,6 @@
   "block.tavern.tavern_table": "Tavern Table",
   "block.tavern.tavern_chair": "Tavern Chair",
   "block.tavern.bar_counter": "Bar Counter",
-  "block.tavern.bottle_shelf": "Bottle Shelf"
+  "block.tavern.bottle_shelf": "Bottle Shelf",
+  "subtitles.tavern.visitor_eat": "Guest eating"
 }
