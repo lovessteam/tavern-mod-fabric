@@ -34,6 +34,19 @@ public final class TavernCommands {
         };
     }
 
+    static boolean addPurchasedItems(ServerPlayer player, Item item, int count) {
+        var inventory = player.getInventory();
+        ItemStack[] before = new ItemStack[inventory.getContainerSize()];
+        for (int i = 0; i < before.length; i++) before[i] = inventory.getItem(i).copy();
+
+        ItemStack purchased = new ItemStack(item, count);
+        inventory.add(purchased);
+        if (purchased.isEmpty()) return true;
+
+        for (int i = 0; i < before.length; i++) inventory.setItem(i, before[i]);
+        return false;
+    }
+
     static int shopPrice(String name) {
         return switch (name) {
             case "beef" -> 4;
@@ -119,8 +132,7 @@ public final class TavernCommands {
                         return 0;
                     }
 
-                    ItemStack stack = new ItemStack(item, count);
-                    if (!player.getInventory().add(stack)) {
+                    if (!addPurchasedItems(player, item, count)) {
                         TavernEconomy.give(player.getUUID(), total);
                         context.getSource().sendFailure(Component.literal(
                             "В инвентаре недостаточно места; покупка отменена."));
