@@ -193,6 +193,15 @@ public final class TavernVisitors {
         return (int) VISITS.values().stream().filter(visit -> visit.owner.equals(ownerId) && visit.seated).count();
     }
 
+    public static String pendingOrders(UUID ownerId) {
+        return VISITS.values().stream()
+            .filter(visit -> visit.owner.equals(ownerId) && visit.seated && !visit.served && visit.order != null)
+            .map(visit -> itemName(visit.order).replace("|", "/").replace(";", ","))
+            .sorted()
+            .limit(8)
+            .collect(java.util.stream.Collectors.joining("|"));
+    }
+
     public static int spawnFor(ServerPlayer player, int requested) {
         int available = Math.max(0, maximumVisitors(TavernEconomy.reputation(player.getUUID()), player.getUUID())
             - activeCount(player.getUUID()));
