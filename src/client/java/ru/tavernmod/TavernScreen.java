@@ -1,58 +1,168 @@
 package ru.tavernmod;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/**
- * Tavern dashboard. Commands are handled by the server, which remains
- * authoritative for all player balances, reputation and visitor state.
- */
 public final class TavernScreen extends Screen {
+    private static TavernScreen current;
+    private static String lastMessage = "Подключение к таверне...";
+    private static int balance, reputation, orders, earnings, visitors, seated, waiting;
+    private static int tables, advertising, kitchen;
+    private int page;
+    private Button statusButton;
+    private Button infoButton;
+
     public TavernScreen() {
-        super(Component.literal("Управление таверной"));
+        super(Component.literal("Таверна"));
+        current = this;
+    }
+
+    public static void receive(String data) {
+        String[] p = data.split(";", -1);
+        if (p.length >= 11) {
+            try {
+                balance = Integer.parseInt(p[0]);
+                reputation = Integer.parseInt(p[1]);
+                orders = Integer.parseInt(p[2]);
+                earnings = Integer.parseInt(p[3]);
+                visitors = Integer.parseInt(p[4]);
+                seated = Integer.parseInt(p[5]);
+                waiting = Integer.parseInt(p[6]);
+                tables = Integer.parseInt(p[7]);
+                advertising = Integer.parseInt(p[8]);
+                kitchen = Integer.parseInt(p[9]);
+                lastMessage = p[10];
+            } catch (NumberFormatException ignored) {
+                lastMessage = "Ошибка данных меню";
+            }
+        }
+        if (current != null) current.updateLabels();
+    }
+
+    private static void request(String action) {
+        if (net.minecraft.client.Minecraft.getInstance().getConnection() != null) {
+            ClientPlayNetworking.send(new TavernMenuRequest(action));
+        }
+    }
+
+    private void action(String action) {
+        request(action);
     }
 
     @Override
     protected void init() {
-        int panelWidth = 292;
-        int left = (this.width - panelWidth) / 2;
-        int top = (this.height - 260) / 2;
-        int columnGap = 8;
-        int buttonWidth = (panelWidth - 24) / 2;
-        int right = left + 12 + buttonWidth + columnGap;
+        current = this;
+        int panelWidth = 360;
+        int left = (width - panelWidth) / 2;
+        int top = Math.max(8, (height - 330) / 2);
+        int gap = 6;
+        int tabWidth = (panelWidth - 24 - gap * 3) / 4;
 
-        addRenderableWidget(Button.builder(Component.literal("Баланс"), button -> runTavernCommand("balance"))
-            .bounds(left + 12, top + 34, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Репутация"), button -> runTavernCommand("reputation"))
-            .bounds(right, top + 34, buttonWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Обзор"), b -> setPage(0))
+            .bounds(left + 12, top + 28, tabWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Меню"), b -> setPage(1))
+            .bounds(left + 12 + tabWidth + gap, top + 28, tabWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Магазин"), b -> setPage(2))
+            .bounds(left + 12 + (tabWidth + gap) * 2, top + 28, tabWidth, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Улучшения"), b -> setPage(3))
+            .bounds(left + 12 + (tabWidth + gap) * 3, top + 28, tabWidth, 20).build());
 
-        addRenderableWidget(Button.builder(Component.literal("Статистика дохода"), button -> runTavernCommand("stats"))
-            .bounds(left + 12, top + 62, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Меню и цены"), button -> runTavernCommand("menu"))
-            .bounds(right, top + 62, buttonWidth, 20).build());
+        statusButton = Button.builder(Component.literal(lastMessage), b -> request("refresh"))
+            .bounds(left + 12, top + 274, panelWidth - 24, 20).build();
+        statusButton.active = false;
+        addRenderableWidget(statusButton);
+        infoButton = Button.builder(Component.literal(""), b -> {})
+            .bounds(left + 12, top + 4, panelWidth - 24, 20).build();
+        infoButton.active = false;
+        addRenderableWidget(infoButton);
 
-        addRenderableWidget(Button.builder(Component.literal("Магазин ингредиентов"), button -> runTavernCommand("shop list"))
-            .bounds(left + 12, top + 90, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Улучшения"), button -> runTavernCommand("upgrades list"))
-            .bounds(right, top + 90, buttonWidth, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("Статус посетителей"), button -> runTavernCommand("visitors status"))
-            .bounds(left + 12, top + 126, buttonWidth, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Позвать посетителя"), button -> runTavernCommand("visitors spawn 1"))
-            .bounds(right, top + 126, buttonWidth, 20).build());
-
-        addRenderableWidget(Button.builder(Component.literal("Убрать своих посетителей"), button -> runTavernCommand("visitors clear"))
-            .bounds(left + 12, top + 154, panelWidth - 24, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Закрыть"), button -> onClose())
-            .bounds(this.width / 2 - 48, top + 218, 96, 20).build());
+        buildPage(left, top);
+        addRenderableWidget(Button.builder(Component.literal("Обновить"), b -> request("refresh"))
+            .bounds(left + 12, top + 302, 100, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Закрыть"), b -> onClose())
+            .bounds(left + panelWidth - 112, top + 302, 100, 20).build());
+        updateLabels();
     }
 
-    private void runTavernCommand(String command) {
-        if (minecraft != null && minecraft.player != null && minecraft.getConnection() != null) {
-            minecraft.getConnection().sendCommand("tavern " + command);
+    private void setPage(int next) {
+        page = next;
+        clearWidgets();
+        init();
+    }
+
+    private void addActionButton(int x, int y, int w, String label, String action) {
+        addRenderableWidget(Button.builder(Component.literal(label), b -> action(action))
+            .bounds(x, y, w, 22).build());
+    }
+
+    private void addInfo(int x, int y, int w, String label) {
+        Button b = Button.builder(Component.literal(label), button -> {})
+            .bounds(x, y, w, 22).build();
+        b.active = false;
+        addRenderableWidget(b);
+    }
+
+    private void buildPage(int left, int top) {
+        int x = left + 12;
+        int y = top + 60;
+        int w = 165;
+        int right = x + w + 6;
+        if (page == 0) {
+            addInfo(x, y, w, "Монеты: " + balance);
+            addInfo(right, y, w, "Репутация: " + reputation + "/100");
+            addInfo(x, y + 26, w, "Заказов выполнено: " + orders);
+            addInfo(right, y + 26, w, "Общий доход: " + earnings);
+            addInfo(x, y + 52, w, "Посетителей: " + visitors);
+            addInfo(right, y + 52, w, "За столиками: " + seated);
+            addInfo(x, y + 78, w, "Ожидают: " + waiting);
+            addActionButton(right, y + 78, w, "Позвать посетителя", "visitor_spawn");
+            addActionButton(x, y + 108, panelWidthSafe(), "Убрать своих посетителей", "visitor_clear");
+        } else if (page == 1) {
+            addInfo(x, y, w, "Напитки — 3 монеты за заказ");
+            addInfo(right, y, w, "Еда — 5 монет за заказ");
+            addInfo(x, y + 28, w, "Эль, сидр, медовуха");
+            addInfo(right, y + 28, w, "Стаут, лагер, портер");
+            addInfo(x, y + 56, w, "Красное и ягодное вино");
+            addInfo(right, y + 56, w, "Ром, виски, водка");
+            addInfo(x, y + 84, w, "Вишнёвый ликёр, Егермейстер");
+            addInfo(right, y + 84, w, "Рагу, пирог, тарт, хлеб");
+            addInfo(x, y + 112, panelWidthSafe(), "Гости заказывают автоматически; подавай предмет из заказа.");
+        } else if (page == 2) {
+            String[][] goods = {
+                {"beef","Говядина — 4","4"}, {"carrot","Морковь — 2","2"},
+                {"potato","Картофель — 2","2"}, {"bowl","Миска — 1","1"},
+                {"wheat","Пшеница — 2","2"}, {"egg","Яйцо — 3","3"},
+                {"berries","Ягоды — 2","2"}, {"sugar","Сахар — 2","2"},
+                {"bread","Хлеб — 2","2"}, {"honeycomb","Соты — 5","5"},
+                {"bottle","Бутылка — 2","2"}, {"grapes","Виноград — 3","3"}
+            };
+            for (int i = 0; i < goods.length; i++) {
+                int col = i % 2, row = i / 2;
+                addActionButton(x + col * (w + 6), y + row * 25, w, goods[i][1],
+                    "buy:" + goods[i][0] + ":1");
+            }
+            addInfo(x, y + 156, panelWidthSafe(), "Нажми на товар, чтобы купить 1 штуку.");
+        } else {
+            addInfo(x, y, w, "Столы: " + tables + "/3");
+            addActionButton(right, y, w, "Улучшить столы", "upgrade:tables");
+            addInfo(x, y + 32, w, "Реклама: " + advertising + "/3");
+            addActionButton(right, y + 32, w, "Улучшить рекламу", "upgrade:advertising");
+            addInfo(x, y + 64, w, "Кухня: " + kitchen + "/3");
+            addActionButton(right, y + 64, w, "Улучшить кухню", "upgrade:kitchen");
+            addInfo(x, y + 100, panelWidthSafe(), "Столы: +2 места за уровень. Реклама: гости чаще.");
+            addInfo(x, y + 126, panelWidthSafe(), "Кухня: +1 монета за заказ еды за уровень.");
         }
+    }
+
+    private int panelWidthSafe() { return 336; }
+
+    private void updateLabels() {
+        if (statusButton != null) statusButton.setMessage(Component.literal(lastMessage));
+        if (infoButton != null) infoButton.setMessage(Component.literal(
+            "Баланс: " + balance + " монет   |   Репутация: " + reputation + "/100"));
     }
 
     @Override
@@ -62,7 +172,11 @@ public final class TavernScreen extends Screen {
     }
 
     @Override
-    public boolean isPauseScreen() {
-        return false;
+    public boolean isPauseScreen() { return false; }
+
+    @Override
+    public void removed() {
+        if (current == this) current = null;
+        super.removed();
     }
 }
