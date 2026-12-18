@@ -124,6 +124,14 @@ public final class TavernEconomy {
         save();
     }
 
+    /** Adds tip income without counting it as another menu order. */
+    public static synchronized void recordTip(UUID playerId, int amount) {
+        if (amount <= 0) return;
+        TOTAL_EARNINGS.merge(playerId, amount, (oldValue, added) ->
+            oldValue > Integer.MAX_VALUE - added ? Integer.MAX_VALUE : oldValue + added);
+        save();
+    }
+
     public static synchronized int completedOrders(UUID playerId) { return COMPLETED_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int foodOrders(UUID playerId) { return FOOD_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int drinkOrders(UUID playerId) { return DRINK_ORDERS.getOrDefault(playerId, 0); }
