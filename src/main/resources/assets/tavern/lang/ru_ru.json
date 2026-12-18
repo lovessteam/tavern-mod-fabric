@@ -34,5 +34,6 @@
   "block.tavern.grape_bush": "Куст винограда",
   "item.tavern.meat_pie": "Мясной пирог",
   "item.tavern.berry_tart": "Ягодный пирог",
-  "item.tavern.honey_bread": "Медовый хлеб"
+  "item.tavern.honey_bread": "Медовый хлеб",
+  "key.categories.tavern": "Таверна"
 }
