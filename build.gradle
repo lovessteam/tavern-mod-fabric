@@ -41,3 +41,11 @@ java {
 tasks.withType(JavaCompile).configureEach {
     options.release = 25
 }
+
+
+tasks.named("processResources", ProcessResources).configure {
+    inputs.property "version", project.version
+    filesMatching("fabric.mod.json") {
+        expand "version": project.version
+    }
+}
