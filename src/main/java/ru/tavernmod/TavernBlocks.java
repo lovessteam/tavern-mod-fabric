@@ -39,6 +39,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
+    private static final Map<BarrelKey, PouringBatch> ACTIVE_POURS = new HashMap<>();
     private static Path fermentationFile;
     private static int saveTickCounter;
 
@@ -140,21 +141,19 @@ public final class TavernBlocks {
                     return InteractionResult.SUCCESS;
                 }
 
-                held.shrink(1);
-                var finishedDrink = new net.minecraft.world.item.ItemStack(batch.result);
-                if (!player.addItem(finishedDrink)) {
-                    serverLevel.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(serverLevel,
-                        pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, finishedDrink));
+                if (ACTIVE_POURS.containsKey(key)) {
+                    player.sendSystemMessage(Component.translatable("message.tavern.pouring"));
+                    return InteractionResult.SUCCESS;
                 }
+                held.shrink(1);
                 BATCHES.remove(key);
-                saveFermentation(serverLevel.getServer());
-                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER,
-                    pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 14, 0.22, 0.12, 0.22, 0.02);
-                serverLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH,
-                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.18, 0.08, 0.18, 0.04);
+                ACTIVE_POURS.put(key, new PouringBatch(batch.result, player.getUUID(), 32));
+                serverLevel.setBlock(pos, serverLevel.getBlockState(pos)
+                    .setValue(BarrelBlock.OPEN, true), 3);
                 serverLevel.playSound(null, pos, TavernSounds.BARREL_POUR,
                     SoundSource.BLOCKS, 0.9F, 1.0F);
-                player.sendSystemMessage(Component.translatable("message.tavern.wine_ready"));
+                player.sendSystemMessage(Component.translatable("message.tavern.pouring"));
+                saveFermentation(serverLevel.getServer());
                 return InteractionResult.SUCCESS;
             }
 
@@ -304,6 +303,46 @@ public final class TavernBlocks {
                     SoundSource.BLOCKS, 0.8F, 1.0F);
             }
         }
+        Iterator<Map.Entry<BarrelKey, PouringBatch>> pours = ACTIVE_POURS.entrySet().iterator();
+        while (pours.hasNext()) {
+            Map.Entry<BarrelKey, PouringBatch> entry = pours.next();
+            BarrelKey key = entry.getKey();
+            PouringBatch pour = entry.getValue();
+            if (--pour.ticksRemaining % 4 == 0) {
+                net.minecraft.core.Direction facing = key.level.getBlockState(key.pos).hasProperty(BarrelBlock.FACING)
+                    ? key.level.getBlockState(key.pos).getValue(BarrelBlock.FACING)
+                    : net.minecraft.core.Direction.NORTH;
+                double x = key.pos.getX() + 0.5 + facing.getStepX() * 0.56;
+                double y = key.pos.getY() + 0.48;
+                double z = key.pos.getZ() + 0.5 + facing.getStepZ() * 0.56;
+                key.level.sendParticles(net.minecraft.core.particles.ParticleTypes.FALLING_WATER,
+                    x, y, z, 3, 0.025, 0.025, 0.025, 0.01);
+                key.level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH,
+                    x, y - 0.12, z, 1, 0.035, 0.015, 0.035, 0.01);
+            }
+            if (pour.ticksRemaining <= 0) {
+                var finishedDrink = new net.minecraft.world.item.ItemStack(pour.result);
+                ServerPlayer recipient = server.getPlayerList().getPlayer(pour.playerId);
+                if (recipient != null) {
+                    if (!recipient.addItem(finishedDrink)) {
+                        key.level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(key.level,
+                            key.pos.getX() + 0.5, key.pos.getY() + 1.0, key.pos.getZ() + 0.5, finishedDrink));
+                    }
+                    recipient.sendSystemMessage(Component.translatable("message.tavern.wine_ready"));
+                } else {
+                    key.level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(key.level,
+                        key.pos.getX() + 0.5, key.pos.getY() + 1.0, key.pos.getZ() + 0.5, finishedDrink));
+                }
+                if (key.level.getBlockState(key.pos).is(FERMENTING_BARREL)) {
+                    key.level.setBlock(key.pos, key.level.getBlockState(key.pos)
+                        .setValue(BarrelBlock.OPEN, false), 3);
+                    key.level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH,
+                        key.pos.getX() + 0.5, key.pos.getY() + 0.35, key.pos.getZ() + 0.5,
+                        10, 0.18, 0.04, 0.18, 0.03);
+                }
+                pours.remove();
+            }
+        }
         if (++saveTickCounter >= 100) {
             saveTickCounter = 0;
             saveFermentation(server);
@@ -311,6 +350,18 @@ public final class TavernBlocks {
     }
 
     private record BarrelKey(ServerLevel level, BlockPos pos) {}
+
+    private static final class PouringBatch {
+        private final Item result;
+        private final java.util.UUID playerId;
+        private int ticksRemaining;
+
+        private PouringBatch(Item result, java.util.UUID playerId, int ticksRemaining) {
+            this.result = result;
+            this.playerId = playerId;
+            this.ticksRemaining = ticksRemaining;
+        }
+    }
 
     private static final class FermentationBatch {
         private final Item result;
