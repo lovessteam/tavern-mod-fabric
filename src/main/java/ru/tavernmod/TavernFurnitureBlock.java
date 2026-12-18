@@ -1,0 +1,67 @@
+package ru.tavernmod;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
+    private static final VoxelShape TABLE = Shapes.or(
+        box(0, 12, 0, 16, 16, 16),
+        box(2, 0, 2, 5, 12, 5), box(11, 0, 2, 14, 12, 5),
+        box(2, 0, 11, 5, 12, 14), box(11, 0, 11, 14, 12, 14));
+    private static final VoxelShape CHAIR = Shapes.or(
+        box(2, 7, 2, 14, 9, 14),
+        box(2, 0, 2, 4, 7, 4), box(12, 0, 2, 14, 7, 4),
+        box(2, 0, 12, 4, 7, 14), box(12, 0, 12, 14, 7, 14),
+        box(2, 9, 12, 4, 16, 14), box(12, 9, 12, 14, 16, 14),
+        box(2, 13, 12, 14, 16, 14));
+    private static final VoxelShape COUNTER = Shapes.or(
+        box(0, 0, 2, 16, 13, 14), box(0, 13, 0, 16, 16, 16));
+    private static final VoxelShape SHELF = Shapes.or(
+        box(1, 0, 2, 3, 16, 4), box(13, 0, 2, 15, 16, 4),
+        box(1, 5, 2, 15, 7, 14), box(1, 12, 2, 15, 14, 14));
+
+    private final VoxelShape shape;
+
+    public TavernFurnitureBlock(BlockBehaviour.Properties properties, String kind) {
+        super(properties);
+        this.shape = switch (kind) {
+            case "tavern_table" -> TABLE;
+            case "tavern_chair" -> CHAIR;
+            case "bar_counter" -> COUNTER;
+            case "bottle_shelf" -> SHELF;
+            default -> Shapes.block();
+        };
+        registerDefaultState(defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
+        builder.add(BlockStateProperties.HORIZONTAL_FACING);
+    }
+
+    @Override
+    protected BlockState getStateForPlacement(BlockPlaceContext context) {
+        return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,
+            context.getHorizontalDirection().getOpposite());
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return shape;
+    }
+
+    @Override
+    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+        return shape;
+    }
+}
