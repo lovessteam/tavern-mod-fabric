@@ -240,18 +240,25 @@ public final class TavernVisitors {
     }
 
     public static int clearFor(ServerPlayer player) {
-        ServerLevel level = (ServerLevel) player.level();
-        AABB area = AABB.ofSize(player.position(), 64.0, 32.0, 64.0);
-        List<Villager> visitors = level.getEntitiesOfClass(Villager.class, area, villager -> {
-            Visit visit = VISITS.get(villager.getUUID());
-            return visit != null && visit.owner.equals(player.getUUID());
-        });
-        visitors.forEach(visitor -> {
-            releaseSeat(visitor.getUUID());
-            VISITS.remove(visitor.getUUID());
-            visitor.discard();
-        });
-        return visitors.size();
+        UUID ownerId = player.getUUID();
+        List<UUID> ownedVisitors = VISITS.entrySet().stream()
+            .filter(entry -> entry.getValue().owner.equals(ownerId))
+            .map(Map.Entry::getKey)
+            .toList();
+        int removed = 0;
+        for (UUID visitorId : ownedVisitors) {
+            for (ServerLevel level : ((ServerLevel) player.level()).getServer().getAllLevels()) {
+                Entity entity = level.getEntity(visitorId);
+                if (entity instanceof Villager visitor) {
+                    visitor.discard();
+                    removed++;
+                    break;
+                }
+            }
+            releaseSeat(visitorId);
+            VISITS.remove(visitorId);
+        }
+        return removed;
     }
 
     private static int arrivalInterval(int reputation) {
