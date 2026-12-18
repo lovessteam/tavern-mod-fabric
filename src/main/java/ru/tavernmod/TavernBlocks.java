@@ -283,6 +283,21 @@ public final class TavernBlocks {
         };
     }
 
+    public static int countStoredRackDrinks(ServerLevel level, BlockPos center, int radius) {
+        int count = 0;
+        int radiusSquared = radius * radius;
+        for (Map.Entry<RackKey, Item> entry : RACK_ITEMS.entrySet()) {
+            RackKey key = entry.getKey();
+            if (key.level == level && key.pos.distSqr(center) <= radiusSquared
+                    && level.getBlockState(key.pos).is(WINE_RACK)
+                    && rackItemId(entry.getValue()) != null
+                    && entry.getValue() != ModItems.ALCOHOL_BOTTLE) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public static boolean takeDrinkFromRack(ServerLevel level, BlockPos center, Item requested) {
         for (Map.Entry<RackKey, Item> entry : List.copyOf(RACK_ITEMS.entrySet())) {
             RackKey key = entry.getKey();
