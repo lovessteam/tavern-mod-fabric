@@ -104,7 +104,8 @@ public final class TavernMenuNetworking {
             + TavernEconomy.drinkPrice(id) + ";"
             + TavernEconomy.foodPrice(id) + ";"
             + message.replace(';', ',') + ";"
-            + TavernVisitors.pendingOrders(id);
+            + TavernVisitors.pendingOrders(id) + ";"
+            + TavernEconomy.upgradeLevel(id, "cellar");
         ServerPlayNetworking.send(player, new TavernMenuResponse(data));
     }
 }
