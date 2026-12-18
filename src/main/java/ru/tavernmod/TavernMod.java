@@ -11,6 +11,7 @@ public final class TavernMod implements ModInitializer {
         ModItems.initialize();
         TavernBlocks.initialize();
         TavernSounds.initialize();
+        TavernMenuNetworking.register();
         TavernCommands.register();
         TavernVisitors.register();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
