@@ -108,6 +108,13 @@ public final class TavernScreen extends Screen {
             .bounds(x, y, w, 22).build());
     }
 
+    private void addCompactInfo(int x, int y, int w, String label) {
+        Button b = Button.builder(Component.literal(label), button -> {})
+            .bounds(x, y, w, 12).build();
+        b.active = false;
+        addRenderableWidget(b);
+    }
+
     private void addInfo(int x, int y, int w, String label) {
         Button b = Button.builder(Component.literal(label), button -> {})
             .bounds(x, y, w, 22).build();
@@ -140,10 +147,10 @@ public final class TavernScreen extends Screen {
             addInfo(x, y - 22, w, "НАПИТКИ");
             addInfo(right, y - 22, w, "БЛЮДА");
             for (int i = 0; i < drinks.length; i++) {
-                addInfo(x, y + i * 12, w, drinks[i]);
+                addCompactInfo(x, y + i * 12, w, drinks[i]);
             }
             for (int i = 0; i < food.length; i++) {
-                addInfo(right, y + i * 18, w, food[i]);
+                addCompactInfo(right, y + i * 18, w, food[i]);
             }
             addInfo(x, y + 160, w, "Цена напитка: " + drinkPrice);
             addLocalButton(x, y + 184, 48, "−", () -> action("price:drink:-1"));
