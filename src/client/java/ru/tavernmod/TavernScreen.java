@@ -39,7 +39,7 @@ public final class TavernScreen extends Screen {
                 lastMessage = "Ошибка данных меню";
             }
         }
-        if (current != null) current.updateLabels();
+        if (current != null) current.refreshPage();
     }
 
     private static void request(String action) {
@@ -158,6 +158,11 @@ public final class TavernScreen extends Screen {
     }
 
     private int panelWidthSafe() { return 336; }
+
+    private void refreshPage() {
+        clearWidgets();
+        init();
+    }
 
     private void updateLabels() {
         if (statusButton != null) statusButton.setMessage(Component.literal(lastMessage));
