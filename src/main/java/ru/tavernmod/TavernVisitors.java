@@ -210,6 +210,29 @@ public final class TavernVisitors {
         return String.join("|", entries);
     }
 
+    public static boolean cancelPendingOrder(ServerPlayer player, int orderIndex) {
+        if (orderIndex < 0 || orderIndex >= 8) return false;
+        List<Map.Entry<UUID, Visit>> queue = VISITS.entrySet().stream()
+            .filter(entry -> entry.getValue().owner.equals(player.getUUID())
+                && entry.getValue().seated && !entry.getValue().served && entry.getValue().order != null)
+            .sorted(java.util.Comparator.comparingInt(entry -> entry.getValue().seatTime))
+            .limit(8)
+            .toList();
+        if (orderIndex >= queue.size()) return false;
+        Map.Entry<UUID, Visit> selected = queue.get(orderIndex);
+        releaseSeat(selected.getKey());
+        VISITS.remove(selected.getKey());
+        for (ServerLevel level : player.getServer().getAllLevels()) {
+            Entity entity = level.getEntity(selected.getKey());
+            if (entity instanceof Villager visitor) {
+                visitor.discard();
+                break;
+            }
+        }
+        player.sendSystemMessage(Component.literal("Заказ посетителя отменён."));
+        return true;
+    }
+
     public static int spawnFor(ServerPlayer player, int requested) {
         int available = Math.max(0, maximumVisitors(TavernEconomy.reputation(player.getUUID()), player.getUUID())
             - activeCount(player.getUUID()));
