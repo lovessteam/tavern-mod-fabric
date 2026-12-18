@@ -118,7 +118,9 @@ public final class TavernEconomy {
         save();
     }
 
-    public static synchronized int completedOrders(UUID playerId) { return COMPLETED_ORDERS.getOrDefault(playerId, 0); }\n    public static synchronized int foodOrders(UUID playerId) { return FOOD_ORDERS.getOrDefault(playerId, 0); }\n    public static synchronized int drinkOrders(UUID playerId) { return DRINK_ORDERS.getOrDefault(playerId, 0); }
+    public static synchronized int completedOrders(UUID playerId) { return COMPLETED_ORDERS.getOrDefault(playerId, 0); }
+    public static synchronized int foodOrders(UUID playerId) { return FOOD_ORDERS.getOrDefault(playerId, 0); }
+    public static synchronized int drinkOrders(UUID playerId) { return DRINK_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int totalEarnings(UUID playerId) { return TOTAL_EARNINGS.getOrDefault(playerId, 0); }
 
     public static synchronized boolean spend(UUID playerId, int amount) {
@@ -239,7 +241,9 @@ public final class TavernEconomy {
         REPUTATION.forEach((playerId, reputation) ->
             properties.setProperty("reputation." + playerId, Integer.toString(reputation)));
         COMPLETED_ORDERS.forEach((playerId, orders) -> properties.setProperty("orders." + playerId, Integer.toString(orders)));
-        TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));\n        FOOD_ORDERS.forEach((playerId, count) -> properties.setProperty("foodorders." + playerId, Integer.toString(count)));\n        DRINK_ORDERS.forEach((playerId, count) -> properties.setProperty("drinkorders." + playerId, Integer.toString(count)));
+        TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));
+        FOOD_ORDERS.forEach((playerId, count) -> properties.setProperty("foodorders." + playerId, Integer.toString(count)));
+        DRINK_ORDERS.forEach((playerId, count) -> properties.setProperty("drinkorders." + playerId, Integer.toString(count)));
         UPGRADES.forEach((key, level) -> properties.setProperty("upgrade." + key, Integer.toString(level)));
         PRICES.forEach((key, price) -> properties.setProperty("price." + key, Integer.toString(price)));
 
