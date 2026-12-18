@@ -508,7 +508,10 @@ public final class TavernVisitors {
                 }
                 visit.seated = true;
                 visit.seatTime = visit.age;
-                if (visit.order == null) visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
+                if (visit.order == null) {
+                    visit.order = MENU[visitor.getRandom().nextInt(MENU.length)];
+                    visit.orderCount = 1;
+                }
                 boolean foodOrder = isFoodOrder(visit.order);
                 visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
@@ -608,17 +611,44 @@ public final class TavernVisitors {
             }
 
             if (visit.served && visit.age - visit.servedAt > 1200) {
-                visit.path = findPathAway(level, visitor, visitor.blockPosition());
-                visit.pathIndex = 0;
-                visit.leaving = true;
-                visit.seated = false;
-                releaseSeat(visitor.getUUID());
-                visitor.setPose(Pose.STANDING);
-                if (visit.path == null || visit.path.isEmpty()) {
-                    VISITS.remove(visitor.getUUID());
-                    visitor.discard();
+                // Happy guests may stay for another round instead of leaving immediately.
+                if (visit.orderCount < 3 && visitor.getRandom().nextInt(100) < 65) {
+                    Item previousOrder = visit.order;
+                    Item nextOrder = MENU[visitor.getRandom().nextInt(MENU.length)];
+                    if (nextOrder == previousOrder) {
+                        nextOrder = MENU[(java.util.Arrays.asList(MENU).indexOf(nextOrder) + 1) % MENU.length];
+                    }
+                    visit.order = nextOrder;
+                    visit.orderCount++;
+                    visit.served = false;
+                    visit.servedAt = 0;
+                    visit.seatTime = visit.age;
+                    visit.nextReminderAt = 400;
+                    visit.nextWaitDialogueAt = 1200;
+                    boolean foodOrder = isFoodOrder(nextOrder);
+                    visitor.setItemSlot(EquipmentSlot.MAINHAND,
+                        new ItemStack(foodOrder ? net.minecraft.world.item.Items.BOWL : ModItems.WOODEN_MUG));
+                    ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                    if (owner != null) {
+                        int quotedPrice = orderPrice(nextOrder, visit.owner)
+                            + (foodOrder ? TavernEconomy.foodOrderBonus(visit.owner) : 0);
+                        owner.sendSystemMessage(Component.literal("Посетитель хочет ещё: "
+                            + itemName(nextOrder) + ". Заказ №" + visit.orderCount
+                            + " — поднеси его к столику (" + quotedPrice + " монет)."));
+                    }
+                } else {
+                    visit.path = findPathAway(level, visitor, visitor.blockPosition());
+                    visit.pathIndex = 0;
+                    visit.leaving = true;
+                    visit.seated = false;
+                    releaseSeat(visitor.getUUID());
+                    visitor.setPose(Pose.STANDING);
+                    if (visit.path == null || visit.path.isEmpty()) {
+                        VISITS.remove(visitor.getUUID());
+                        visitor.discard();
+                    }
+                    return;
                 }
-                return;
             }
             if (visit.served) {
                 int elapsedSinceServing = visit.age - visit.servedAt;
@@ -815,6 +845,7 @@ public final class TavernVisitors {
     private static final class Visit {
         private final UUID owner;
         private Item order;
+        private int orderCount;
         private boolean served;
         private int servedAt;
         private int age;
