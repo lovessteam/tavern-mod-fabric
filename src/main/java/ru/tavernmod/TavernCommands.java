@@ -6,6 +6,9 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,6 +62,19 @@ public final class TavernCommands {
         };
     }
 
+    private static boolean isStockFood(Item item) {
+        return item == ModItems.TAVERN_STEW || item == ModItems.MEAT_PIE
+            || item == ModItems.BERRY_TART || item == ModItems.HONEY_BREAD;
+    }
+
+    private static boolean isStockDrink(Item item) {
+        return item == ModItems.ALE || item == ModItems.CIDER || item == ModItems.MEAD
+            || item == ModItems.STOUT || item == ModItems.LAGER || item == ModItems.PORTER
+            || item == ModItems.RED_WINE || item == ModItems.BERRY_WINE || item == ModItems.RUM
+            || item == ModItems.WHISKEY || item == ModItems.VODKA
+            || item == ModItems.CHERRY_LIQUEUR || item == ModItems.JAGERMEISTER;
+    }
+
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             var root = Commands.literal("tavern");
@@ -71,6 +87,33 @@ public final class TavernCommands {
                     "Меню таверны: напитки — " + drinkPrice
                         + " монет; еда — " + foodPrice
                         + " монет. Цены меняются в отдельном меню клавишей O. Используй /tavern stats для статистики."
+                ), false);
+                return 1;
+            }));
+
+            root.then(Commands.literal("stock").executes(context -> {
+                ServerPlayer player = context.getSource().getPlayerOrException();
+                ServerLevel level = player.serverLevel();
+                BlockPos center = player.blockPosition();
+                int food = 0;
+                int drinks = 0;
+                int containers = 0;
+                for (BlockPos pos : BlockPos.betweenClosed(
+                        center.offset(-16, -8, -16), center.offset(16, 8, 16))) {
+                    if (!(level.getBlockEntity(pos) instanceof Container container)) continue;
+                    containers++;
+                    for (int slot = 0; slot < container.getContainerSize(); slot++) {
+                        ItemStack stack = container.getItem(slot);
+                        if (isStockFood(stack.getItem())) food += stack.getCount();
+                        else if (isStockDrink(stack.getItem())) drinks += stack.getCount();
+                    }
+                }
+                int rackDrinks = TavernBlocks.countStoredRackDrinks(level, center, 16);
+                context.getSource().sendSuccess(() -> Component.literal(
+                    "Запасы в радиусе 16 блоков: еда — " + food
+                        + ", напитки — " + (drinks + rackDrinks)
+                        + " (в сундуках: " + drinks + ", на винных стойках: " + rackDrinks
+                        + "). Проверено контейнеров: " + containers + "."
                 ), false);
                 return 1;
             }));
