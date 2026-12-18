@@ -117,7 +117,49 @@ public final class TavernBlocks {
                 }
             }
 
-            if (!level.getBlockState(hit.getBlockPos()).is(FERMENTING_BARREL)) {
+            BlockState clickedState = level.getBlockState(hit.getBlockPos());
+            if (clickedState.is(WINE_RACK)) {
+                if (level.isClientSide()) return InteractionResult.SUCCESS;
+                if (heldStack.is(ModItems.ALCOHOL_BOTTLE)) {
+                    var slot = !clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT)
+                        ? TavernFurnitureBlock.SLOT_LEFT
+                        : !clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE)
+                            ? TavernFurnitureBlock.SLOT_MIDDLE
+                            : !clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT)
+                                ? TavernFurnitureBlock.SLOT_RIGHT : null;
+                    if (slot == null) {
+                        player.sendSystemMessage(Component.translatable("message.tavern.rack_full"));
+                        return InteractionResult.SUCCESS;
+                    }
+                    if (!player.getAbilities().instabuild) heldStack.shrink(1);
+                    level.setBlock(hit.getBlockPos(), clickedState.setValue(slot, true), 3);
+                    level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.GLASS_PLACE,
+                        SoundSource.BLOCKS, 0.7F, 1.0F);
+                    player.sendSystemMessage(Component.translatable("message.tavern.rack_stored"));
+                    return InteractionResult.SUCCESS;
+                }
+                if (heldStack.isEmpty()) {
+                    var slot = clickedState.getValue(TavernFurnitureBlock.SLOT_LEFT)
+                        ? TavernFurnitureBlock.SLOT_LEFT
+                        : clickedState.getValue(TavernFurnitureBlock.SLOT_MIDDLE)
+                            ? TavernFurnitureBlock.SLOT_MIDDLE
+                            : clickedState.getValue(TavernFurnitureBlock.SLOT_RIGHT)
+                                ? TavernFurnitureBlock.SLOT_RIGHT : null;
+                    if (slot == null) return InteractionResult.PASS;
+                    level.setBlock(hit.getBlockPos(), clickedState.setValue(slot, false), 3);
+                    var bottle = new net.minecraft.world.item.ItemStack(ModItems.ALCOHOL_BOTTLE);
+                    if (!player.getInventory().add(bottle)) {
+                        player.drop(bottle, false);
+                    }
+                    level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.GLASS_PLACE,
+                        SoundSource.BLOCKS, 0.7F, 0.85F);
+                    player.sendSystemMessage(Component.translatable("message.tavern.rack_removed"));
+                    return InteractionResult.SUCCESS;
+                }
+                return InteractionResult.PASS;
+            }
+
+            if (!clickedState.is(FERMENTING_BARREL)) {
                 return InteractionResult.PASS;
             }
             if (level.isClientSide()) {
