@@ -99,6 +99,7 @@ public final class TavernVisitors {
                 return net.minecraft.world.InteractionResult.SUCCESS;
             }
             held.shrink(1);
+            TavernEconomy.recordOrder(visit.owner, orderPrice);
             visit.served = true;
             visit.servedAt = visit.age;
             visitor.swing(hand, SwingAnimation.DEFAULT);
