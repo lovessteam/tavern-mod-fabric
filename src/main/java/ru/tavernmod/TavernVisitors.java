@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -580,10 +581,16 @@ public final class TavernVisitors {
                 }
                 return;
             }
-            if (visit.served && (visit.age - visit.servedAt) % 60 == 0) {
-                visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
-                level.playSound(null, visitor.blockPosition(), TavernSounds.VISITOR_SIP,
-                    SoundSource.NEUTRAL, 0.55F, 0.9F + visitor.getRandom().nextFloat() * 0.2F);
+            if (visit.served) {
+                int elapsedSinceServing = visit.age - visit.servedAt;
+                boolean foodOrder = isFoodOrder(visit.order);
+                int actionInterval = foodOrder ? 48 : 64;
+                if (elapsedSinceServing > 0 && elapsedSinceServing % actionInterval == 0) {
+                    visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
+                    SoundEvent actionSound = foodOrder ? TavernSounds.VISITOR_EAT : TavernSounds.VISITOR_SIP;
+                    level.playSound(null, visitor.blockPosition(), actionSound,
+                        SoundSource.NEUTRAL, 0.55F, 0.92F + visitor.getRandom().nextFloat() * 0.16F);
+                }
             }
             if (!visit.served && visit.age - visit.seatTime > 2400) {
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
