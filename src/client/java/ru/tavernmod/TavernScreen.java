@@ -18,7 +18,7 @@ public final class TavernScreen extends Screen {
     protected void init() {
         int panelWidth = 256;
         int left = (this.width - panelWidth) / 2;
-        int top = (this.height - 190) / 2;
+        int top = (this.height - 222) / 2;
         int center = left + panelWidth / 2;
 
         addRenderableWidget(Button.builder(Component.literal("Баланс"), button -> runTavernCommand("balance"))
@@ -29,8 +29,12 @@ public final class TavernScreen extends Screen {
             .bounds(center - 116, top + 66, 108, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Меню заказов"), button -> runTavernCommand("menu"))
             .bounds(center + 8, top + 66, 108, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Позвать посетителя"), button -> runTavernCommand("visitors spawn 1"))
+            .bounds(center - 116, top + 94, 108, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Убрать посетителей"), button -> runTavernCommand("visitors clear"))
+            .bounds(center + 8, top + 94, 108, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Закрыть"), button -> onClose())
-            .bounds(center - 40, top + 150, 80, 20).build());
+            .bounds(center - 40, top + 178, 80, 20).build());
     }
 
     private void runTavernCommand(String command) {
