@@ -109,11 +109,14 @@ public final class TavernCommands {
                     }
                 }
                 int rackDrinks = TavernBlocks.countStoredRackDrinks(level, center, 16);
+                final int foodStock = food;
+                final int chestDrinkStock = drinks;
+                final int containerCount = containers;
                 context.getSource().sendSuccess(() -> Component.literal(
-                    "Запасы в радиусе 16 блоков: еда — " + food
-                        + ", напитки — " + (drinks + rackDrinks)
-                        + " (в сундуках: " + drinks + ", на винных стойках: " + rackDrinks
-                        + "). Проверено контейнеров: " + containers + "."
+                    "Запасы в радиусе 16 блоков: еда — " + foodStock
+                        + ", напитки — " + (chestDrinkStock + rackDrinks)
+                        + " (в сундуках: " + chestDrinkStock + ", на винных стойках: " + rackDrinks
+                        + "). Проверено контейнеров: " + containerCount + "."
                 ), false);
                 return 1;
             }));
