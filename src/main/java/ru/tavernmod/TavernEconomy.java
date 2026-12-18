@@ -25,6 +25,7 @@ public final class TavernEconomy {
     private static final ConcurrentMap<UUID, Integer> COMPLETED_ORDERS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> TOTAL_EARNINGS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, Integer> UPGRADES = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<String, Integer> PRICES = new ConcurrentHashMap<>();
     private static Path saveFile;
 
     private TavernEconomy() {}
@@ -36,6 +37,7 @@ public final class TavernEconomy {
         COMPLETED_ORDERS.clear();
         TOTAL_EARNINGS.clear();
         UPGRADES.clear();
+        PRICES.clear();
 
         if (!Files.exists(saveFile)) {
             save();
@@ -47,7 +49,11 @@ public final class TavernEconomy {
             properties.load(input);
             for (String key : properties.stringPropertyNames()) {
                 try {
-                    if (key.startsWith("upgrade.")) {
+                    if (key.startsWith("price.")) {
+                        String priceKey = key.substring("price.".length());
+                        int price = Integer.parseInt(properties.getProperty(key));
+                        if (price >= 1 && price <= 64) PRICES.put(priceKey, price);
+                    } else if (key.startsWith("upgrade.")) {
                         String upgradeKey = key.substring("upgrade.".length());
                         int level = Integer.parseInt(properties.getProperty(key));
                         if (level >= 0 && level <= 3) UPGRADES.put(upgradeKey, level);
@@ -107,6 +113,25 @@ public final class TavernEconomy {
         int current = balance(playerId);
         if (current < amount) return false;
         BALANCES.put(playerId, current - amount);
+        save();
+        return true;
+    }
+
+    public static synchronized int drinkPrice(UUID playerId) {
+        return PRICES.getOrDefault("drink." + playerId, 3);
+    }
+
+    public static synchronized int foodPrice(UUID playerId) {
+        return PRICES.getOrDefault("food." + playerId, 5);
+    }
+
+    public static synchronized boolean changePrice(UUID playerId, String category, int delta) {
+        if (!category.equals("food") && !category.equals("drink")) return false;
+        String key = category + "." + playerId;
+        int current = PRICES.getOrDefault(key, category.equals("food") ? 5 : 3);
+        int updated = current + delta;
+        if (updated < 1 || updated > 64 || delta == 0) return false;
+        PRICES.put(key, updated);
         save();
         return true;
     }
@@ -203,6 +228,7 @@ public final class TavernEconomy {
         COMPLETED_ORDERS.forEach((playerId, orders) -> properties.setProperty("orders." + playerId, Integer.toString(orders)));
         TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));
         UPGRADES.forEach((key, level) -> properties.setProperty("upgrade." + key, Integer.toString(level)));
+        PRICES.forEach((key, price) -> properties.setProperty("price." + key, Integer.toString(price)));
 
         Path temporaryFile = saveFile.resolveSibling(saveFile.getFileName() + ".tmp");
         try {
