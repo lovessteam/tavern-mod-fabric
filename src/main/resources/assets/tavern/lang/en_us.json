@@ -44,5 +44,6 @@
   "block.tavern.bar_counter": "Bar Counter",
   "block.tavern.bottle_shelf": "Bottle Shelf",
   "subtitles.tavern.visitor_eat": "Guest eating",
-  "block.tavern.wine_rack": "Wine rack"
+  "block.tavern.wine_rack": "Wine rack",
+  "message.tavern.pouring": "Filling the bottle..."
 }
