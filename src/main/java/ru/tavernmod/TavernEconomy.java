@@ -24,6 +24,7 @@ public final class TavernEconomy {
     private static final ConcurrentMap<UUID, Integer> REPUTATION = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> COMPLETED_ORDERS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> TOTAL_EARNINGS = new ConcurrentHashMap<>();
+    private static final ConcurrentMap<UUID, Integer> TOTAL_EXPENSES = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> FOOD_ORDERS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<UUID, Integer> DRINK_ORDERS = new ConcurrentHashMap<>();
     private static final ConcurrentMap<String, Integer> UPGRADES = new ConcurrentHashMap<>();
@@ -38,6 +39,7 @@ public final class TavernEconomy {
         REPUTATION.clear();
         COMPLETED_ORDERS.clear();
         TOTAL_EARNINGS.clear();
+        TOTAL_EXPENSES.clear();
         FOOD_ORDERS.clear();
         DRINK_ORDERS.clear();
         UPGRADES.clear();
@@ -77,6 +79,10 @@ public final class TavernEconomy {
                         UUID playerId = UUID.fromString(key.substring("earnings.".length()));
                         int earnings = Integer.parseInt(properties.getProperty(key));
                         if (earnings >= 0) TOTAL_EARNINGS.put(playerId, earnings);
+                    } else if (key.startsWith("expenses.")) {
+                        UUID playerId = UUID.fromString(key.substring("expenses.".length()));
+                        int expenses = Integer.parseInt(properties.getProperty(key));
+                        if (expenses >= 0) TOTAL_EXPENSES.put(playerId, expenses);
                     } else if (key.startsWith("reputation.")) {
                         UUID playerId = UUID.fromString(key.substring("reputation.".length()));
                         int reputation = Integer.parseInt(properties.getProperty(key));
@@ -122,6 +128,15 @@ public final class TavernEconomy {
     public static synchronized int foodOrders(UUID playerId) { return FOOD_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int drinkOrders(UUID playerId) { return DRINK_ORDERS.getOrDefault(playerId, 0); }
     public static synchronized int totalEarnings(UUID playerId) { return TOTAL_EARNINGS.getOrDefault(playerId, 0); }
+    public static synchronized int totalExpenses(UUID playerId) { return TOTAL_EXPENSES.getOrDefault(playerId, 0); }
+    public static synchronized int netProfit(UUID playerId) { return totalEarnings(playerId) - totalExpenses(playerId); }
+
+    public static synchronized void recordExpense(UUID playerId, int amount) {
+        if (amount <= 0) return;
+        TOTAL_EXPENSES.merge(playerId, amount, (oldValue, added) ->
+            oldValue > Integer.MAX_VALUE - added ? Integer.MAX_VALUE : oldValue + added);
+        save();
+    }
 
     public static synchronized boolean spend(UUID playerId, int amount) {
         if (amount <= 0) return false;
@@ -171,6 +186,7 @@ public final class TavernEconomy {
         int cost = upgradeCost(upgrade, level);
         if (cost < 0 || !spend(playerId, cost)) return false;
         UPGRADES.put(upgrade + "." + playerId, level + 1);
+        recordExpense(playerId, cost);
         save();
         return true;
     }
@@ -242,6 +258,7 @@ public final class TavernEconomy {
             properties.setProperty("reputation." + playerId, Integer.toString(reputation)));
         COMPLETED_ORDERS.forEach((playerId, orders) -> properties.setProperty("orders." + playerId, Integer.toString(orders)));
         TOTAL_EARNINGS.forEach((playerId, earnings) -> properties.setProperty("earnings." + playerId, Integer.toString(earnings)));
+        TOTAL_EXPENSES.forEach((playerId, expenses) -> properties.setProperty("expenses." + playerId, Integer.toString(expenses)));
         FOOD_ORDERS.forEach((playerId, count) -> properties.setProperty("foodorders." + playerId, Integer.toString(count)));
         DRINK_ORDERS.forEach((playerId, count) -> properties.setProperty("drinkorders." + playerId, Integer.toString(count)));
         UPGRADES.forEach((key, level) -> properties.setProperty("upgrade." + key, Integer.toString(level)));
