@@ -42,5 +42,6 @@
   "block.tavern.tavern_table": "Стол",
   "block.tavern.tavern_chair": "Стул",
   "block.tavern.bar_counter": "Барная стойка",
-  "block.tavern.bottle_shelf": "Полка для бутылок"
+  "block.tavern.bottle_shelf": "Полка для бутылок",
+  "subtitles.tavern.visitor_eat": "Посетитель ест"
 }
