@@ -35,5 +35,6 @@
   "item.tavern.meat_pie": "Meat Pie",
   "item.tavern.berry_tart": "Berry Tart",
   "item.tavern.honey_bread": "Honey Bread",
-  "key.categories.tavern": "Таверна"
+  "key.categories.tavern": "Таверна",
+  "key.categories.tavern.controls": "Tavern Controls"
 }
