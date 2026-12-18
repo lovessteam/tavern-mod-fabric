@@ -1,7 +1,20 @@
 {
   "variants": {
-    "": {
-      "model": "tavern:block/bottle_shelf"
+    "facing=north": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 270
     }
   }
 }
