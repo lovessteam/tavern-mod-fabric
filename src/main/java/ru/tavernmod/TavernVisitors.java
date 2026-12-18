@@ -567,6 +567,26 @@ public final class TavernVisitors {
                     + net.minecraft.util.Mth.clamp(yawDifference, -3.0F, 3.0F));
             }
 
+            // A guest can pick up their exact drink order from a stocked wine rack.
+            if (!visit.served && !isFoodOrder(visit.order) && visit.age % 20 == 0) {
+                int drinkPrice = orderPrice(visit.order, visit.owner);
+                if (TavernEconomy.give(visit.owner, drinkPrice)
+                        && TavernBlocks.takeDrinkFromRack(level, visitor.blockPosition(), visit.order)) {
+                    TavernEconomy.recordOrder(visit.owner, drinkPrice, false);
+                    visit.served = true;
+                    visit.servedAt = visit.age;
+                    visitor.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(visit.order));
+                    visitor.swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT);
+                    int reputation = TavernEconomy.addReputation(visit.owner, 1);
+                    ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                    if (owner != null) {
+                        owner.sendSystemMessage(Component.literal("Посетитель сам взял напиток со стеллажа: "
+                            + itemName(visit.order) + ". Получено " + drinkPrice
+                            + " монет. Репутация: " + reputation + "/100."));
+                    }
+                }
+            }
+
             // Guests occasionally ask about an order that has been waiting for a while.
             if (!visit.served && visit.age - visit.seatTime >= visit.nextWaitDialogueAt) {
                 ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
