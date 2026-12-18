@@ -23,11 +23,11 @@ public final class ModItems {
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
 
     // Mild drinks: short nausea and a little sluggishness.
-    public static final Item ALE = registerDrink("ale", 1, 0.2F, 15, 8, 0, 0);
-    public static final Item CIDER = registerDrink("cider", 2, 0.3F, 18, 9, 0, 0);
-    public static final Item MEAD = registerDrink("mead", 2, 0.4F, 20, 10, 0, 0);
-    public static final Item STOUT = registerDrink("stout", 2, 0.4F, 22, 11, 0, 0);
-    public static final Item LAGER = registerDrink("lager", 2, 0.3F, 15, 8, 0, 0);
+    public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 8, 0, 0);
+    public static final Item CIDER = registerDrink("cider", 2, 0.3F, 0, 9, 0, 0);
+    public static final Item MEAD = registerDrink("mead", 2, 0.4F, 0, 10, 0, 0);
+    public static final Item STOUT = registerDrink("stout", 2, 0.4F, 0, 11, 0, 0);
+    public static final Item LAGER = registerDrink("lager", 2, 0.3F, 0, 8, 0, 0);
     public static final Item PORTER = registerDrink("porter", 2, 0.4F, 22, 11, 0, 0);
 
     // Wines and liqueurs have a stronger and longer intoxication effect.
