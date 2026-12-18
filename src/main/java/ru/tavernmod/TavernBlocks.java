@@ -17,7 +17,6 @@ import net.minecraft.world.level.storage.LevelResource;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -31,7 +30,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -91,16 +89,6 @@ public final class TavernBlocks {
     }
 
     public static void initialize() {
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(entries -> {
-            entries.accept(FERMENTING_BARREL);
-            entries.accept(GRAPE_BUSH);
-            entries.accept(TAVERN_TABLE);
-            entries.accept(TAVERN_CHAIR);
-            entries.accept(BAR_COUNTER);
-            entries.accept(BOTTLE_SHELF);
-            entries.accept(WINE_RACK);
-        });
-
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
