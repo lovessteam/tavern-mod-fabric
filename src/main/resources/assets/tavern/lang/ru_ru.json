@@ -44,5 +44,6 @@
   "block.tavern.bar_counter": "Барная стойка",
   "block.tavern.bottle_shelf": "Полка для бутылок",
   "subtitles.tavern.visitor_eat": "Посетитель ест",
-  "block.tavern.wine_rack": "Винный стеллаж"
+  "block.tavern.wine_rack": "Винный стеллаж",
+  "message.tavern.pouring": "Разливаю напиток по бутылке..."
 }
