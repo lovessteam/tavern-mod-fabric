@@ -31,7 +31,7 @@
   "message.tavern.started_berry_wine": "Berry wine fermentation started. Wait 2 minutes.",
   "message.tavern.started_cider": "Cider fermentation started. Wait until it is ready.",
   "message.tavern.started_mead": "Mead fermentation started. Wait until it is ready.",
-  "message.tavern.barrel_instructions": "Put 3 grapes into the barrel for red wine, or 3 glow berries for berry wine.",
+  "message.tavern.barrel_instructions": "Add 3 grapes, 3 glow berries, 3 apples, or 3 honeycombs to start fermentation. Use an alcohol bottle to collect the finished drink.",
   "item.tavern.grapes": "Grapes",
   "block.tavern.grape_bush": "Grape Bush",
   "item.tavern.meat_pie": "Meat Pie",
