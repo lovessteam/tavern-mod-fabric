@@ -79,7 +79,7 @@ public final class TavernBlocks {
     private static Block registerBarrel() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "fermenting_barrel");
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
-        Block block = new FermentingBarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).setId(blockKey));
+        Block block = new FermentingBarrelBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BARREL).noOcclusion().setId(blockKey));
         Registry.register(BuiltInRegistries.BLOCK, id, block);
 
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
