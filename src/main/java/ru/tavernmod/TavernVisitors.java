@@ -412,6 +412,35 @@ public final class TavernVisitors {
 
         if (visit.seated) {
             visitor.setPose(Pose.SITTING);
+
+            // Seated guests glance toward nearby players instead of staring straight ahead.
+            ServerPlayer nearbyPlayer = null;
+            double nearestDistance = 64.0;
+            for (ServerPlayer candidate : level.players()) {
+                double distanceToPlayer = visitor.distanceToSqr(candidate);
+                if (distanceToPlayer < nearestDistance) {
+                    nearestDistance = distanceToPlayer;
+                    nearbyPlayer = candidate;
+                }
+            }
+            if (nearbyPlayer != null && visit.age % 10 == 0) {
+                double dx = nearbyPlayer.getX() - visitor.getX();
+                double dz = nearbyPlayer.getZ() - visitor.getZ();
+                float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                visitor.setYRot(yaw);
+                visitor.setYHeadRot(yaw);
+            }
+
+            // Remind the tavern owner about an unserved order at reasonable intervals.
+            if (!visit.served && visit.age - visit.seatTime >= visit.nextReminderAt) {
+                ServerPlayer owner = level.getServer().getPlayerList().getPlayer(visit.owner);
+                if (owner != null) {
+                    owner.sendSystemMessage(Component.literal("Посетитель всё ещё ждёт заказ: "
+                        + itemName(visit.order) + "."));
+                }
+                visit.nextReminderAt += 400;
+            }
+
             if (visit.served && visit.age - visit.servedAt > 1200) {
                 visit.path = findPathAway(level, visitor, visitor.blockPosition());
                 visit.pathIndex = 0;
@@ -607,6 +636,7 @@ public final class TavernVisitors {
         private boolean seated;
         private boolean leaving;
         private int seatTime;
+        private int nextReminderAt = 400;
 
         private Visit(UUID owner) {
             this.owner = owner;
