@@ -16,7 +16,7 @@ import java.util.UUID;
 public final class TavernCommands {
     private TavernCommands() {}
 
-    private static Item shopItem(String name) {
+    static Item shopItem(String name) {
         return switch (name) {
             case "beef" -> Items.COOKED_BEEF;
             case "carrot" -> Items.CARROT;
@@ -34,7 +34,7 @@ public final class TavernCommands {
         };
     }
 
-    private static int shopPrice(String name) {
+    static int shopPrice(String name) {
         return switch (name) {
             case "beef" -> 4;
             case "carrot", "potato", "wheat", "berries", "sugar", "bread", "bottle" -> 2;
