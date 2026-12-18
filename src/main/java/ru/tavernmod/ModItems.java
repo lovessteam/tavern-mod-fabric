@@ -1,5 +1,6 @@
 package ru.tavernmod;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,15 +60,22 @@ public final class ModItems {
             .saturationModifier(saturation)
             .alwaysEdible()
             .build();
+        // Only include effects with a positive duration.
+        List<MobEffectInstance> effects = new ArrayList<>();
+        if (nauseaSeconds > 0) {
+            effects.add(new MobEffectInstance(MobEffects.NAUSEA, nauseaSeconds * 20, 0));
+        }
+        if (slownessSeconds > 0) {
+            effects.add(new MobEffectInstance(MobEffects.SLOWNESS, slownessSeconds * 20, slownessLevel));
+        }
+        if (weaknessSeconds > 0) {
+            effects.add(new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0));
+        }
         Consumable consumable = Consumable.builder()
             .consumeSeconds(1.6F)
             .animation(ItemUseAnimation.DRINK)
             .sound(SoundEvents.GENERIC_DRINK)
-            .onConsume(new ApplyStatusEffectsConsumeEffect(List.of(
-                new MobEffectInstance(MobEffects.NAUSEA, nauseaSeconds * 20, 0),
-                new MobEffectInstance(MobEffects.SLOWNESS, slownessSeconds * 20, slownessLevel),
-                new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0)
-            ), 1.0F))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
             .build();
         Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
         return Registry.register(BuiltInRegistries.ITEM, id, item);
