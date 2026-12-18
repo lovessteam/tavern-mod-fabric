@@ -114,6 +114,7 @@ public final class TavernEconomy {
         if (amount <= 0) return;
         COMPLETED_ORDERS.merge(playerId, 1, (oldValue, one) -> oldValue == Integer.MAX_VALUE ? oldValue : oldValue + one);
         TOTAL_EARNINGS.merge(playerId, amount, (oldValue, added) -> oldValue > Integer.MAX_VALUE - added ? Integer.MAX_VALUE : oldValue + added);
+        (food ? FOOD_ORDERS : DRINK_ORDERS).merge(playerId, 1, (oldValue, one) -> oldValue == Integer.MAX_VALUE ? oldValue : oldValue + one);
         save();
     }
 
