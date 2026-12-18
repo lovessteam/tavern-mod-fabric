@@ -169,12 +169,15 @@ public final class TavernScreen extends Screen {
             };
             for (int i = 0; i < goods.length; i++) {
                 int col = i % 2, row = i / 2;
-                addActionButton(x + col * (w + 6), y + row * 25, w, goods[i][1],
+                int unitPrice = Integer.parseInt(goods[i][2]);
+                addActionButton(x + col * (w + 6), y + row * 25, w,
+                    goods[i][1] + " ×" + purchaseQuantity + " — " + (unitPrice * purchaseQuantity),
                     "buy:" + goods[i][0] + ":" + purchaseQuantity);
             }
             addLocalButton(x, y + 156, 48, "−", () -> { purchaseQuantity = Math.max(1, purchaseQuantity - 1); refreshPage(); });
             addInfo(x + 54, y + 156, 220, "Количество: " + purchaseQuantity + " шт.");
             addLocalButton(x + 282, y + 156, 48, "+", () -> { purchaseQuantity = Math.min(64, purchaseQuantity + 1); refreshPage(); });
+            addInfo(x, y + 184, panelWidthSafe(), "Цена указана за всю выбранную партию (монеты).");
         } else {
             addInfo(x, y, w, "Столы: " + tables + "/3");
             addActionButton(right, y, w, (TavernEconomy.upgradeCost("tables", tables) < 0 ? "MAX" : "Купить — " + TavernEconomy.upgradeCost("tables", tables)), "upgrade:tables");
