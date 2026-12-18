@@ -2,6 +2,9 @@
 
 **Язык / Language:** [Русский](#русский) · [English](#english)
 
+[![Скачать последнюю версию](https://img.shields.io/badge/Скачать-мод%20(.jar)-brightgreen?style=for-the-badge)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar)  
+[Все версии и изменения](https://github.com/lovessteam/tavernmod/releases)
+
 ## Русский
 
 Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25. Позволяет развивать собственную таверну в одиночной игре и на мультиплеерном сервере.
@@ -33,12 +36,17 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Экран управления остаётся панелью быстрых команд: магазин и улучшения открывают серверные списки/команды, а отдельного графического интерфейса для покупки и изменения цен пока нет.
 - Визуальные и игровые изменения требуют финального тестирования на выделенном сервере и клиенте Minecraft 26.3.
 
+### Скачать мод
+Нажми на большую кнопку **«Скачать мод (.jar)»** вверху этой страницы. Скачается готовый Fabric-файл `tavern-latest-fabric.jar`. Установи Fabric Loader для Minecraft 26.3 и помести JAR в папку `mods`.
+
+[Скачать Tavern Mod (.jar)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar) · [Посмотреть все версии](https://github.com/lovessteam/tavernmod/releases)
+
 ### Сборка
 Требуется JDK 25 и Gradle 9.8.0:
 ```bash
 gradle build
 ```
-GitHub Actions автоматически собирает мод при push и pull request. Успешная сборка публикует артефакт `tavern-1.0.0-fabric.jar`.
+GitHub Actions автоматически собирает мод при push и pull request. Успешная сборка основной ветки автоматически обновляет загрузку в GitHub Releases: `tavern-latest-fabric.jar`.
 
 ## English
 
@@ -69,11 +77,16 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - The screen remains a quick-command panel: the shop and upgrade buttons display server-side command information; a fully interactive graphical purchasing and price-management screen is still planned.
 - Final testing on a Minecraft 26.3 client and dedicated server is still required.
 
+### Download
+Use the **Download mod (.jar)** button at the top of this page to get the latest ready-to-install Fabric JAR. Install Fabric Loader for Minecraft 26.3 and place the JAR in your `mods` folder.
+
+[Download Tavern Mod (.jar)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar) · [All releases](https://github.com/lovessteam/tavernmod/releases)
+
 ### Building
 Requires JDK 25 and Gradle 9.8.0:
 ```bash
 gradle build
 ```
-GitHub Actions builds on every push and pull request and publishes the `tavern-1.0.0-fabric.jar` artifact on successful builds.
+GitHub Actions builds on every push and pull request; successful builds on `main` update the latest downloadable JAR in GitHub Releases.
 
 **Mod ID:** `tavern` · **Minecraft:** Java 26.3 · **Fabric Loader:** 0.20.1+ · **Java:** 25
