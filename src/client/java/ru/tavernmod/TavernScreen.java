@@ -14,6 +14,7 @@ public final class TavernScreen extends Screen {
     private static String[] pendingOrders = new String[0];
     private int purchaseQuantity = 1;
     private int page;
+    private int refreshTicker;
     private Button statusButton;
     private Button infoButton;
 
@@ -24,24 +25,26 @@ public final class TavernScreen extends Screen {
 
     public static void receive(String data) {
         String[] p = data.split(";", -1);
-        if (p.length >= 15) {
+        if (p.length >= 18) {
             try {
                 balance = Integer.parseInt(p[0]);
                 reputation = Integer.parseInt(p[1]);
                 orders = Integer.parseInt(p[2]);
                 earnings = Integer.parseInt(p[3]);
-                foodOrders = Integer.parseInt(p[4]);
-                drinkOrders = Integer.parseInt(p[5]);
-                visitors = Integer.parseInt(p[6]);
-                seated = Integer.parseInt(p[7]);
-                waiting = Integer.parseInt(p[8]);
-                tables = Integer.parseInt(p[9]);
-                advertising = Integer.parseInt(p[10]);
-                kitchen = Integer.parseInt(p[11]);
-                drinkPrice = Integer.parseInt(p[12]);
-                foodPrice = Integer.parseInt(p[13]);
-                lastMessage = p[14];
-                pendingOrders = p.length > 15 && !p[15].isEmpty() ? p[15].split("\\|") : new String[0];
+                expenses = Integer.parseInt(p[4]);
+                netProfit = Integer.parseInt(p[5]);
+                foodOrders = Integer.parseInt(p[6]);
+                drinkOrders = Integer.parseInt(p[7]);
+                visitors = Integer.parseInt(p[8]);
+                seated = Integer.parseInt(p[9]);
+                waiting = Integer.parseInt(p[10]);
+                tables = Integer.parseInt(p[11]);
+                advertising = Integer.parseInt(p[12]);
+                kitchen = Integer.parseInt(p[13]);
+                drinkPrice = Integer.parseInt(p[14]);
+                foodPrice = Integer.parseInt(p[15]);
+                lastMessage = p[16];
+                pendingOrders = p[17].isEmpty() ? new String[0] : p[17].split("\\\\|");
             } catch (NumberFormatException ignored) {
                 lastMessage = "Ошибка данных меню";
             }
@@ -232,6 +235,15 @@ public final class TavernScreen extends Screen {
         graphics.fill(left, top + 25, left + panelWidth, top + 26, 0xFF52685C);
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
         graphics.centeredText(font, "Т А В Е Р Н А Я", width / 2, top - 17, 0xFFFFD58A);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (page == 4 && ++refreshTicker >= 20) {
+            refreshTicker = 0;
+            request("refresh");
+        }
     }
 
     @Override
