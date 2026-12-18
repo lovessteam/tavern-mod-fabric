@@ -34,6 +34,7 @@ jobs:
           JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
           cp "$JAR" "release/tavern-$VERSION-fabric.jar"
+          cp "$JAR" "release/tavern-latest-fabric.jar"
           echo "MOD_VERSION=$VERSION" >> "$GITHUB_ENV"
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
@@ -42,10 +43,25 @@ jobs:
           path: release/tavern-${{ env.MOD_VERSION }}-fabric.jar
           if-no-files-found: error
           retention-days: 30
-      - name: Publish GitHub Release
+      - name: Publish versioned GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           name: Tavern Mod ${{ github.ref_name }}
           generate_release_notes: true
           files: release/tavern-${{ env.MOD_VERSION }}-fabric.jar
+      - name: Publish latest main build
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Tavern Mod — Latest build
+          body: |
+            Latest automatically built version from the main branch.
+            Download **tavern-latest-fabric.jar** below.
+          make_latest: true
+          prerelease: false
+          overwrite_files: true
+          files: |
+            release/tavern-latest-fabric.jar
+            release/tavern-${{ env.MOD_VERSION }}-fabric.jar
