@@ -52,8 +52,9 @@ public final class TavernCommands {
 
             root.then(Commands.literal("menu").executes(context -> {
                 context.getSource().sendSuccess(() -> Component.literal(
-                    "Меню таверны: напитки — 3 монеты за заказ; еда — 5 монет. "
-                        + "Посетители заказывают напитки и блюда. Используй /tavern stats для статистики."
+                    "Меню таверны: напитки — " + TavernEconomy.drinkPrice(context.getSource().getPlayerOrException().getUUID())
+                        + " монет; еда — " + TavernEconomy.foodPrice(context.getSource().getPlayerOrException().getUUID())
+                        + " монет. Цены меняются в отдельном меню клавишей O. Используй /tavern stats для статистики."
                 ), false);
                 return 1;
             }));
@@ -72,7 +73,9 @@ public final class TavernCommands {
                 int earnings = TavernEconomy.totalEarnings(player.getUUID());
                 context.getSource().sendSuccess(() -> Component.literal(
                     "Статистика таверны: выполнено заказов — " + orders
-                        + ", заработано монет — " + earnings + "."), false);
+                        + " (еда: " + TavernEconomy.foodOrders(player.getUUID())
+                        + ", напитки: " + TavernEconomy.drinkOrders(player.getUUID())
+                        + "), заработано монет — " + earnings + "."), false);
                 return 1;
             }));
 
