@@ -20,12 +20,12 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Магазин ингредиентов: покупка мяса, овощей, пшеницы, яиц, ягод, сахара, хлеба, мёда, бутылок и винограда за тавернные монеты; купленные продукты попадают в инвентарь и расходуются обычными рецептами крафта.
 - Улучшения таверны (сохранение в мире): столики увеличивают лимит гостей, реклама ускоряет их появление, улучшенная кухня повышает оплату заказов еды.
 - Команды оператора: `/tavern visitors spawn <количество>` (1–12) и `/tavern visitors clear`.
-- Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню, магазин ингредиентов, улучшения и управление посетителями.
+- Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню с настройкой цен напитков и еды, магазин ингредиентов с выбором количества (1–64), улучшения с отображением стоимости и управление посетителями. Действия выполняются сервером и синхронизируют обновлённые данные.
 - Вещи мода размещены в подходящих вкладках творческого инвентаря; добавлены русская и английская локализации.
 - Добавлен собственный пиксель-арт: отдельные PNG 32×32 для монет, кружек, бутылок напитков, еды, бочки с краном и четырёх стадий роста винограда; модели предметов и блоков подключены напрямую к текстурам мода.
 
 ### Экономика и посетители
-- За заказ напитка начисляется 3 монеты, за еду — 5 монет.
+- Базовые цены по умолчанию: напитки — 3 монеты, еда — 5 монет. В меню клавишей **O** владелец может менять обе цены кнопками; диапазон — 1–64 монеты, цены сохраняются отдельно для каждого игрока/владельца таверны.
 - За выполненный заказ владелец таверны получает 1 очко репутации.
 - С ростом репутации увеличивается частота появления гостей и максимальное количество одновременно активных посетителей.
 - Посетители используют ступеньки как места для сидения; рядом должно быть свободное пространство.
@@ -33,7 +33,7 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 ### Известные ограничения
 - Новые текстуры и модели подключены, но их внешний вид, UV-развёртку и поведение в руке/инвентаре нужно подтвердить в реальном клиенте Minecraft; возможны дальнейшие визуальные правки.
 - Передвижение посетителей пока упрощённое, без полноценного поиска пути; поведение и посадку нужно проверить в реальном клиенте Minecraft.
-- Экран управления остаётся панелью быстрых команд: магазин и улучшения открывают серверные списки/команды, а отдельного графического интерфейса для покупки и изменения цен пока нет.
+- Меню реализовано отдельным экраном, но его удобство и масштабирование нужно проверить на разных разрешениях; полноценная клиентская проверка ещё не проводилась.
 - Визуальные и игровые изменения требуют финального тестирования на выделенном сервере и клиенте Minecraft 26.3.
 
 ### Скачать мод
@@ -61,12 +61,12 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - Food: tavern stew, meat pie, berry tart and honey bread, with crafting recipes.
 - Visitors spawn automatically based on reputation, find seats, sit, order food or drinks, receive served items, pay, and improve tavern reputation.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
-- Open the client tavern menu with **O** for quick access to balance, reputation, statistics, the menu, ingredient shop, upgrades and visitor controls.
+- Open the standalone tavern screen with **O** for balance, reputation, statistics, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
 - Creative inventory entries and Russian/English translations.
 - Custom pixel art: standalone 32×32 PNG textures for coins, mugs, drink bottles, food, a tap-equipped fermentation barrel and all four grape growth stages; item and block models use the mod textures.
 
 ### Economy and visitors
-- Drink orders pay 3 coins; food orders pay 5.
+- Default prices are 3 coins for drinks and 5 for food. Owners can change both prices from the **O** menu; the allowed range is 1–64 coins and values persist per owner.
 - Each completed order grants 1 reputation point.
 - Higher reputation increases visitor arrival frequency and the active visitor limit.
 - Visitors use stair blocks as seats and need clear space nearby.
@@ -74,7 +74,7 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 ### Known limitations
 - Custom textures and models are connected, but their appearance, UV mapping and held/inventory rendering still need confirmation in a real Minecraft client; visual refinements may be needed.
 - Visitor movement is simplified and does not use full pathfinding; seating and behavior still need testing in a real Minecraft client.
-- The screen remains a quick-command panel: the shop and upgrade buttons display server-side command information; a fully interactive graphical purchasing and price-management screen is still planned.
+- The separate menu screen still needs usability and resolution testing; it has not yet been verified in a live Minecraft client.
 - Final testing on a Minecraft 26.3 client and dedicated server is still required.
 
 ### Download
