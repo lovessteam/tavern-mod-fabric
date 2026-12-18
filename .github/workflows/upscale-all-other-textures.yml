@@ -1,0 +1,59 @@
+name: Upscale all other Tavern textures
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/upscale-all-other-textures.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upscale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Upscale PNG textures 4x and improve clarity
+        run: |
+          python -m pip install Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageFilter
+
+          root = Path("src/main/resources/assets/tavern/textures")
+          changed = 0
+          for path in sorted(root.rglob("*.png")):
+              if path.name == "drinks_atlas.png":
+                  continue
+              with Image.open(path) as source:
+                  image = source.convert("RGBA")
+              alpha = image.getchannel("A")
+              rgb = image.convert("RGB")
+              size = (image.width * 4, image.height * 4)
+              scaled = rgb.resize(size, Image.Resampling.LANCZOS)
+              # A restrained sharpening pass improves edge definition without redesigning the artwork.
+              enhanced = scaled.filter(ImageFilter.UnsharpMask(radius=1.5, percent=110, threshold=2))
+              enhanced.putalpha(alpha.resize(size, Image.Resampling.LANCZOS))
+              enhanced.save(path, optimize=True)
+              print(f"{path}: {image.width}x{image.height} -> {size[0]}x{size[1]}")
+              changed += 1
+          print(f"Processed {changed} PNG textures.")
+          PY
+      - name: Commit enhanced textures
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add src/main/resources/assets/tavern/textures
+          if git diff --cached --quiet; then
+            echo "All other textures are already enhanced."
+            exit 0
+          fi
+          git commit -m "Upscale and sharpen remaining Tavern textures"
+          git push origin HEAD:main
