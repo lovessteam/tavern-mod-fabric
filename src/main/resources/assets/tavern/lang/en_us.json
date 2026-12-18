@@ -45,5 +45,8 @@
   "block.tavern.bottle_shelf": "Bottle Shelf",
   "subtitles.tavern.visitor_eat": "Guest eating",
   "block.tavern.wine_rack": "Wine rack",
-  "message.tavern.pouring": "Filling the bottle..."
+  "message.tavern.pouring": "Filling the bottle...",
+  "message.tavern.rack_full": "The wine rack is full.",
+  "message.tavern.rack_stored": "Bottle placed on the rack.",
+  "message.tavern.rack_removed": "Bottle taken from the rack."
 }
