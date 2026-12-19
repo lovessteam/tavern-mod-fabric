@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tavern",
   "version": "${version}",
-  "name": "Tavern Mod 3.0",
+  "name": "Tavern Mod 3.0.2",
   "description": "A Minecraft tavern-themed mod.",
   "environment": "*",
   "entrypoints": {
