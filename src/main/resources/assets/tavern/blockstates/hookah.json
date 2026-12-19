@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "tavern:block/hookah", "y": 0 },
+    "facing=east": { "model": "tavern:block/hookah", "y": 90 },
+    "facing=south": { "model": "tavern:block/hookah", "y": 180 },
+    "facing=west": { "model": "tavern:block/hookah", "y": 270 }
+  }
+}
