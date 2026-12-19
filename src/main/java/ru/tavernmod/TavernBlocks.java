@@ -160,7 +160,7 @@ public final class TavernBlocks {
                 return InteractionResult.PASS;
             }
             if (level.isClientSide()) {
-                return InteractionResult.SUCCESS;
+                return InteractionResult.PASS;
             }
 
             ServerLevel serverLevel = (ServerLevel) level;
