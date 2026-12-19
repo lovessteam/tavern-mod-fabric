@@ -43,5 +43,9 @@
         "type": "event"
       }
     ]
+  },
+  "hookah_bubble": {
+    "subtitle": "subtitles.tavern.hookah_bubble",
+    "sounds": [{ "name": "minecraft:block.bubble_column.upwards_ambient", "type": "event" }]
   }
 }
