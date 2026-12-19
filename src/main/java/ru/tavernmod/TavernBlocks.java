@@ -41,6 +41,7 @@ public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
     private static final Map<RackKey, Item> RACK_ITEMS = new HashMap<>();
+    private static final Map<BarrelKey, Long> HOOKAH_COOLDOWNS = new HashMap<>();
     private static final Map<BarrelKey, PouringBatch> ACTIVE_POURS = new HashMap<>();
     private static Path fermentationFile;
     private static int saveTickCounter;
@@ -53,6 +54,7 @@ public final class TavernBlocks {
     public static final Block BAR_COUNTER = registerFurniture("bar_counter");
     public static final Block BOTTLE_SHELF = registerFurniture("bottle_shelf");
     public static final Block WINE_RACK = registerFurniture("wine_rack");
+    public static final Block HOOKAH = registerFurniture("hookah");
 
     private static Block registerFurniture(String name) {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, name);
@@ -110,6 +112,28 @@ public final class TavernBlocks {
             }
 
             BlockState clickedState = level.getBlockState(hit.getBlockPos());
+            if (clickedState.is(HOOKAH)) {
+                if (!level.isClientSide()) {
+                    ServerLevel hookahLevel = (ServerLevel) level;
+                    BlockPos hookahPos = hit.getBlockPos();
+                    BarrelKey hookahKey = new BarrelKey(hookahLevel, hookahPos.immutable());
+                    long now = hookahLevel.getGameTime();
+                    if (now < HOOKAH_COOLDOWNS.getOrDefault(hookahKey, 0L)) {
+                        player.sendSystemMessage(Component.translatable("message.tavern.hookah.cooldown"));
+                    } else {
+                        HOOKAH_COOLDOWNS.put(hookahKey, now + 60L);
+                        hookahLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE,
+                            hookahPos.getX() + 0.5, hookahPos.getY() + 1.15, hookahPos.getZ() + 0.5,
+                            8, 0.12, 0.16, 0.12, 0.015);
+                        hookahLevel.playSound(null, hookahPos, TavernSounds.HOOKAH_BUBBLE,
+                            SoundSource.BLOCKS, 0.7F, 0.9F + player.getRandom().nextFloat() * 0.2F);
+                        player.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                            net.minecraft.world.effect.MobEffects.SLOWNESS, 6 * 20, 0));
+                        player.sendSystemMessage(Component.translatable("message.tavern.hookah.relaxed"));
+                    }
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (clickedState.is(WINE_RACK)) {
                 if (level.isClientSide()) return InteractionResult.SUCCESS;
                 String rackItemId = rackItemId(heldStack.getItem());
