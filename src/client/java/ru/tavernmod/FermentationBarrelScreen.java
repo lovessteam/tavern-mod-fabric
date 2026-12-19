@@ -27,7 +27,6 @@ public final class FermentationBarrelScreen extends Screen {
         send("status");
     }
     @Override public void extractRenderState(GuiGraphicsExtractor g,int mx,int my,float pt) {
-        extractBackground(g,mx,my,pt);
         int x=width/2-150,y=height/2-100;
         g.fill(x,y,x+300,y+205,0xF01B2925); g.fill(x,y,x+300,y+3,0xFFD09A55);
         super.extractRenderState(g,mx,my,pt);

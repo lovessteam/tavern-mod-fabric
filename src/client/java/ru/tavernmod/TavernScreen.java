@@ -228,7 +228,6 @@ public final class TavernScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        extractBackground(graphics, mouseX, mouseY, partialTick);
         int panelWidth = 360;
         int left = (width - panelWidth) / 2;
         int top = Math.max(8, (height - 330) / 2);
