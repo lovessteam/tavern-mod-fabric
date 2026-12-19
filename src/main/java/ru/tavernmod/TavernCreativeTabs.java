@@ -53,6 +53,7 @@ public final class TavernCreativeTabs {
                     output.accept(TavernBlocks.BAR_COUNTER);
                     output.accept(TavernBlocks.BOTTLE_SHELF);
                     output.accept(TavernBlocks.WINE_RACK);
+                    output.accept(TavernBlocks.HOOKAH);
                 })
                 .build());
     }
