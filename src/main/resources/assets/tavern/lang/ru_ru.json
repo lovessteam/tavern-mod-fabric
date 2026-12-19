@@ -52,6 +52,8 @@
   "message.tavern.rack_full": "На винном стеллаже нет свободных мест.",
   "message.tavern.rack_stored": "Бутылка поставлена на стеллаж.",
   "message.tavern.rack_removed": "Бутылка снята со стеллажа.",
+  "message.tavern.alcohol.warning": "Тебя мутит от алкоголя. Лучше остановиться!",
+  "message.tavern.alcohol.liver_failure": "ПЕЧЁНОЧНАЯ НЕДОСТАТОЧНОСТЬ! Срочно прекрати пить!",
   "itemGroup.tavern.tavern": "Таверна",
   "jei.tavern.fermentation": "Брожение в бочке",
   "item.tavern.tavern_table": "Обеденный стол",
