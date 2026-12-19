@@ -13,7 +13,6 @@ public final class FermentationBarrelScreen extends Screen {
     public FermentationBarrelScreen(BlockPos pos) { super(Component.literal("Бочка брожения")); this.pos = pos.immutable(); }
     public static void receive(String message) {
         status = message;
-        if (net.minecraft.client.Minecraft.getInstance().screen instanceof FermentationBarrelScreen s) { s.clearWidgets(); s.init(); }
     }
     private void send(String action) { ClientPlayNetworking.send(new TavernMenuRequest("barrel:" + pos.getX() + ":" + pos.getY() + ":" + pos.getZ() + ":" + action)); }
     @Override protected void init() {

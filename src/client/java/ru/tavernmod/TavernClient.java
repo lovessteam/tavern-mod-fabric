@@ -29,7 +29,7 @@ public final class TavernClient implements ClientModInitializer {
             context.client().execute(() -> {
                 String data = payload.data();
                 if (data.startsWith("OPEN;")) {
-                    context.client().setScreen(new TavernScreen());
+                    context.client().gui.setScreen(new TavernScreen());
                     data = data.substring(5);
                 }
                 if (data.startsWith("BARREL;")) { FermentationBarrelScreen.receive(data.substring(7)); return; }
@@ -39,7 +39,7 @@ public final class TavernClient implements ClientModInitializer {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
             if (!world.isClientSide()) return InteractionResult.PASS;
             if (!world.getBlockState(hit.getBlockPos()).is(TavernBlocks.FERMENTING_BARREL)) return InteractionResult.PASS;
-            net.minecraft.client.Minecraft.getInstance().setScreen(new FermentationBarrelScreen(hit.getBlockPos()));
+            net.minecraft.client.Minecraft.getInstance().gui.setScreen(new FermentationBarrelScreen(hit.getBlockPos()));
             return InteractionResult.SUCCESS;
         });
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
