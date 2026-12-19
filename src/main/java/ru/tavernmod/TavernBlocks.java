@@ -570,7 +570,7 @@ public final class TavernBlocks {
             PouringBatch pour = entry.getValue();
             if (--pour.ticksRemaining % 4 == 0) {
                 net.minecraft.core.Direction facing = key.level.getBlockState(key.pos).hasProperty(FermentingBarrelBlock.FACING)
-                    ? key.level.getBlockState(key.pos).getValue(BarrelBlock.FACING)
+                    ? key.level.getBlockState(key.pos).getValue(FermentingBarrelBlock.FACING)
                     : net.minecraft.core.Direction.NORTH;
                 double x = key.pos.getX() + 0.5 + facing.getStepX() * 0.56;
                 double y = key.pos.getY() + 0.48;
