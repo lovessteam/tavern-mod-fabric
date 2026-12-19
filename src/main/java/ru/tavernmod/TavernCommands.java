@@ -106,6 +106,8 @@ public final class TavernCommands {
 
             root.then(Commands.literal("menu").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
+                // Close any container-based drinks/menu screen before opening the custom tavern screen.
+                player.closeContainer();
                 TavernMenuNetworking.openMenu(player);
                 context.getSource().sendSuccess(
                     () -> Component.literal("Открываю меню таверны."), false);
