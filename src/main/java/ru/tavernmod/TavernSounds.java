@@ -11,6 +11,7 @@ public final class TavernSounds {
     public static final SoundEvent BARREL_OPEN = register("barrel_open");
     public static final SoundEvent BARREL_BUBBLE = register("barrel_bubble");
     public static final SoundEvent BARREL_POUR = register("barrel_pour");
+    public static final SoundEvent HOOKAH_BUBBLE = register("hookah_bubble");
 
     private TavernSounds() {}
 
