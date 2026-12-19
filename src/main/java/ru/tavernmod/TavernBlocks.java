@@ -25,6 +25,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
@@ -230,7 +231,7 @@ public final class TavernBlocks {
         if (action.equals("status")) {
             if (batch == null) return "Пустая бочка. Выбери рецепт ниже.";
             if (!batch.ready) return "Брожение: примерно " + Math.max(1, (batch.ticksRemaining + 1199) / 1200) + " мин. осталось.";
-            return "Готово: " + batch.result.getName().getString() + ". Нажми «Разлить».";
+            return "Готово: " + new net.minecraft.world.item.ItemStack(batch.result).getHoverName().getString() + ". Нажми «Разлить».";
         }
         if (action.equals("pour")) {
             if (batch == null) return "Бочка пуста";
@@ -252,7 +253,7 @@ public final class TavernBlocks {
         if (ingredient == null || result == null) return "Неизвестный рецепт";
         int slot = -1;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) if (player.getInventory().getItem(i).is(ingredient) && player.getInventory().getItem(i).getCount() >= 3) { slot = i; break; }
-        if (slot < 0) return "Нужно 3 ингредиента: " + ingredient.getName().getString();
+        if (slot < 0) return "Нужно 3 ингредиента: " + new net.minecraft.world.item.ItemStack(ingredient).getHoverName().getString();
         startBatch(level, pos, key, player, player.getInventory().getItem(slot), result, 3,
             switch (action) { case "grapes" -> "message.tavern.started_red_wine"; case "berries" -> "message.tavern.started_berry_wine"; case "apple" -> "message.tavern.started_cider"; default -> "message.tavern.started_mead"; });
         return "Брожение началось!";
