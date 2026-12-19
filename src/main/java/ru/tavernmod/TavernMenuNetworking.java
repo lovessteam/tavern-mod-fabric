@@ -15,8 +15,20 @@ public final class TavernMenuNetworking {
         PayloadTypeRegistry.clientboundPlay().register(TavernMenuResponse.TYPE, TavernMenuResponse.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TavernMenuRequest.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
-            String message = handle(player, payload.action());
-            sendState(player, message);
+            if (payload.action().startsWith("barrel:")) {
+                String[] parts = payload.action().split(":");
+                String message = "Неверная команда бочки";
+                if (parts.length == 5) {
+                    try {
+                        BlockPos pos = new BlockPos(Integer.parseInt(parts[1]), Integer.parseInt(parts[2]), Integer.parseInt(parts[3]));
+                        message = TavernBlocks.barrelMenuAction(player, pos, parts[4]);
+                    } catch (RuntimeException ignored) { message = "Не удалось выполнить действие"; }
+                }
+                ServerPlayNetworking.send(player, new TavernMenuResponse("BARREL;" + message));
+            } else {
+                String message = handle(player, payload.action());
+                sendState(player, message);
+            }
         });
     }
 

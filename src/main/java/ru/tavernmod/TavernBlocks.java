@@ -221,6 +221,43 @@ public final class TavernBlocks {
         });
     }
 
+
+    public static String barrelMenuAction(ServerPlayer player, BlockPos pos, String action) {
+        ServerLevel level = (ServerLevel) player.level();
+        if (!level.getBlockState(pos).is(FERMENTING_BARREL)) return "Бочка не найдена";
+        BarrelKey key = new BarrelKey(level, pos.immutable());
+        FermentationBatch batch = BATCHES.get(key);
+        if (action.equals("status")) {
+            if (batch == null) return "Пустая бочка. Выбери рецепт ниже.";
+            if (!batch.ready) return "Брожение: примерно " + Math.max(1, (batch.ticksRemaining + 1199) / 1200) + " мин. осталось.";
+            return "Готово: " + batch.result.getName().getString() + ". Нажми «Разлить».";
+        }
+        if (action.equals("pour")) {
+            if (batch == null) return "Бочка пуста";
+            if (!batch.ready) return "Брожение ещё не завершено";
+            if (ACTIVE_POURS.containsKey(key)) return "Розлив уже выполняется";
+            int slot = -1;
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) if (player.getInventory().getItem(i).is(ModItems.ALCOHOL_BOTTLE)) { slot = i; break; }
+            if (slot < 0) return "Нужна пустая бутылка для алкоголя";
+            player.getInventory().getItem(slot).shrink(1);
+            ACTIVE_POURS.put(key, new PouringBatch(batch.result, player.getUUID(), 32));
+            level.setBlock(pos, level.getBlockState(pos).setValue(FermentingBarrelBlock.OPEN, true), 3);
+            level.playSound(null, pos, TavernSounds.BARREL_POUR, SoundSource.BLOCKS, 0.9F, 1.0F);
+            saveFermentation(level.getServer());
+            return "Розлив начат...";
+        }
+        if (batch != null) return batch.ready ? "Сначала разлей готовый напиток" : "Бочка уже занята";
+        Item ingredient = switch (action) { case "grapes" -> ModItems.GRAPES; case "berries" -> Items.GLOW_BERRIES; case "apple" -> Items.APPLE; case "honey" -> Items.HONEYCOMB; default -> null; };
+        Item result = switch (action) { case "grapes" -> ModItems.RED_WINE; case "berries" -> ModItems.BERRY_WINE; case "apple" -> ModItems.CIDER; case "honey" -> ModItems.MEAD; default -> null; };
+        if (ingredient == null || result == null) return "Неизвестный рецепт";
+        int slot = -1;
+        for (int i = 0; i < player.getInventory().getContainerSize(); i++) if (player.getInventory().getItem(i).is(ingredient) && player.getInventory().getItem(i).getCount() >= 3) { slot = i; break; }
+        if (slot < 0) return "Нужно 3 ингредиента: " + ingredient.getName().getString();
+        startBatch(level, pos, key, player, player.getInventory().getItem(slot), result, 3,
+            switch (action) { case "grapes" -> "message.tavern.started_red_wine"; case "berries" -> "message.tavern.started_berry_wine"; case "apple" -> "message.tavern.started_cider"; default -> "message.tavern.started_mead"; });
+        return "Брожение началось!";
+    }
+
     private static void startBatch(ServerLevel level, BlockPos pos, BarrelKey key,
                                    net.minecraft.world.entity.player.Player player,
                                    net.minecraft.world.item.ItemStack ingredients,
