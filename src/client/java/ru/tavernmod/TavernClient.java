@@ -24,7 +24,14 @@ public final class TavernClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ClientPlayNetworking.registerGlobalReceiver(TavernMenuResponse.TYPE, (payload, context) ->
-            context.client().execute(() -> TavernScreen.receive(payload.data()))
+            context.client().execute(() -> {
+                String data = payload.data();
+                if (data.startsWith("OPEN;")) {
+                    context.client().setScreen(new TavernScreen());
+                    data = data.substring(5);
+                }
+                TavernScreen.receive(data);
+            })
         );
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU.consumeClick()) {

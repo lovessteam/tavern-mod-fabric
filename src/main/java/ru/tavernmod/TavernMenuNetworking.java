@@ -81,7 +81,15 @@ public final class TavernMenuNetworking {
         }
     }
 
+    public static void openMenu(ServerPlayer player) {
+        sendState(player, "Меню таверны", true);
+    }
+
     private static void sendState(ServerPlayer player, String message) {
+        sendState(player, message, false);
+    }
+
+    private static void sendState(ServerPlayer player, String message, boolean open) {
         UUID id = player.getUUID();
         int reputation = TavernEconomy.reputation(id);
         int active = TavernVisitors.activeCount(id);
@@ -106,6 +114,6 @@ public final class TavernMenuNetworking {
             + message.replace(';', ',') + ";"
             + TavernVisitors.pendingOrders(id) + ";"
             + TavernEconomy.upgradeLevel(id, "cellar");
-        ServerPlayNetworking.send(player, new TavernMenuResponse(data));
+        ServerPlayNetworking.send(player, new TavernMenuResponse((open ? "OPEN;" : "") + data));
     }
 }

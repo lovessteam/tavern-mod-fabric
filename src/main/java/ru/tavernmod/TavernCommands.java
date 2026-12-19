@@ -106,13 +106,9 @@ public final class TavernCommands {
 
             root.then(Commands.literal("menu").executes(context -> {
                 ServerPlayer player = context.getSource().getPlayerOrException();
-                int drinkPrice = TavernEconomy.drinkPrice(player.getUUID());
-                int foodPrice = TavernEconomy.foodPrice(player.getUUID());
-                context.getSource().sendSuccess(() -> Component.literal(
-                    "Меню таверны: напитки — " + drinkPrice
-                        + " монет; еда — " + foodPrice
-                        + " монет. Цены меняются в отдельном меню клавишей O. Используй /tavern stats для статистики."
-                ), false);
+                TavernMenuNetworking.openMenu(player);
+                context.getSource().sendSuccess(
+                    () -> Component.literal("Открываю меню таверны."), false);
                 return 1;
             }));
 
