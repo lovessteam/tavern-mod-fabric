@@ -100,14 +100,14 @@ public final class ModItems {
                 }
                 if (count == 4) {
                     player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 12 * 20, 0));
-                    player.displayClientMessage(Component.translatable("message.tavern.alcohol.warning"), true);
+                    player.sendSystemMessage(Component.translatable("message.tavern.alcohol.warning"));
                 } else if (count >= 5 && count < 8) {
                     player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 15 * 20, 1));
                     player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 20, 0));
                 } else if (count == 8) {
                     player.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 20, 1));
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
-                    player.displayClientMessage(Component.translatable("message.tavern.alcohol.liver_failure"), false);
+                    player.sendSystemMessage(Component.translatable("message.tavern.alcohol.liver_failure"));
                 } else if (count > 8) {
                     // Continued drinking prolongs the potentially fatal liver-failure episode.
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
