@@ -473,7 +473,7 @@ public final class TavernBlocks {
                     if (level.getBlockState(pos).is(FERMENTING_BARREL)) {
                         ACTIVE_POURS.put(new BarrelKey(level, pos),
                             new PouringBatch(result, java.util.UUID.fromString(playerId), remaining));
-                        level.setBlock(pos, level.getBlockState(pos).setValue(BarrelBlock.OPEN, true), 3);
+                        level.setBlock(pos, level.getBlockState(pos).setValue(FermentingBarrelBlock.OPEN, true), 3);
                     }
                     break;
                 }
@@ -598,7 +598,7 @@ public final class TavernBlocks {
                 }
                 if (key.level.getBlockState(key.pos).is(FERMENTING_BARREL)) {
                     key.level.setBlock(key.pos, key.level.getBlockState(key.pos)
-                        .setValue(BarrelBlock.OPEN, false), 3);
+                        .setValue(FermentingBarrelBlock.OPEN, false), 3);
                     key.level.sendParticles(net.minecraft.core.particles.ParticleTypes.SPLASH,
                         key.pos.getX() + 0.5, key.pos.getY() + 0.35, key.pos.getZ() + 0.5,
                         10, 0.18, 0.04, 0.18, 0.03);
