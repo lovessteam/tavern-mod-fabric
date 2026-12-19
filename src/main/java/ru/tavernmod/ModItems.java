@@ -8,6 +8,7 @@ import java.util.UUID;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
@@ -30,15 +31,13 @@ public final class ModItems {
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
 
-    // Beer, cider and mead give mild beneficial effects; intoxication is tracked separately.
+    // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
     public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
     public static final Item CIDER = registerDrink("cider", 2, 0.3F, 0, 0, 0, 0);
     public static final Item MEAD = registerDrink("mead", 2, 0.4F, 0, 0, 0, 0);
     public static final Item STOUT = registerDrink("stout", 2, 0.4F, 0, 0, 0, 0);
     public static final Item LAGER = registerDrink("lager", 2, 0.3F, 0, 0, 0, 0);
     public static final Item PORTER = registerDrink("porter", 2, 0.4F, 0, 0, 0, 0);
-
-    // Other alcoholic drinks no longer cause nausea immediately.
     public static final Item RED_WINE = registerDrink("red_wine", 1, 0.2F, 0, 0, 0, 0);
     public static final Item BERRY_WINE = registerDrink("berry_wine", 2, 0.3F, 0, 0, 0, 0);
     public static final Item CHERRY_LIQUEUR = registerDrink("cherry_liqueur", 2, 0.2F, 0, 0, 0, 0);
@@ -69,17 +68,10 @@ public final class ModItems {
             .saturationModifier(saturation)
             .alwaysEdible()
             .build();
-        // Only include effects with a positive duration.
         List<MobEffectInstance> effects = new ArrayList<>();
-        if (nauseaSeconds > 0) {
-            effects.add(new MobEffectInstance(MobEffects.NAUSEA, nauseaSeconds * 20, 0));
-        }
-        if (slownessSeconds > 0) {
-            effects.add(new MobEffectInstance(MobEffects.SLOWNESS, slownessSeconds * 20, slownessLevel));
-        }
-        if (weaknessSeconds > 0) {
-            effects.add(new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0));
-        }
+        if (nauseaSeconds > 0) effects.add(new MobEffectInstance(MobEffects.NAUSEA, nauseaSeconds * 20, 0));
+        if (slownessSeconds > 0) effects.add(new MobEffectInstance(MobEffects.SLOWNESS, slownessSeconds * 20, slownessLevel));
+        if (weaknessSeconds > 0) effects.add(new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0));
         Consumable consumable = Consumable.builder()
             .consumeSeconds(1.6F)
             .animation(ItemUseAnimation.DRINK)
@@ -106,8 +98,20 @@ public final class ModItems {
                 if (count <= 3) {
                     applyDrinkBonus(player, drinkId);
                 }
-                if (count >= 4) {
-                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 8 * 20, 0));
+                if (count == 4) {
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 12 * 20, 0));
+                    player.displayClientMessage(Component.translatable("message.tavern.alcohol.warning"), true);
+                } else if (count >= 5 && count < 8) {
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 15 * 20, 1));
+                    player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 20, 0));
+                } else if (count == 8) {
+                    player.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 20, 1));
+                    player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
+                    player.displayClientMessage(Component.translatable("message.tavern.alcohol.liver_failure"), false);
+                } else if (count > 8) {
+                    // Continued drinking prolongs the potentially fatal liver-failure episode.
+                    player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
+                    player.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 20, 1));
                 }
             }
             return result;
@@ -152,11 +156,7 @@ public final class ModItems {
     private static Item registerEnergyDrink() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "red_bull");
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-        FoodProperties food = new FoodProperties.Builder()
-            .nutrition(2)
-            .saturationModifier(0.3F)
-            .alwaysEdible()
-            .build();
+        FoodProperties food = new FoodProperties.Builder().nutrition(2).saturationModifier(0.3F).alwaysEdible().build();
         List<MobEffectInstance> effects = List.of(
             new MobEffectInstance(MobEffects.SPEED, 45 * 20, 0),
             new MobEffectInstance(MobEffects.HASTE, 30 * 20, 0)
@@ -174,10 +174,7 @@ public final class ModItems {
     private static Item registerFood(String path, int nutrition, float saturation) {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, path);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
-        FoodProperties food = new FoodProperties.Builder()
-            .nutrition(nutrition)
-            .saturationModifier(saturation)
-            .build();
+        FoodProperties food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
         Item item = new Item(new Item.Properties().setId(key).food(food));
         return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
