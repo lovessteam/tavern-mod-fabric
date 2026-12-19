@@ -50,6 +50,30 @@ public final class TavernCommands {
         return false;
     }
 
+    static Item menuItem(String name) {
+        return switch (name) {
+            case "tavern_stew" -> ModItems.TAVERN_STEW;
+            case "meat_pie" -> ModItems.MEAT_PIE;
+            case "berry_tart" -> ModItems.BERRY_TART;
+            case "honey_bread" -> ModItems.HONEY_BREAD;
+            case "ale" -> ModItems.ALE;
+            case "cider" -> ModItems.CIDER;
+            case "mead" -> ModItems.MEAD;
+            case "stout" -> ModItems.STOUT;
+            case "lager" -> ModItems.LAGER;
+            case "porter" -> ModItems.PORTER;
+            case "red_wine" -> ModItems.RED_WINE;
+            case "berry_wine" -> ModItems.BERRY_WINE;
+            case "rum" -> ModItems.RUM;
+            case "whiskey" -> ModItems.WHISKEY;
+            case "vodka" -> ModItems.VODKA;
+            case "cherry_liqueur" -> ModItems.CHERRY_LIQUEUR;
+            case "jagermeister" -> ModItems.JAGERMEISTER;
+            case "red_bull" -> ModItems.RED_BULL;
+            default -> null;
+        };
+    }
+
     static int shopPrice(String name) {
         return switch (name) {
             case "beef" -> 4;
