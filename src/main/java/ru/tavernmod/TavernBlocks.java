@@ -107,7 +107,7 @@ public final class TavernBlocks {
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
         ServerChunkEvents.CHUNK_LOAD.register((world, chunk, generated) -> {
-            if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.random.nextInt(8) != 0) return;
+            if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.getRandom().nextInt(8) != 0) return;
             int minX = chunk.getPos().getMinBlockX();
             int minZ = chunk.getPos().getMinBlockZ();
             for (int x = minX; x < minX + 16; x++) {
@@ -117,8 +117,8 @@ public final class TavernBlocks {
                 }
             }
             for (int attempt = 0; attempt < 12; attempt++) {
-                int x = minX + world.random.nextInt(16);
-                int z = minZ + world.random.nextInt(16);
+                int x = minX + world.getRandom().nextInt(16);
+                int z = minZ + world.getRandom().nextInt(16);
                 int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
                 BlockPos groundPos = new BlockPos(x, y - 1, z);
                 BlockPos plantPos = groundPos.above();
