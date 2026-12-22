@@ -115,7 +115,7 @@ public final class TavernBlocks {
             if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD
                     || HERB_CHUNKS.size() >= 256 || world.getRandom().nextInt(8) != 0) return;
             HerbChunkKey key = new HerbChunkKey((ServerLevel) world,
-                chunk.getPos().x, chunk.getPos().z);
+                chunk.getPos().x(), chunk.getPos().z());
             if (QUEUED_HERB_CHUNKS.add(key)) HERB_CHUNKS.addLast(key);
         });
 
