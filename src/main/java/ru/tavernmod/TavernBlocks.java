@@ -106,32 +106,7 @@ public final class TavernBlocks {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
-        ServerChunkEvents.CHUNK_LOAD.register((world, chunk, generated) -> {
-            if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.getRandom().nextInt(8) != 0) return;
-            int minX = chunk.getPos().getMinBlockX();
-            int minZ = chunk.getPos().getMinBlockZ();
-            for (int x = minX; x < minX + 16; x++) {
-                for (int z = minZ; z < minZ + 16; z++) {
-                    int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                    if (world.getBlockState(new BlockPos(x, y, z)).is(HERB_PLANT)) return;
-                }
-            }
-            for (int attempt = 0; attempt < 12; attempt++) {
-                int x = minX + world.getRandom().nextInt(16);
-                int z = minZ + world.getRandom().nextInt(16);
-                int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-                BlockPos groundPos = new BlockPos(x, y - 1, z);
-                BlockPos plantPos = groundPos.above();
-                BlockState ground = world.getBlockState(groundPos);
-                if ((ground.is(Blocks.GRASS_BLOCK) || ground.is(Blocks.DIRT) || ground.is(Blocks.COARSE_DIRT)
-                        || ground.is(Blocks.PODZOL) || ground.is(Blocks.MOSS_BLOCK) || ground.is(Blocks.MYCELIUM))
-                        && world.getBlockState(plantPos).isAir()
-                        && HERB_PLANT.defaultBlockState().canSurvive(world, plantPos)) {
-                    world.setBlock(plantPos, HERB_PLANT.defaultBlockState(), 3);
-                    break;
-                }
-            }
-        });
+        // Временное отключение естественного появления herb_plant для проверки зависания при создании мира.
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             var heldStack = player.getItemInHand(hand);
