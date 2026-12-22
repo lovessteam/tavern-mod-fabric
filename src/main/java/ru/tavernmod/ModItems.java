@@ -199,7 +199,7 @@ public final class ModItems {
                 if (state.count >= 3) {
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0));
                     if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 8 * 20, 0));
-                    if (serverLevel.random.nextBoolean()) showPaleApparition(serverLevel, player);
+                    if (serverLevel.getRandom().nextBoolean()) showPaleApparition(serverLevel, player);
                     if (state.count == 3) player.sendSystemMessage(Component.translatable("message.tavern.joint.hallucinations"));
                     if (state.count == 5) player.sendSystemMessage(Component.translatable("message.tavern.joint.pale"));
                 }
@@ -210,7 +210,7 @@ public final class ModItems {
 
     private static void showPaleApparition(ServerLevel level, Player player) {
         Vec3 look = player.getLookAngle().normalize();
-        double distance = 3.0 + level.random.nextDouble() * 1.5;
+        double distance = 3.0 + level.getRandom().nextDouble() * 1.5;
         double cx = player.getX() + look.x * distance;
         double cy = player.getY() + 0.1;
         double cz = player.getZ() + look.z * distance;
@@ -275,9 +275,9 @@ public final class ModItems {
                 else if (state.count >= 5) player.sendSystemMessage(Component.translatable("message.tavern.lsd.overload"));
                 for (int i = 0; i < 28; i++) {
                     double angle = (Math.PI * 2.0 * i) / 28.0;
-                    double radius = 0.7 + serverLevel.random.nextDouble() * 1.2;
+                    double radius = 0.7 + serverLevel.getRandom().nextDouble() * 1.2;
                     double x = player.getX() + Math.cos(angle) * radius;
-                    double y = player.getY() + 0.3 + serverLevel.random.nextDouble() * 1.8;
+                    double y = player.getY() + 0.3 + serverLevel.getRandom().nextDouble() * 1.8;
                     double z = player.getZ() + Math.sin(angle) * radius;
                     serverLevel.sendParticles(ParticleTypes.WITCH, x, y, z, 1, 0.02, 0.02, 0.02, 0.0);
                     if (i % 3 == 0) serverLevel.sendParticles(ParticleTypes.END_ROD, x, y, z, 1, 0.01, 0.01, 0.01, 0.0);
