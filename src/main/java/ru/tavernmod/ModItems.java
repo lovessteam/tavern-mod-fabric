@@ -30,6 +30,7 @@ public final class ModItems {
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
+    public static final Item MAGIC_SALT = register("magic_salt");
 
     // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
     public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
