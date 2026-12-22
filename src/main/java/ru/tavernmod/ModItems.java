@@ -42,7 +42,7 @@ public final class ModItems {
     public static final Item LSD = registerLsd();
     public static final Item DOUBLE_CUP = register("double_cup");
     public static final Item CODEINE = registerCodeine();
-    public static final Item SPRITE = register("sprite");
+    public static final Item SPRITE = registerSprite();
     public static final Item LEAN = registerDrink("lean", 2, 0.3F, 0, 0, 0, 0);
 
     // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
@@ -193,6 +193,28 @@ public final class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
+
+
+    private static Item registerSprite() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "sprite");
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties food = new FoodProperties.Builder()
+            .nutrition(2)
+            .saturationModifier(0.3F)
+            .alwaysEdible()
+            .build();
+        List<MobEffectInstance> effects = List.of(
+            new MobEffectInstance(MobEffects.INSTANT_HEALTH, 1, 0)
+        );
+        Consumable consumable = Consumable.builder()
+            .consumeSeconds(1.6F)
+            .animation(ItemUseAnimation.DRINK)
+            .sound(SoundEvents.GENERIC_DRINK)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
+            .build();
+        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
 
     private static Item registerCodeine() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "codeine");
