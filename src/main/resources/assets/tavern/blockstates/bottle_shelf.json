@@ -15,6 +15,22 @@
     "facing=west,powder=false": {
       "model": "tavern:block/bottle_shelf",
       "y": 270
+    },
+    "facing=north,powder=true": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 0
+    },
+    "facing=east,powder=true": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 90
+    },
+    "facing=south,powder=true": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 180
+    },
+    "facing=west,powder=true": {
+      "model": "tavern:block/bottle_shelf",
+      "y": 270
     }
   }
 }
