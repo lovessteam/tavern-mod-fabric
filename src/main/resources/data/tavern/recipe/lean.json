@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "tavern:double_cup",
+    "tavern:codeine",
+    "tavern:sprite"
+  ],
+  "result": {"id": "tavern:lean", "count": 1}
+}
