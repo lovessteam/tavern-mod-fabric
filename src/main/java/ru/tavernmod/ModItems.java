@@ -14,6 +14,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -26,6 +29,7 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 
 public final class ModItems {
     private static final Map<UUID, Integer> ALCOHOL_DRINK_COUNTS = new HashMap<>();
+    private static final Map<UUID, JointUseState> JOINT_USE_COUNTS = new HashMap<>();
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
@@ -169,8 +173,63 @@ public final class ModItems {
         Consumable consumable = Consumable.builder().consumeSeconds(2.0F)
             .animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT)
             .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F)).build();
-        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        Item item = new JointItem(new Item.Properties().setId(key).food(food, consumable));
         return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static final class JointItem extends Item {
+        private JointItem(Properties properties) { super(properties); }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
+                long now = level.getGameTime();
+                JointUseState state = JOINT_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new JointUseState());
+                long elapsed = Math.max(0, now - state.lastUse);
+                if (state.lastUse == 0 || elapsed > 2400) state.count = 0;
+                else if (elapsed >= 1200) state.count = Math.max(0, state.count - (int)(elapsed / 1200));
+                state.count++;
+                state.lastUse = now;
+
+                if (state.count >= 2) {
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 12 * 20, state.count >= 4 ? 1 : 0));
+                }
+                if (state.count >= 3) {
+                    player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0));
+                    if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 8 * 20, 0));
+                    if (serverLevel.random.nextBoolean()) showPaleApparition(serverLevel, player);
+                    if (state.count == 3) player.sendSystemMessage(Component.translatable("message.tavern.joint.hallucinations"));
+                    if (state.count == 5) player.sendSystemMessage(Component.translatable("message.tavern.joint.pale"));
+                }
+            }
+            return result;
+        }
+    }
+
+    private static void showPaleApparition(ServerLevel level, Player player) {
+        Vec3 look = player.getLookAngle().normalize();
+        double distance = 3.0 + level.random.nextDouble() * 1.5;
+        double cx = player.getX() + look.x * distance;
+        double cy = player.getY() + 0.1;
+        double cz = player.getZ() + look.z * distance;
+        // A brief, non-interactive particle silhouette: the Pale is only a hallucination.
+        double[][] points = {
+            {0, 1.65, 0}, {0, 1.25, 0}, {0, 0.9, 0},
+            {-0.28, 1.2, 0}, {0.28, 1.2, 0},
+            {-0.16, 0.35, 0}, {0.16, 0.35, 0}
+        };
+        for (double[] point : points) {
+            level.sendParticles(ParticleTypes.SOUL, cx + point[0], cy + point[1], cz + point[2],
+                2, 0.035, 0.05, 0.035, 0.0);
+            level.sendParticles(ParticleTypes.CLOUD, cx + point[0], cy + point[1], cz + point[2],
+                1, 0.045, 0.06, 0.045, 0.0);
+        }
+    }
+
+    private static final class JointUseState {
+        private int count;
+        private long lastUse;
     }
 
     private static Item registerEnergyDrink() {
