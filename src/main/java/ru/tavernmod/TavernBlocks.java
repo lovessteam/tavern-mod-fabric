@@ -106,8 +106,8 @@ public final class TavernBlocks {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
-        ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
-            if (world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.random.nextInt(8) != 0) return;
+        ServerChunkEvents.CHUNK_LOAD.register((world, chunk, generated) -> {
+            if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.random.nextInt(8) != 0) return;
             int minX = chunk.getPos().getMinBlockX();
             int minZ = chunk.getPos().getMinBlockZ();
             for (int x = minX; x < minX + 16; x++) {
