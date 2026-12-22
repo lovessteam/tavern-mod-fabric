@@ -28,6 +28,7 @@ public final class TavernCreativeTabs {
                     output.accept(ModItems.WOODEN_MUG);
                     output.accept(ModItems.ALCOHOL_BOTTLE);
                     output.accept(ModItems.GRAPES);
+                    output.accept(ModItems.MAGIC_SALT);
                     output.accept(ModItems.ALE);
                     output.accept(ModItems.CIDER);
                     output.accept(ModItems.MEAD);
