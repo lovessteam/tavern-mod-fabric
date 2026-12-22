@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/quartz_block"
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        16,
+        5
+      ],
+      "to": [
+        11,
+        16.8,
+        11
+      ],
+      "faces": {
+        "up": {
+          "texture": "minecraft:block/quartz_block",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "minecraft:block/quartz_block"
+        },
+        "south": {
+          "texture": "minecraft:block/quartz_block"
+        },
+        "east": {
+          "texture": "minecraft:block/quartz_block"
+        },
+        "west": {
+          "texture": "minecraft:block/quartz_block"
+        }
+      }
+    }
+  ]
+}
