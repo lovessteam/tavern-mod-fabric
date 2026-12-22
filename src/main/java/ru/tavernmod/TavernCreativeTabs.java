@@ -31,6 +31,7 @@ public final class TavernCreativeTabs {
                     output.accept(ModItems.MAGIC_SALT);
                     output.accept(ModItems.HERB_LEAF);
                     output.accept(ModItems.JOINT);
+                    output.accept(ModItems.LSD);
                     output.accept(ModItems.ALE);
                     output.accept(ModItems.CIDER);
                     output.accept(ModItems.MEAD);

@@ -72,5 +72,9 @@
   "message.tavern.salt.empty_hand": "Use an empty hand to activate it.",
   "message.tavern.salt.used": "You inhale the magical dust. The world speeds up, but your head spins.",
   "message.tavern.joint.hallucinations": "Your vision begins to swim. Shadowy figures flicker at the edge of sight...",
-  "message.tavern.joint.pale": "The Pale emerges from the haze. Or is it only your imagination...?"
+  "message.tavern.joint.pale": "The Pale emerges from the haze. Or is it only your imagination...?",
+  "item.tavern.lsd": "LSD",
+  "message.tavern.lsd.first": "Colors grow brighter, and strange sparks shimmer around you...",
+  "message.tavern.lsd.strong": "Patterns drift before your eyes. Reality feels unreal...",
+  "message.tavern.lsd.overload": "Too much to take in! The world fractures into flashes of color..."
 }

@@ -30,6 +30,7 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 public final class ModItems {
     private static final Map<UUID, Integer> ALCOHOL_DRINK_COUNTS = new HashMap<>();
     private static final Map<UUID, JointUseState> JOINT_USE_COUNTS = new HashMap<>();
+    private static final Map<UUID, LsdUseState> LSD_USE_COUNTS = new HashMap<>();
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
@@ -37,6 +38,7 @@ public final class ModItems {
     public static final Item MAGIC_SALT = register("magic_salt");
     public static final Item HERB_LEAF = register("herb_leaf");
     public static final Item JOINT = registerJoint();
+    public static final Item LSD = registerLsd();
 
     // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
     public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
@@ -227,6 +229,65 @@ public final class ModItems {
     }
 
     private static final class JointUseState {
+        private int count;
+        private long lastUse;
+    }
+
+
+    private static Item registerLsd() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "lsd");
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties food = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
+        Consumable consumable = Consumable.builder().consumeSeconds(1.2F)
+            .animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).build();
+        Item item = new LsdItem(new Item.Properties().setId(key).food(food, consumable));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static final class LsdItem extends Item {
+        private LsdItem(Properties properties) { super(properties); }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
+                long now = level.getGameTime();
+                LsdUseState state = LSD_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new LsdUseState());
+                long elapsed = Math.max(0, now - state.lastUse);
+                if (state.lastUse == 0 || elapsed > 3600) state.count = 0;
+                else if (elapsed >= 1200) state.count = Math.max(0, state.count - (int)(elapsed / 1200));
+                state.count++;
+                state.lastUse = now;
+
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 35 * 20, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
+                if (state.count >= 2) player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 18 * 20, state.count >= 4 ? 1 : 0));
+                if (state.count >= 3) {
+                    player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 4 * 20, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 12 * 20, 0));
+                }
+                if (state.count >= 4) {
+                    player.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 2 * 20, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 12 * 20, 0));
+                }
+                if (state.count == 1) player.sendSystemMessage(Component.translatable("message.tavern.lsd.first"));
+                else if (state.count == 3) player.sendSystemMessage(Component.translatable("message.tavern.lsd.strong"));
+                else if (state.count >= 5) player.sendSystemMessage(Component.translatable("message.tavern.lsd.overload"));
+                for (int i = 0; i < 28; i++) {
+                    double angle = (Math.PI * 2.0 * i) / 28.0;
+                    double radius = 0.7 + serverLevel.random.nextDouble() * 1.2;
+                    double x = player.getX() + Math.cos(angle) * radius;
+                    double y = player.getY() + 0.3 + serverLevel.random.nextDouble() * 1.8;
+                    double z = player.getZ() + Math.sin(angle) * radius;
+                    serverLevel.sendParticles(ParticleTypes.WITCH, x, y, z, 1, 0.02, 0.02, 0.02, 0.0);
+                    if (i % 3 == 0) serverLevel.sendParticles(ParticleTypes.END_ROD, x, y, z, 1, 0.01, 0.01, 0.01, 0.0);
+                }
+            }
+            return result;
+        }
+    }
+
+    private static final class LsdUseState {
         private int count;
         private long lastUse;
     }
