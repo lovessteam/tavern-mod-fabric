@@ -18,6 +18,8 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
     public static final BooleanProperty SLOT_LEFT = BooleanProperty.create("slot_left");
     public static final BooleanProperty SLOT_MIDDLE = BooleanProperty.create("slot_middle");
     public static final BooleanProperty SLOT_RIGHT = BooleanProperty.create("slot_right");
+    public static final BooleanProperty POWDER = BooleanProperty.create("powder");
+    private final boolean table;
     private static final VoxelShape TABLE = Shapes.or(
         box(0, 12, 0, 16, 16, 16),
         box(2, 0, 2, 5, 12, 5), box(11, 0, 2, 14, 12, 5),
@@ -48,6 +50,7 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
     public TavernFurnitureBlock(BlockBehaviour.Properties properties, String kind) {
         super(properties);
         this.wineRack = "wine_rack".equals(kind);
+        this.table = "tavern_table".equals(kind);
         this.shape = switch (kind) {
             case "tavern_table" -> TABLE;
             case "tavern_chair" -> CHAIR;
@@ -59,6 +62,7 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
         };
         BlockState initial = defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
         initial = initial.setValue(SLOT_LEFT, false).setValue(SLOT_MIDDLE, false).setValue(SLOT_RIGHT, false);
+        if (table) initial = initial.setValue(POWDER, false);
         registerDefaultState(initial);
     }
 
@@ -66,6 +70,7 @@ public final class TavernFurnitureBlock extends HorizontalDirectionalBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<net.minecraft.world.level.block.Block, BlockState> builder) {
         builder.add(BlockStateProperties.HORIZONTAL_FACING);
         builder.add(SLOT_LEFT, SLOT_MIDDLE, SLOT_RIGHT);
+        if (table) builder.add(POWDER);
     }
 
     @Override
