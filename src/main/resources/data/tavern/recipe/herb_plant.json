@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LL",
+    "LL"
+  ],
+  "key": {
+    "L": "tavern:herb_leaf"
+  },
+  "result": {
+    "id": "tavern:herb_plant",
+    "count": 1
+  }
+}
