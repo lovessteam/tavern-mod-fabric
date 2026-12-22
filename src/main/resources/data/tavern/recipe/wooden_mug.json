@@ -6,7 +6,9 @@
     " P "
   ],
   "key": {
-    "P": "minecraft:oak_planks"
+    "P": {
+      "tag": "minecraft:planks"
+    }
   },
   "result": {
     "id": "tavern:wooden_mug",
