@@ -161,9 +161,10 @@ public final class ModItems {
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
         FoodProperties food = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
         List<MobEffectInstance> effects = List.of(
-            new MobEffectInstance(MobEffects.NAUSEA, 8 * 20, 0),
-            new MobEffectInstance(MobEffects.SLOWNESS, 6 * 20, 0),
-            new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0)
+            new MobEffectInstance(MobEffects.SPEED, 45 * 20, 0),
+            new MobEffectInstance(MobEffects.JUMP_BOOST, 30 * 20, 1),
+            new MobEffectInstance(MobEffects.SLOW_FALLING, 20 * 20, 0),
+            new MobEffectInstance(MobEffects.NAUSEA, 18 * 20, 0)
         );
         Consumable consumable = Consumable.builder().consumeSeconds(2.0F)
             .animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT)
