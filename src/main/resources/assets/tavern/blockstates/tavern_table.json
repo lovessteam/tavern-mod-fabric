@@ -1,17 +1,36 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "tavern:block/tavern_table"
-      }
+  "variants": {
+    "facing=north,powder=false": {
+      "model": "tavern:block/tavern_table",
+      "y": 0
     },
-    {
-      "when": {
-        "powder": "true"
-      },
-      "apply": {
-        "model": "tavern:block/tavern_table_powder"
-      }
+    "facing=north,powder=true": {
+      "model": "tavern:block/tavern_table_powder",
+      "y": 0
+    },
+    "facing=east,powder=false": {
+      "model": "tavern:block/tavern_table",
+      "y": 90
+    },
+    "facing=east,powder=true": {
+      "model": "tavern:block/tavern_table_powder",
+      "y": 90
+    },
+    "facing=south,powder=false": {
+      "model": "tavern:block/tavern_table",
+      "y": 180
+    },
+    "facing=south,powder=true": {
+      "model": "tavern:block/tavern_table_powder",
+      "y": 180
+    },
+    "facing=west,powder=false": {
+      "model": "tavern:block/tavern_table",
+      "y": 270
+    },
+    "facing=west,powder=true": {
+      "model": "tavern:block/tavern_table_powder",
+      "y": 270
     }
-  ]
+  }
 }
