@@ -70,5 +70,7 @@
   "message.tavern.salt.placed": "Salt spread on the table. Use an empty hand to activate it.",
   "message.tavern.salt.already": "There is already salt on this table.",
   "message.tavern.salt.empty_hand": "Use an empty hand to activate it.",
-  "message.tavern.salt.used": "You inhale the magical dust. The world speeds up, but your head spins."
+  "message.tavern.salt.used": "You inhale the magical dust. The world speeds up, but your head spins.",
+  "message.tavern.joint.hallucinations": "Your vision begins to swim. Shadowy figures flicker at the edge of sight...",
+  "message.tavern.joint.pale": "The Pale emerges from the haze. Or is it only your imagination...?"
 }
