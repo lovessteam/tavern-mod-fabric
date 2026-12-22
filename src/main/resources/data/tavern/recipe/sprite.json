@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:sugar", "minecraft:lime_dye", "minecraft:glass_bottle"],
+  "result": {"id": "tavern:sprite", "count": 1}
+}
