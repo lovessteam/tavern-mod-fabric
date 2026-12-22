@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": ["minecraft:sugar", "minecraft:poppy", "minecraft:glass_bottle"],
+  "result": {"id": "tavern:codeine", "count": 1}
+}
