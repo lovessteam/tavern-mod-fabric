@@ -74,5 +74,7 @@
   "message.tavern.salt.placed": "Соль рассыпана на столе. Нажми по ней пустой рукой.",
   "message.tavern.salt.already": "На столе уже есть соль.",
   "message.tavern.salt.empty_hand": "Для активации нужен пустой слот руки.",
-  "message.tavern.salt.used": "Ты вдыхаешь магическую пыль. Мир ускоряется, но голова кружится."
+  "message.tavern.salt.used": "Ты вдыхаешь магическую пыль. Мир ускоряется, но голова кружится.",
+  "message.tavern.joint.hallucinations": "Перед глазами всё плывёт. Тебе начинают мерещиться силуэты...",
+  "message.tavern.joint.pale": "Из тумана появляется Бледный. Или тебе только кажется...?"
 }
