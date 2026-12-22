@@ -1,19 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "minecraft:crafting_shapeless",
   "category": "misc",
-  "pattern": [
-    "QGQ",
-    "SWS",
-    "QGQ"
+  "ingredients": [
+    "minecraft:quartz",
+    "minecraft:glowstone_dust",
+    "minecraft:sugar"
   ],
-  "key": {
-    "Q": "minecraft:quartz",
-    "G": "minecraft:glowstone_dust",
-    "S": "minecraft:sugar",
-    "W": "minecraft:nether_wart"
-  },
   "result": {
     "id": "tavern:magic_salt",
-    "count": 1
+    "count": 2
   }
 }
