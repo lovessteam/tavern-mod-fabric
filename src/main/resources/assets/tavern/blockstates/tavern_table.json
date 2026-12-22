@@ -1,20 +1,17 @@
 {
-  "variants": {
-    "facing=north": {
-      "model": "tavern:block/tavern_table",
-      "y": 0
+  "multipart": [
+    {
+      "apply": {
+        "model": "tavern:block/tavern_table"
+      }
     },
-    "facing=east": {
-      "model": "tavern:block/tavern_table",
-      "y": 90
-    },
-    "facing=south": {
-      "model": "tavern:block/tavern_table",
-      "y": 180
-    },
-    "facing=west": {
-      "model": "tavern:block/tavern_table",
-      "y": 270
+    {
+      "when": {
+        "powder": "true"
+      },
+      "apply": {
+        "model": "tavern:block/tavern_table_powder"
+      }
     }
-  }
+  ]
 }
