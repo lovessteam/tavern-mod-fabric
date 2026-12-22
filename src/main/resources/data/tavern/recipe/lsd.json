@@ -1,18 +1,11 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:paper"
-    },
-    {
-      "item": "minecraft:amethyst_shard"
-    },
-    {
-      "item": "minecraft:glowstone_dust"
-    },
-    {
-      "item": "minecraft:purple_dye"
-    }
+    "minecraft:paper",
+    "minecraft:amethyst_shard",
+    "minecraft:glowstone_dust",
+    "minecraft:purple_dye"
   ],
   "result": {
     "id": "tavern:lsd",
