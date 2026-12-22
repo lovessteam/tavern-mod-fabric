@@ -1,6 +1,9 @@
 package ru.tavernmod;
 
 import java.util.HashMap;
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.List;
@@ -42,6 +45,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
     private static final Map<BarrelKey, FermentationBatch> BATCHES = new HashMap<>();
+    private static final ArrayDeque<HerbChunkKey> HERB_CHUNKS = new ArrayDeque<>();
+    private static final Set<HerbChunkKey> QUEUED_HERB_CHUNKS = new HashSet<>();
     private static final Map<RackKey, Item> RACK_ITEMS = new HashMap<>();
     private static final Map<BarrelKey, Long> HOOKAH_COOLDOWNS = new HashMap<>();
     private static final Map<BarrelKey, PouringBatch> ACTIVE_POURS = new HashMap<>();
@@ -106,7 +111,13 @@ public final class TavernBlocks {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
-        // Временное отключение естественного появления herb_plant для проверки зависания при создании мира.
+        ServerChunkEvents.CHUNK_LOAD.register((world, chunk, generated) -> {
+            if (!generated || world.dimension() != net.minecraft.world.level.Level.OVERWORLD
+                    || HERB_CHUNKS.size() >= 256 || world.getRandom().nextInt(8) != 0) return;
+            HerbChunkKey key = new HerbChunkKey((ServerLevel) world,
+                chunk.getPos().x, chunk.getPos().z);
+            if (QUEUED_HERB_CHUNKS.add(key)) HERB_CHUNKS.addLast(key);
+        });
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             var heldStack = player.getItemInHand(hand);
@@ -596,6 +607,7 @@ public final class TavernBlocks {
     }
 
     private static void tickFermentation(MinecraftServer server) {
+        generateQueuedHerbChunk();
         Iterator<Map.Entry<BarrelKey, FermentationBatch>> iterator = BATCHES.entrySet().iterator();
         while (iterator.hasNext()) {
             Map.Entry<BarrelKey, FermentationBatch> entry = iterator.next();
@@ -660,6 +672,33 @@ public final class TavernBlocks {
         }
     }
 
+    private static void generateQueuedHerbChunk() {
+        HerbChunkKey key = HERB_CHUNKS.pollFirst();
+        if (key == null) return;
+        QUEUED_HERB_CHUNKS.remove(key);
+
+        ServerLevel world = key.level;
+        int minX = key.chunkX * 16;
+        int minZ = key.chunkZ * 16;
+        for (int attempt = 0; attempt < 4; attempt++) {
+            int x = minX + world.getRandom().nextInt(16);
+            int z = minZ + world.getRandom().nextInt(16);
+            int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            BlockPos groundPos = new BlockPos(x, y - 1, z);
+            BlockPos plantPos = groundPos.above();
+            BlockState ground = world.getBlockState(groundPos);
+            if ((ground.is(Blocks.GRASS_BLOCK) || ground.is(Blocks.DIRT)
+                    || ground.is(Blocks.COARSE_DIRT) || ground.is(Blocks.PODZOL)
+                    || ground.is(Blocks.MOSS_BLOCK) || ground.is(Blocks.MYCELIUM))
+                    && world.getBlockState(plantPos).isAir()
+                    && HERB_PLANT.defaultBlockState().canSurvive(world, plantPos)) {
+                world.setBlock(plantPos, HERB_PLANT.defaultBlockState(), 3);
+                return;
+            }
+        }
+    }
+
+    private record HerbChunkKey(ServerLevel level, int chunkX, int chunkZ) {}
     private record BarrelKey(ServerLevel level, BlockPos pos) {}
     private record RackKey(ServerLevel level, BlockPos pos, int slot) {}
 
