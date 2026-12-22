@@ -17,6 +17,7 @@ import net.minecraft.world.level.storage.LevelResource;
 
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerChunkEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
 
 public final class TavernBlocks {
     private static final int FERMENTATION_TICKS = 20 * 60 * 2;
@@ -48,6 +50,7 @@ public final class TavernBlocks {
 
     public static final Block FERMENTING_BARREL = registerBarrel();
     public static final Block GRAPE_BUSH = registerGrapeBush();
+    public static final Block HERB_PLANT = registerHerbPlant();
 
     public static final Block TAVERN_TABLE = registerFurniture("tavern_table");
     public static final Block TAVERN_CHAIR = registerFurniture("tavern_chair");
@@ -79,6 +82,16 @@ public final class TavernBlocks {
         return block;
     }
 
+    private static Block registerHerbPlant() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "herb_plant");
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        Block block = new HerbPlantBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SWEET_BERRY_BUSH).setId(blockKey));
+        Registry.register(BuiltInRegistries.BLOCK, id, block);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+        Registry.register(BuiltInRegistries.ITEM, id, new BlockItem(block, new Item.Properties().setId(itemKey)));
+        return block;
+    }
+
     private static Block registerBarrel() {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "fermenting_barrel");
         ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
@@ -93,6 +106,32 @@ public final class TavernBlocks {
 
     public static void initialize() {
         ServerTickEvents.END_SERVER_TICK.register(TavernBlocks::tickFermentation);
+        ServerChunkEvents.CHUNK_LOAD.register((world, chunk) -> {
+            if (world.dimension() != net.minecraft.world.level.Level.OVERWORLD || world.random.nextInt(8) != 0) return;
+            int minX = chunk.getPos().getMinBlockX();
+            int minZ = chunk.getPos().getMinBlockZ();
+            for (int x = minX; x < minX + 16; x++) {
+                for (int z = minZ; z < minZ + 16; z++) {
+                    int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                    if (world.getBlockState(new BlockPos(x, y, z)).is(HERB_PLANT)) return;
+                }
+            }
+            for (int attempt = 0; attempt < 12; attempt++) {
+                int x = minX + world.random.nextInt(16);
+                int z = minZ + world.random.nextInt(16);
+                int y = world.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                BlockPos groundPos = new BlockPos(x, y - 1, z);
+                BlockPos plantPos = groundPos.above();
+                BlockState ground = world.getBlockState(groundPos);
+                if ((ground.is(Blocks.GRASS_BLOCK) || ground.is(Blocks.DIRT) || ground.is(Blocks.COARSE_DIRT)
+                        || ground.is(Blocks.PODZOL) || ground.is(Blocks.MOSS_BLOCK) || ground.is(Blocks.MYCELIUM))
+                        && world.getBlockState(plantPos).isAir()
+                        && HERB_PLANT.defaultBlockState().canSurvive(world, plantPos)) {
+                    world.setBlock(plantPos, HERB_PLANT.defaultBlockState(), 3);
+                    break;
+                }
+            }
+        });
 
         UseBlockCallback.EVENT.register((player, level, hand, hit) -> {
             var heldStack = player.getItemInHand(hand);
