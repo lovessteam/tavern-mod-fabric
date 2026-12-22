@@ -112,6 +112,41 @@ public final class TavernBlocks {
             }
 
             BlockState clickedState = level.getBlockState(hit.getBlockPos());
+            if (clickedState.is(TAVERN_TABLE)) {
+                if (level.isClientSide()) return InteractionResult.SUCCESS;
+                boolean hasPowder = clickedState.getValue(TavernFurnitureBlock.POWDER);
+                if (heldStack.is(ModItems.MAGIC_SALT)) {
+                    if (hasPowder) {
+                        player.sendSystemMessage(Component.translatable("message.tavern.salt.already"));
+                    } else {
+                        level.setBlock(hit.getBlockPos(), clickedState.setValue(TavernFurnitureBlock.POWDER, true), 3);
+                        if (!player.getAbilities().instabuild) heldStack.shrink(1);
+                        level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.SAND_PLACE, SoundSource.BLOCKS, 0.7F, 1.15F);
+                        player.sendSystemMessage(Component.translatable("message.tavern.salt.placed"));
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+                if (hasPowder && heldStack.isEmpty()) {
+                    level.setBlock(hit.getBlockPos(), clickedState.setValue(TavernFurnitureBlock.POWDER, false), 3);
+                    ServerLevel tableLevel = (ServerLevel) level;
+                    double px = hit.getBlockPos().getX() + 0.5;
+                    double py = hit.getBlockPos().getY() + 1.02;
+                    double pz = hit.getBlockPos().getZ() + 0.5;
+                    tableLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, px, py, pz, 18, 0.18, 0.04, 0.18, 0.015);
+                    tableLevel.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, px, py, pz, 5, 0.12, 0.05, 0.12, 0.01);
+                    level.playSound(null, hit.getBlockPos(), net.minecraft.sounds.SoundEvents.BREWING_STAND_BREW, SoundSource.PLAYERS, 0.8F, 1.3F);
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SPEED, 30 * 20, 1));
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE, 30 * 20, 0));
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 12 * 20, 0));
+                    player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 20 * 20, 0));
+                    player.sendSystemMessage(Component.translatable("message.tavern.salt.used"));
+                    return InteractionResult.SUCCESS;
+                }
+                if (hasPowder) {
+                    player.sendSystemMessage(Component.translatable("message.tavern.salt.empty_hand"));
+                    return InteractionResult.SUCCESS;
+                }
+            }
             if (clickedState.is(HOOKAH)) {
                 if (!level.isClientSide()) {
                     ServerLevel hookahLevel = (ServerLevel) level;
