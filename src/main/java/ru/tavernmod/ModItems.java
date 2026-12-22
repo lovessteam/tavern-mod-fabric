@@ -82,6 +82,11 @@ public final class ModItems {
             .alwaysEdible()
             .build();
         List<MobEffectInstance> effects = new ArrayList<>();
+        if ("lean".equals(path)) {
+            effects.add(new MobEffectInstance(MobEffects.NIGHT_VISION, 2 * 60 * 20, 0));
+            effects.add(new MobEffectInstance(MobEffects.HASTE, 2 * 60 * 20, 0));
+            effects.add(new MobEffectInstance(MobEffects.NAUSEA, 20 * 20, 0));
+        }
         if (nauseaSeconds > 0) effects.add(new MobEffectInstance(MobEffects.NAUSEA, nauseaSeconds * 20, 0));
         if (slownessSeconds > 0) effects.add(new MobEffectInstance(MobEffects.SLOWNESS, slownessSeconds * 20, slownessLevel));
         if (weaknessSeconds > 0) effects.add(new MobEffectInstance(MobEffects.WEAKNESS, weaknessSeconds * 20, 0));
