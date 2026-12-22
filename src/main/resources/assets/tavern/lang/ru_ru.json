@@ -66,7 +66,7 @@
   "item.tavern.bar_counter": "Барная стойка",
   "item.tavern.bottle_shelf": "Настенная полка для бутылок",
   "item.tavern.wine_rack": "Стеллаж для вина",
-  "item.tavern.magic_salt": "Магическая соль",
+  "item.tavern.magic_salt": "Соль",
   "message.tavern.salt.placed": "Соль рассыпана на столе. Нажми по ней пустой рукой.",
   "message.tavern.salt.already": "На столе уже есть соль.",
   "message.tavern.salt.empty_hand": "Для активации нужен пустой слот руки.",
