@@ -39,6 +39,10 @@ public final class ModItems {
     public static final Item HERB_LEAF = register("herb_leaf");
     public static final Item JOINT = registerJoint();
     public static final Item LSD = registerLsd();
+    public static final Item DOUBLE_CUP = register("double_cup");
+    public static final Item CODEINE = register("codeine");
+    public static final Item SPRITE = register("sprite");
+    public static final Item LEAN = registerDrink("lean", 2, 0.3F, 0, 0, 0, 0);
 
     // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
     public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
