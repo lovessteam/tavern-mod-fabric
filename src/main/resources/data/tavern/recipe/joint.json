@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "tavern:herb_leaf",
+    "tavern:herb_leaf"
+  ],
+  "result": {
+    "id": "tavern:joint",
+    "count": 1
+  }
+}
