@@ -29,6 +29,8 @@ public final class TavernCreativeTabs {
                     output.accept(ModItems.ALCOHOL_BOTTLE);
                     output.accept(ModItems.GRAPES);
                     output.accept(ModItems.MAGIC_SALT);
+                    output.accept(ModItems.HERB_LEAF);
+                    output.accept(ModItems.JOINT);
                     output.accept(ModItems.ALE);
                     output.accept(ModItems.CIDER);
                     output.accept(ModItems.MEAD);
@@ -49,6 +51,7 @@ public final class TavernCreativeTabs {
                     output.accept(ModItems.HONEY_BREAD);
                     output.accept(TavernBlocks.FERMENTING_BARREL);
                     output.accept(TavernBlocks.GRAPE_BUSH);
+                    output.accept(TavernBlocks.HERB_PLANT);
                     output.accept(TavernBlocks.TAVERN_TABLE);
                     output.accept(TavernBlocks.TAVERN_CHAIR);
                     output.accept(TavernBlocks.BAR_COUNTER);
