@@ -1,9 +1,9 @@
-# Tavern Mod 3.0
+# Tavern Mod 3.0.4
 
 **Язык / Language:** [Русский](#русский) · [English](#english)
 
-[![Скачать последнюю версию](https://img.shields.io/badge/Скачать-мод%20(.jar)-brightgreen?style=for-the-badge)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar)  
-[Все версии и изменения](https://github.com/lovessteam/tavernmod/releases)
+[![Скачать последнюю версию](https://img.shields.io/badge/Скачать-мод%20(.jar)-brightgreen?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/latest/download/tavern-latest-fabric.jar)  
+[Все версии и изменения](https://github.com/lovessteam/tavern-mod-fabric/releases)
 
 ## Русский
 
@@ -21,6 +21,8 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 - Улучшения таверны (сохранение в мире): столики увеличивают лимит гостей, реклама ускоряет их появление, улучшенная кухня повышает оплату заказов еды, погреб ускоряет брожение на 10% за уровень.
 - Команды оператора: `/tavern visitors spawn <количество>` (1–12) и `/tavern visitors clear`.
 - Клиентское меню таверны открывается клавишей **O**; в нём доступны баланс, репутация, статистика, меню с настройкой цен напитков и еды, магазин ингредиентов с выбором количества (1–64), улучшения с отображением стоимости и управление посетителями. Действия выполняются сервером и синхронизируют обновлённые данные.
+- Новые предметы и механики: дикая трава и сбор листьев, косяк, ЛСД, кальян, волшебная соль для тавернного стола, двойной стакан, кодеин, Sprite и Лин; добавлены рецепты и эффекты предметов.
+- Для ЛСД, Лина, Sprite, кодеина и двойного стакана добавлены отдельные текстуры предметов.
 - Все предметы и блоки мода собраны в отдельной вкладке творческого инвентаря «Таверна»; добавлены русская и английская локализации.
 - Добавлен собственный пиксель-арт: отдельный атлас реалистичных спрайтов напитков с бутылками и банкой Red Bull; модели предметов подключены к соответствующим участкам атласа.
 
@@ -39,7 +41,7 @@ Tavern Mod — мод для Minecraft Java Edition 26.3 на Fabric и Java 25.
 ### Скачать мод
 Нажми на большую кнопку **«Скачать мод (.jar)»** вверху этой страницы. Скачается готовый Fabric-файл `tavern-latest-fabric.jar`. Установи Fabric Loader для Minecraft 26.3 и помести JAR в папку `mods`.
 
-[Скачать Tavern Mod (.jar)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar) · [Посмотреть все версии](https://github.com/lovessteam/tavernmod/releases)
+[Скачать Tavern Mod (.jar)](https://github.com/lovessteam/tavern-mod-fabric/releases/latest/download/tavern-latest-fabric.jar) · [Посмотреть все версии](https://github.com/lovessteam/tavern-mod-fabric/releases)
 
 ### Сборка
 Требуется JDK 25 и Gradle 9.8.0:
@@ -62,6 +64,8 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 - Visitors spawn automatically based on reputation, find seats, sit, order food or drinks, receive served items, pay, and improve tavern reputation.
 - Operator commands: `/tavern visitors spawn <count>` (1–12) and `/tavern visitors clear`.
 - Open the standalone tavern screen with **O** for balance, reputation, statistics with separate food/drink order counts, adjustable food/drink prices, an ingredient shop with quantity selection (1–64), an active order queue with cancellation, revenue/expense/net profit statistics, upgrade costs and visitor controls. Actions are handled server-side and updated data is synchronized to the client.
+- New items and mechanics: wild herb plants and leaf harvesting, joint, LSD, hookah, magic salt for the tavern table, double cup, codeine, Sprite and Lean, with recipes and item effects.
+- Dedicated item textures for LSD, Lean, Sprite, codeine and the double cup.
 - Creative inventory entries and Russian/English translations.
 - Custom pixel art: standalone 32×32 PNG textures for coins, mugs, drink bottles, food, a tap-equipped fermentation barrel and all four grape growth stages; item and block models use the mod textures.
 
@@ -80,7 +84,7 @@ Tavern Mod is a Fabric mod for Minecraft Java Edition 26.3 (Java 25) about build
 ### Download
 Use the **Download mod (.jar)** button at the top of this page to get the latest ready-to-install Fabric JAR. Install Fabric Loader for Minecraft 26.3 and place the JAR in your `mods` folder.
 
-[Download Tavern Mod (.jar)](https://github.com/lovessteam/tavernmod/releases/latest/download/tavern-latest-fabric.jar) · [All releases](https://github.com/lovessteam/tavernmod/releases)
+[Download Tavern Mod (.jar)](https://github.com/lovessteam/tavern-mod-fabric/releases/latest/download/tavern-latest-fabric.jar) · [All releases](https://github.com/lovessteam/tavern-mod-fabric/releases)
 
 ### Building
 Requires JDK 25 and Gradle 9.8.0:
