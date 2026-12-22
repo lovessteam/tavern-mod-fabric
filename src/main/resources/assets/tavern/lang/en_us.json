@@ -76,5 +76,9 @@
   "item.tavern.lsd": "LSD",
   "message.tavern.lsd.first": "Colors grow brighter, and strange sparks shimmer around you...",
   "message.tavern.lsd.strong": "Patterns drift before your eyes. Reality feels unreal...",
-  "message.tavern.lsd.overload": "Too much to take in! The world fractures into flashes of color..."
+  "message.tavern.lsd.overload": "Too much to take in! The world fractures into flashes of color...",
+  "item.tavern.double_cup": "Double Cup",
+  "item.tavern.codeine": "Codeine",
+  "item.tavern.sprite": "Sprite",
+  "item.tavern.lean": "Lean"
 }
