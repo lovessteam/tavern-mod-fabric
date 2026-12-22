@@ -678,6 +678,11 @@ public final class TavernBlocks {
         QUEUED_HERB_CHUNKS.remove(key);
 
         ServerLevel world = key.level;
+        // A queued chunk may have unloaded before the server tick processes it.
+        // Never force-load chunks just to place a decorative herb plant.
+        BlockPos chunkProbe = new BlockPos(key.chunkX * 16, world.getMinY(), key.chunkZ * 16);
+        if (!world.hasChunkAt(chunkProbe)) return;
+
         int minX = key.chunkX * 16;
         int minZ = key.chunkZ * 16;
         for (int attempt = 0; attempt < 4; attempt++) {
