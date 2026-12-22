@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:quartz",
+    "minecraft:glowstone_dust",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "tavern:magic_salt",
+    "count": 2
+  }
+}
