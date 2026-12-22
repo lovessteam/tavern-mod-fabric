@@ -80,5 +80,9 @@
   "item.tavern.lsd": "ЛСД",
   "message.tavern.lsd.first": "Цвета становятся ярче, а вокруг мерцают странные искры...",
   "message.tavern.lsd.strong": "Узоры плывут перед глазами. Реальность кажется ненастоящей...",
-  "message.tavern.lsd.overload": "Слишком много впечатлений! Мир распадается на цветные вспышки..."
+  "message.tavern.lsd.overload": "Слишком много впечатлений! Мир распадается на цветные вспышки...",
+  "item.tavern.double_cup": "Двойной стакан",
+  "item.tavern.codeine": "Кодеин",
+  "item.tavern.sprite": "Спрайт",
+  "item.tavern.lean": "Лин"
 }
