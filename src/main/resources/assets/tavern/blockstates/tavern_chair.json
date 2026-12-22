@@ -1,18 +1,18 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,powder=false": {
       "model": "tavern:block/tavern_chair",
       "y": 0
     },
-    "facing=east": {
+    "facing=east,powder=false": {
       "model": "tavern:block/tavern_chair",
       "y": 90
     },
-    "facing=south": {
+    "facing=south,powder=false": {
       "model": "tavern:block/tavern_chair",
       "y": 180
     },
-    "facing=west": {
+    "facing=west,powder=false": {
       "model": "tavern:block/tavern_chair",
       "y": 270
     }
