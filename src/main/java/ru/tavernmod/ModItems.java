@@ -31,6 +31,7 @@ public final class ModItems {
     private static final Map<UUID, Integer> ALCOHOL_DRINK_COUNTS = new HashMap<>();
     private static final Map<UUID, JointUseState> JOINT_USE_COUNTS = new HashMap<>();
     private static final Map<UUID, LsdUseState> LSD_USE_COUNTS = new HashMap<>();
+    private static final Map<UUID, TrackedUseState> OTHER_USE_COUNTS = new HashMap<>();
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
@@ -40,7 +41,7 @@ public final class ModItems {
     public static final Item JOINT = registerJoint();
     public static final Item LSD = registerLsd();
     public static final Item DOUBLE_CUP = register("double_cup");
-    public static final Item CODEINE = register("codeine");
+    public static final Item CODEINE = registerCodeine();
     public static final Item SPRITE = register("sprite");
     public static final Item LEAN = registerDrink("lean", 2, 0.3F, 0, 0, 0, 0);
 
@@ -188,8 +189,63 @@ public final class ModItems {
             .sound(SoundEvents.GENERIC_EAT)
             .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
             .build();
-        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        Item item = new TrackedConsumableItem(new Item.Properties().setId(key).food(food, consumable), "magic salt");
         return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+
+    private static Item registerCodeine() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "codeine");
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties food = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
+        Consumable consumable = Consumable.builder().consumeSeconds(1.6F)
+            .animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).build();
+        Item item = new TrackedConsumableItem(new Item.Properties().setId(key).food(food, consumable), "codeine");
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static final class TrackedConsumableItem extends Item {
+        private final String itemName;
+
+        private TrackedConsumableItem(Properties properties, String itemName) {
+            super(properties);
+            this.itemName = itemName;
+        }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
+                long now = level.getGameTime();
+                TrackedUseState state = OTHER_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new TrackedUseState());
+                long elapsed = Math.max(0, now - state.lastUse);
+                if (state.lastUse == 0 || elapsed > 2400) state.count = 0;
+                else if (elapsed >= 1200) state.count = Math.max(0, state.count - (int)(elapsed / 1200));
+                state.count++;
+                state.lastUse = now;
+
+                if (state.count >= 2) {
+                    player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 12 * 20, state.count >= 4 ? 1 : 0));
+                }
+                if (state.count >= 3) {
+                    player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 20, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 4 * 20, 0));
+                    if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 12 * 20, 0));
+                    if (serverLevel.getRandom().nextBoolean()) showPaleApparition(serverLevel, player);
+                    if (state.count == 3) player.sendSystemMessage(Component.literal("You feel unwell. Something is watching you..."));
+                    if (state.count == 5) player.sendSystemMessage(Component.literal("The Pale is getting closer."));
+                }
+                if (state.count >= 6) {
+                    player.addEffect(new MobEffectInstance(MobEffects.WITHER, 10 * 20, 0));
+                }
+            }
+            return result;
+        }
+    }
+
+    private static final class TrackedUseState {
+        private int count;
+        private long lastUse;
     }
 
     private static Item registerJoint() {
