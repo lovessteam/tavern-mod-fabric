@@ -65,5 +65,10 @@
   "item.tavern.tavern_chair": "Wooden Chair",
   "item.tavern.bar_counter": "Bar Counter",
   "item.tavern.bottle_shelf": "Wall Bottle Shelf",
-  "item.tavern.wine_rack": "Wine Rack"
+  "item.tavern.wine_rack": "Wine Rack",
+  "item.tavern.magic_salt": "Magic Salt",
+  "message.tavern.salt.placed": "Salt spread on the table. Use an empty hand to activate it.",
+  "message.tavern.salt.already": "There is already salt on this table.",
+  "message.tavern.salt.empty_hand": "Use an empty hand to activate it.",
+  "message.tavern.salt.used": "You inhale the magical dust. The world speeds up, but your head spins."
 }
