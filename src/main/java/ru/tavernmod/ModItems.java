@@ -31,6 +31,8 @@ public final class ModItems {
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
     public static final Item GRAPES = registerFood("grapes", 2, 0.3F);
     public static final Item MAGIC_SALT = register("magic_salt");
+    public static final Item HERB_LEAF = register("herb_leaf");
+    public static final Item JOINT = registerJoint();
 
     // Alcoholic beverages contribute to a cumulative intoxication/liver-damage counter.
     public static final Item ALE = registerDrink("ale", 1, 0.2F, 0, 0, 0, 0);
@@ -152,6 +154,22 @@ public final class ModItems {
             default -> {
             }
         }
+    }
+
+    private static Item registerJoint() {
+        Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, "joint");
+        ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
+        FoodProperties food = new FoodProperties.Builder().nutrition(0).saturationModifier(0.0F).alwaysEdible().build();
+        List<MobEffectInstance> effects = List.of(
+            new MobEffectInstance(MobEffects.NAUSEA, 8 * 20, 0),
+            new MobEffectInstance(MobEffects.SLOWNESS, 6 * 20, 0),
+            new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0)
+        );
+        Consumable consumable = Consumable.builder().consumeSeconds(2.0F)
+            .animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT)
+            .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F)).build();
+        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
     private static Item registerEnergyDrink() {
