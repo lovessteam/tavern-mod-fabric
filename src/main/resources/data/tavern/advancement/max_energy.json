@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:red_bull"
+    },
+    "title": {
+      "translate": "advancements.tavern.max_energy.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.max_energy.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "tavern:red_bull"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:magic_salt"
+    },
+    "title": {
+      "translate": "advancements.tavern.magic_powder.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.magic_powder.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": "tavern:magic_salt"
+        }
+      }
+    }
+  }
+}

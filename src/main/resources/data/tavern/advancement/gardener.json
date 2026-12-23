@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:herb_leaf"
+    },
+    "title": {
+      "translate": "advancements.tavern.gardener.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.gardener.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tavern:herb_leaf",
+            "count": {
+              "min": 32
+            }
+          }
+        ]
+      }
+    }
+  }
+}

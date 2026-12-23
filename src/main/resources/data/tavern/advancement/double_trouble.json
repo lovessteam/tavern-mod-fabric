@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:double_cup"
+    },
+    "title": {
+      "translate": "advancements.tavern.double_trouble.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.double_trouble.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "tavern:double_cup"
+          }
+        ]
+      }
+    }
+  }
+}

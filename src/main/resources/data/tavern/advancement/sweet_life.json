@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:tavern_stew"
+    },
+    "title": {
+      "translate": "advancements.tavern.sweet_life.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.sweet_life.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "items": [
+            "tavern:tavern_stew",
+            "tavern:meat_pie",
+            "tavern:berry_tart",
+            "tavern:honey_bread",
+            "tavern:grapes"
+          ]
+        }
+      }
+    }
+  }
+}
