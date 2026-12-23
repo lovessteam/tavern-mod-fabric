@@ -1,9 +1,9 @@
 {
   "textures": {
-    "metal": "minecraft:block/copper_block",
-    "dark": "minecraft:block/blackstone",
-    "glass": "minecraft:block/tinted_glass",
-    "particle": "minecraft:block/copper_block"
+    "metal": "tavern:block/tavern_brass",
+    "dark": "tavern:block/tavern_iron",
+    "glass": "tavern:block/tavern_glass",
+    "particle": "tavern:block/tavern_brass"
   },
   "elements": [
     {
