@@ -1,8 +1,8 @@
 {
   "textures": {
-    "wood": "minecraft:block/smooth_stone",
-    "frame": "minecraft:block/black_concrete",
-    "particle": "minecraft:block/black_concrete"
+    "wood": "tavern:block/tavern_wood",
+    "frame": "tavern:block/tavern_iron",
+    "particle": "tavern:block/tavern_iron"
   },
   "elements": [
     {
