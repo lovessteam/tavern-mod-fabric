@@ -15,6 +15,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
@@ -31,7 +32,7 @@ public final class ModItems {
     private static final Map<UUID, Integer> ALCOHOL_DRINK_COUNTS = new HashMap<>();
     private static final Map<UUID, JointUseState> JOINT_USE_COUNTS = new HashMap<>();
     private static final Map<UUID, LsdUseState> LSD_USE_COUNTS = new HashMap<>();
-    private static final Map<UUID, TrackedUseState> OTHER_USE_COUNTS = new HashMap<>();
+    private static final Map<UUID, Map<String, TrackedUseState>> OTHER_USE_COUNTS = new HashMap<>();
     public static final Item TAVERN_COIN = register("tavern_coin");
     public static final Item WOODEN_MUG = register("wooden_mug");
     public static final Item ALCOHOL_BOTTLE = register("alcohol_bottle");
@@ -239,7 +240,8 @@ public final class ModItems {
             ItemStack result = super.finishUsingItem(stack, level, entity);
             if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
                 long now = level.getGameTime();
-                TrackedUseState state = OTHER_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new TrackedUseState());
+                TrackedUseState state = OTHER_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new HashMap<>())
+                    .computeIfAbsent(itemName, ignored -> new TrackedUseState());
                 long elapsed = Math.max(0, now - state.lastUse);
                 if (state.lastUse == 0 || elapsed > 2400) state.count = 0;
                 else if (elapsed >= 1200) state.count = Math.max(0, state.count - (int)(elapsed / 1200));
@@ -252,6 +254,9 @@ public final class ModItems {
                 if (state.count >= 3) {
                     player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 20, 0));
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 4 * 20, 0));
+                    if ("magic salt".equals(itemName)) {
+                        player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 6 * 20, 0));
+                    }
                     if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 12 * 20, 0));
                     if (serverLevel.getRandom().nextBoolean()) showPaleApparition(serverLevel, player);
                     if (state.count == 3) player.sendSystemMessage(Component.literal("You feel unwell. Something is watching you..."));
@@ -316,6 +321,14 @@ public final class ModItems {
         }
     }
 
+    public static void grantAdvancement(ServerLevel level, Player player, String advancementId) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            var advancement = level.getServer().getAdvancements().get(
+                Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, advancementId));
+            if (advancement != null) serverPlayer.getAdvancements().award(advancement, "unlock");
+        }
+    }
+
     private static void showPaleApparition(ServerLevel level, Player player) {
         Vec3 look = player.getLookAngle().normalize();
         double distance = 3.0 + level.getRandom().nextDouble() * 1.5;
@@ -360,6 +373,10 @@ public final class ModItems {
             ItemStack result = super.finishUsingItem(stack, level, entity);
             if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
                 long now = level.getGameTime();
+                long timeOfDay = Math.floorMod(serverLevel.getDayTime(), 24000L);
+                if (timeOfDay >= 13000L && timeOfDay < 23000L) {
+                    grantAdvancement(serverLevel, player, "night_experiment");
+                }
                 LsdUseState state = LSD_USE_COUNTS.computeIfAbsent(player.getUUID(), ignored -> new LsdUseState());
                 long elapsed = Math.max(0, now - state.lastUse);
                 if (state.lastUse == 0 || elapsed > 3600) state.count = 0;

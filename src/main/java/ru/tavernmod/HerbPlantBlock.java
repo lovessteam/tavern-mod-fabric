@@ -10,6 +10,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SweetBerryBushBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.BlockHitResult;
 
 public final class HerbPlantBlock extends SweetBerryBushBlock {
@@ -23,6 +24,9 @@ public final class HerbPlantBlock extends SweetBerryBushBlock {
             ItemStack leaves = new ItemStack(ModItems.HERB_LEAF, 1 + level.getRandom().nextInt(3));
             if (!player.addItem(leaves)) Block.popResource(level, pos, leaves);
             level.setBlock(pos, state.setValue(AGE, 1), 2);
+            if (level instanceof ServerLevel serverLevel) {
+                ModItems.grantAdvancement(serverLevel, player, "own_harvest");
+            }
         }
         return InteractionResult.SUCCESS;
     }

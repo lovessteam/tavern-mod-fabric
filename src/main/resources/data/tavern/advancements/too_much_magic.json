@@ -22,7 +22,8 @@
         "effects": {
           "minecraft:nausea": {},
           "minecraft:weakness": {},
-          "minecraft:blindness": {}
+          "minecraft:blindness": {},
+          "minecraft:darkness": {}
         }
       }
     }

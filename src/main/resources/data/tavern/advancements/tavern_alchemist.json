@@ -16,13 +16,9 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": "tavern:magic_salt"
-          }
-        ]
+        "recipe_id": "tavern:magic_salt"
       }
     }
   }

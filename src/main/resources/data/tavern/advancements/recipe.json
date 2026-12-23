@@ -16,13 +16,9 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "minecraft:inventory_changed",
+      "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "items": [
-          {
-            "items": "tavern:herb_plant"
-          }
-        ]
+        "recipe_id": "tavern:herb_plant"
       }
     }
   }
