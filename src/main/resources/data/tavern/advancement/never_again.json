@@ -1,0 +1,28 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:codeine"
+    },
+    "title": {
+      "translate": "advancements.tavern.never_again.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.never_again.description"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:wither": {}
+        }
+      }
+    }
+  }
+}

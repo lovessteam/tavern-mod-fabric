@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:story/root",
+  "display": {
+    "icon": {
+      "id": "tavern:lsd"
+    },
+    "title": {
+      "translate": "advancements.tavern.where_world.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.where_world.description"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "minecraft:nausea": {},
+          "minecraft:blindness": {},
+          "minecraft:glowing": {}
+        }
+      }
+    }
+  }
+}

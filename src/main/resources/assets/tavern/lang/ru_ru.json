@@ -84,5 +84,21 @@
   "item.tavern.double_cup": "Двойной стакан",
   "item.tavern.codeine": "Кодеин",
   "item.tavern.sprite": "Спрайт",
-  "item.tavern.lean": "Лин"
+  "item.tavern.lean": "Лин",
+  "advancements.tavern.overdid_it.title": "Переборщил",
+  "advancements.tavern.overdid_it.description": "Получить тошноту, слабость, слепоту и замедление от злоупотребления предметами.",
+  "advancements.tavern.never_again.title": "Я больше не буду",
+  "advancements.tavern.never_again.description": "Получить эффект иссушения от злоупотребления.",
+  "advancements.tavern.where_world.title": "Куда пропал мир?",
+  "advancements.tavern.where_world.description": "Получить галлюцинаторные эффекты LSD.",
+  "advancements.tavern.bad_company.title": "Плохая компания",
+  "advancements.tavern.bad_company.description": "Получить негативные эффекты от Codeine.",
+  "advancements.tavern.too_much_magic.title": "Слишком много магии",
+  "advancements.tavern.too_much_magic.description": "Получить негативные эффекты от Magic Salt.",
+  "advancements.tavern.iron_stomach.title": "Крепкий желудок",
+  "advancements.tavern.iron_stomach.description": "Пережить тяжёлое алкогольное отравление.",
+  "advancements.tavern.green_marathon.title": "Зелёный марафон",
+  "advancements.tavern.green_marathon.description": "Получить тошноту и слепоту после повторного употребления Joint.",
+  "advancements.tavern.night_experiment.title": "Ночной эксперимент",
+  "advancements.tavern.night_experiment.description": "Употребить LSD ночью."
 }

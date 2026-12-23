@@ -80,5 +80,21 @@
   "item.tavern.double_cup": "Double Cup",
   "item.tavern.codeine": "Codeine",
   "item.tavern.sprite": "Sprite",
-  "item.tavern.lean": "Lean"
+  "item.tavern.lean": "Lean",
+  "advancements.tavern.overdid_it.title": "Overdid It",
+  "advancements.tavern.overdid_it.description": "Get nausea, weakness, blindness and slowness from overusing mod items.",
+  "advancements.tavern.never_again.title": "Never Again",
+  "advancements.tavern.never_again.description": "Get Wither from overuse.",
+  "advancements.tavern.where_world.title": "Where Did the World Go?",
+  "advancements.tavern.where_world.description": "Experience LSD hallucination effects.",
+  "advancements.tavern.bad_company.title": "Bad Company",
+  "advancements.tavern.bad_company.description": "Get negative effects from Codeine.",
+  "advancements.tavern.too_much_magic.title": "Too Much Magic",
+  "advancements.tavern.too_much_magic.description": "Get negative effects from Magic Salt.",
+  "advancements.tavern.iron_stomach.title": "Iron Stomach",
+  "advancements.tavern.iron_stomach.description": "Survive severe alcohol poisoning.",
+  "advancements.tavern.green_marathon.title": "Green Marathon",
+  "advancements.tavern.green_marathon.description": "Get nausea and blindness after repeatedly using Joint.",
+  "advancements.tavern.night_experiment.title": "Night Experiment",
+  "advancements.tavern.night_experiment.description": "Use LSD at night."
 }
