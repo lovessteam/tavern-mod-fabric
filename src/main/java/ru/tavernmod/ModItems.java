@@ -379,7 +379,7 @@ public final class ModItems {
             ItemStack result = super.finishUsingItem(stack, level, entity);
             if (!level.isClientSide() && entity instanceof Player player && level instanceof ServerLevel serverLevel) {
                 long now = level.getGameTime();
-                long timeOfDay = Math.floorMod(serverLevel.getLevelData().getDayTime(), 24000L);
+                long timeOfDay = Math.floorMod(serverLevel.getOverworldClockTime(), 24000L);
                 if (timeOfDay >= 13000L && timeOfDay < 23000L) {
                     grantAdvancement(serverLevel, player, "night_experiment");
                 }
