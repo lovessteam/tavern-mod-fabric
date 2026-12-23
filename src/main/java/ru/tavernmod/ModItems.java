@@ -127,6 +127,8 @@ public final class ModItems {
                     player.addEffect(new MobEffectInstance(MobEffects.POISON, 20 * 20, 1));
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
                     player.sendSystemMessage(Component.translatable("message.tavern.alcohol.liver_failure"));
+                    grantAdvancement((ServerLevel) level, player, "iron_stomach");
+                    grantAdvancement((ServerLevel) level, player, "never_again");
                 } else if (count > 8) {
                     // Continued drinking prolongs the potentially fatal liver-failure episode.
                     player.addEffect(new MobEffectInstance(MobEffects.WITHER, 30 * 20, 1));
@@ -258,6 +260,9 @@ public final class ModItems {
                         player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 6 * 20, 0));
                     }
                     if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 12 * 20, 0));
+                    if (state.count >= 3) grantAdvancement(serverLevel, player, "codeine".equals(itemName) ? "bad_company" : "too_much_magic");
+                    if (state.count >= 4) grantAdvancement(serverLevel, player, "overdid_it");
+                    if (state.count >= 6) grantAdvancement(serverLevel, player, "never_again");
                     if (serverLevel.getRandom().nextBoolean()) showPaleApparition(serverLevel, player);
                     if (state.count == 3) player.sendSystemMessage(Component.literal("You feel unwell. Something is watching you..."));
                     if (state.count == 5) player.sendSystemMessage(Component.literal("The Pale is getting closer."));
@@ -313,6 +318,7 @@ public final class ModItems {
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 3 * 20, 0));
                     if (state.count >= 4) player.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 8 * 20, 0));
                     if (serverLevel.getRandom().nextBoolean()) showPaleApparition(serverLevel, player);
+                    if (state.count >= 3) grantAdvancement(serverLevel, player, "green_marathon");
                     if (state.count == 3) player.sendSystemMessage(Component.translatable("message.tavern.joint.hallucinations"));
                     if (state.count == 5) player.sendSystemMessage(Component.translatable("message.tavern.joint.pale"));
                 }
@@ -388,6 +394,7 @@ public final class ModItems {
                 player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 20, 0));
                 if (state.count >= 2) player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, 18 * 20, state.count >= 4 ? 1 : 0));
                 if (state.count >= 3) {
+                    grantAdvancement(serverLevel, player, "where_world");
                     player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 4 * 20, 0));
                     player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 12 * 20, 0));
                 }
