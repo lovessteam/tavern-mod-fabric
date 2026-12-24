@@ -50,3 +50,36 @@ tasks.named("processResources", ProcessResources).configure {
         expand "version": project.version
     }
 }
+
+
+// Optimize only the packaged item textures; keep original artwork in Git.
+tasks.named("processResources", ProcessResources).configure {
+    inputs.property("maxItemTextureSize", 256)
+    doLast {
+        def itemDir = new File(destinationDir, "assets/tavern/textures/item")
+        fileTree(itemDir).matching { include "**/*.png" }.files.each { File texture ->
+            def image = javax.imageio.ImageIO.read(texture)
+            if (image == null) {
+                logger.warn("Cannot decode texture: ${texture.name}")
+                return
+            }
+            int longest = Math.max(image.width, image.height)
+            if (longest <= 256) return
+            double ratio = 256d / longest
+            int w = Math.max(1, (int) Math.round(image.width * ratio))
+            int h = Math.max(1, (int) Math.round(image.height * ratio))
+            def scaled = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            def graphics = scaled.createGraphics()
+            try {
+                graphics.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                graphics.drawImage(image, 0, 0, w, h, null)
+            } finally {
+                graphics.dispose()
+            }
+            def buffer = new ByteArrayOutputStream()
+            if (javax.imageio.ImageIO.write(scaled, "png", buffer) && buffer.size() < texture.length()) {
+                texture.bytes = buffer.toByteArray()
+            }
+        }
+    }
+}
