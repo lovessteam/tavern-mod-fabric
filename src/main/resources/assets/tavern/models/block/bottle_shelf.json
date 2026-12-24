@@ -2,7 +2,8 @@
   "textures": {
     "wood": "tavern:block/tavern_wood",
     "frame": "tavern:block/tavern_iron",
-    "particle": "tavern:block/tavern_iron"
+    "particle": "tavern:block/tavern_wood",
+    "brass": "tavern:block/tavern_brass"
   },
   "elements": [
     {
@@ -14,26 +15,26 @@
       "to": [
         16,
         16,
-        16
+        14
       ],
       "faces": {
         "north": {
-          "texture": "#frame"
+          "texture": "#wood"
         },
         "south": {
-          "texture": "#frame"
+          "texture": "#wood"
         },
         "east": {
-          "texture": "#frame"
+          "texture": "#wood"
         },
         "west": {
-          "texture": "#frame"
+          "texture": "#wood"
         },
         "up": {
-          "texture": "#frame"
+          "texture": "#wood"
         },
         "down": {
-          "texture": "#frame"
+          "texture": "#wood"
         }
       }
     },
@@ -146,6 +147,102 @@
       ],
       "faces": {
         "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        2,
+        3
+      ],
+      "to": [
+        16,
+        14,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        2,
+        5
+      ],
+      "to": [
+        8.5,
+        8,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#wood"
+        },
+        "south": {
+          "texture": "#wood"
+        },
+        "east": {
+          "texture": "#wood"
+        },
+        "west": {
+          "texture": "#wood"
+        },
+        "up": {
+          "texture": "#wood"
+        },
+        "down": {
+          "texture": "#wood"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        2.5
+      ],
+      "to": [
+        16,
+        1,
+        3
+      ],
+      "faces": {
+        "north": {
           "texture": "#frame"
         },
         "south": {
@@ -167,14 +264,14 @@
     },
     {
       "from": [
-        14,
-        2,
-        3
+        0,
+        15,
+        2.5
       ],
       "to": [
         16,
-        14,
-        12
+        16,
+        3
       ],
       "faces": {
         "north": {
