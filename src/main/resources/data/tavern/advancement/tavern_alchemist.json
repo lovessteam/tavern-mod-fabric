@@ -18,7 +18,9 @@
     "unlock": {
       "trigger": "minecraft:recipe_crafted",
       "conditions": {
-        "recipe_id": "tavern:magic_salt"
+        "recipes": [
+          "tavern:magic_salt"
+        ]
       }
     }
   }
