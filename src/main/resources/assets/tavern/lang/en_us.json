@@ -128,5 +128,7 @@
   "advancements.tavern.recipe.title": "Just Following the Recipe",
   "advancements.tavern.recipe.description": "Craft a wild herb from four herb leaves.",
   "advancements.tavern.welcome.title": "Welcome to Tavern!",
-  "advancements.tavern.welcome.description": "Your tavern adventure begins!"
+  "advancements.tavern.welcome.description": "Your tavern adventure begins!",
+  "advancements.tavern.root.title": "Tavern",
+  "advancements.tavern.root.description": "The stories and achievements of your tavern."
 }
