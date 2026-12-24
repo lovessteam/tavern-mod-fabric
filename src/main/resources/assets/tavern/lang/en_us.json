@@ -126,5 +126,7 @@
   "advancements.tavern.tavern_alchemist.title": "Tavern Alchemist",
   "advancements.tavern.tavern_alchemist.description": "Craft Magic Salt.",
   "advancements.tavern.recipe.title": "Just Following the Recipe",
-  "advancements.tavern.recipe.description": "Craft a wild herb from four herb leaves."
+  "advancements.tavern.recipe.description": "Craft a wild herb from four herb leaves.",
+  "advancements.tavern.welcome.title": "Welcome to Tavern!",
+  "advancements.tavern.welcome.description": "Your tavern adventure begins!"
 }

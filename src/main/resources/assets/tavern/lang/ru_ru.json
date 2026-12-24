@@ -130,5 +130,7 @@
   "advancements.tavern.tavern_alchemist.title": "Алхимик таверны",
   "advancements.tavern.tavern_alchemist.description": "Создать магическую соль.",
   "advancements.tavern.recipe.title": "Всё по рецепту",
-  "advancements.tavern.recipe.description": "Создать дикую траву из четырёх листьев."
+  "advancements.tavern.recipe.description": "Создать дикую траву из четырёх листьев.",
+  "advancements.tavern.welcome.title": "Добро пожаловать в Tavern!",
+  "advancements.tavern.welcome.description": "Твоё приключение в мире таверны начинается!"
 }
