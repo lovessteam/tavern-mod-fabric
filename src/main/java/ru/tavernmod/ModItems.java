@@ -442,11 +442,34 @@ public final class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
+    private static final class TavernFoodItem extends Item {
+        private TavernFoodItem(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (!level.isClientSide() && entity instanceof Player player) {
+                Integer currentCount = ALCOHOL_DRINK_COUNTS.get(player.getUUID());
+                if (currentCount != null && currentCount > 0) {
+                    int reducedCount = Math.max(0, currentCount - 2);
+                    if (reducedCount == 0) {
+                        ALCOHOL_DRINK_COUNTS.remove(player.getUUID());
+                    } else {
+                        ALCOHOL_DRINK_COUNTS.put(player.getUUID(), reducedCount);
+                    }
+                }
+            }
+            return result;
+        }
+    }
+
     private static Item registerFood(String path, int nutrition, float saturation) {
         Identifier id = Identifier.fromNamespaceAndPath(TavernMod.MOD_ID, path);
         ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, id);
         FoodProperties food = new FoodProperties.Builder().nutrition(nutrition).saturationModifier(saturation).build();
-        Item item = new Item(new Item.Properties().setId(key).food(food));
+        Item item = new TavernFoodItem(new Item.Properties().setId(key).food(food));
         return Registry.register(BuiltInRegistries.ITEM, id, item);
     }
 
