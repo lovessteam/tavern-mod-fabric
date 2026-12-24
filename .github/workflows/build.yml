@@ -26,6 +26,28 @@ jobs:
           gradle-version: '9.8.0'
       - name: Build with Gradle
         run: gradle build
+      - name: Verify built JAR
+        shell: bash
+        run: |
+          JAR="$(find build/libs -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' | head -n 1)"
+          test -n "$JAR"
+          python3 - "$JAR" <<'PY'
+          import json, sys, zipfile
+          path = sys.argv[1]
+          with zipfile.ZipFile(path) as jar:
+              bad = jar.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt archive entry: {bad}")
+              files = [n for n in jar.namelist() if n.endswith(".json")]
+              for name in files:
+                  try:
+                      json.loads(jar.read(name))
+                  except Exception as exc:
+                      raise SystemExit(f"Invalid JSON {name}: {exc}")
+              if not files:
+                  raise SystemExit("No JSON resources found in JAR")
+              print(f"JAR OK: {len(jar.namelist())} entries, {len(files)} valid JSON files")
+          PY
       - name: Prepare downloadable mod
         shell: bash
         run: |
