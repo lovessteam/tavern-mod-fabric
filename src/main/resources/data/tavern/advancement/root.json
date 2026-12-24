@@ -9,7 +9,7 @@
     "description": {
       "translate": "advancements.tavern.root.description"
     },
-    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "background": "tavern:textures/block/tavern_wood.png",
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false
