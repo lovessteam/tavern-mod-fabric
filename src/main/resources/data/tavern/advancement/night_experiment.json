@@ -1,1 +1,23 @@
-{"parent":"minecraft:story/root","display":{"icon":{"id":"tavern:lsd"},"title":{"translate":"advancements.tavern.night_experiment.title"},"description":{"translate":"advancements.tavern.night_experiment.description"},"frame":"challenge","show_toast":false,"announce_to_chat":false,"hidden":true},"criteria":{"unlock":{"trigger":"minecraft:impossible"}}}
+{
+  "parent": "tavern:root",
+  "display": {
+    "icon": {
+      "id": "tavern:lsd"
+    },
+    "title": {
+      "translate": "advancements.tavern.night_experiment.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.night_experiment.description"
+    },
+    "frame": "challenge",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
