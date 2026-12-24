@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "tavern:wooden_mug"
+    },
+    "title": {
+      "translate": "advancements.tavern.root.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.root.description"
+    },
+    "background": "minecraft:textures/gui/advancements/backgrounds/adventure.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "open": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}
