@@ -1,1 +1,22 @@
-{"parent":"minecraft:story/root","display":{"icon":{"id":"tavern:herb_leaf"},"title":{"translate":"advancements.tavern.own_harvest.title"},"description":{"translate":"advancements.tavern.own_harvest.description"},"frame":"task","show_toast":true,"announce_to_chat":false},"criteria":{"unlock":{"trigger":"minecraft:impossible"}}}
+{
+  "parent": "tavern:root",
+  "display": {
+    "icon": {
+      "id": "tavern:herb_leaf"
+    },
+    "title": {
+      "translate": "advancements.tavern.own_harvest.title"
+    },
+    "description": {
+      "translate": "advancements.tavern.own_harvest.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "unlock": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
