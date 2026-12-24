@@ -132,5 +132,7 @@
   "advancements.tavern.recipe.title": "Всё по рецепту",
   "advancements.tavern.recipe.description": "Создать дикую траву из четырёх листьев.",
   "advancements.tavern.welcome.title": "Добро пожаловать в Tavern!",
-  "advancements.tavern.welcome.description": "Твоё приключение в мире таверны начинается!"
+  "advancements.tavern.welcome.description": "Твоё приключение в мире таверны начинается!",
+  "advancements.tavern.root.title": "Таверна",
+  "advancements.tavern.root.description": "Истории и достижения твоей таверны."
 }
