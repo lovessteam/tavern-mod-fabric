@@ -215,8 +215,24 @@ public final class ModItems {
             .sound(SoundEvents.GENERIC_DRINK)
             .onConsume(new ApplyStatusEffectsConsumeEffect(effects, 1.0F))
             .build();
-        Item item = new Item(new Item.Properties().setId(key).food(food, consumable));
+        Item item = new SpriteItem(new Item.Properties().setId(key).food(food, consumable));
         return Registry.register(BuiltInRegistries.ITEM, id, item);
+    }
+
+    private static final class SpriteItem extends Item {
+        private SpriteItem(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+            boolean needsHealing = entity.getHealth() < entity.getMaxHealth();
+            ItemStack result = super.finishUsingItem(stack, level, entity);
+            if (needsHealing && level instanceof ServerLevel serverLevel && entity instanceof Player player) {
+                grantAdvancement(serverLevel, player, "first_aid");
+            }
+            return result;
+        }
     }
 
     private static Item registerCodeine() {

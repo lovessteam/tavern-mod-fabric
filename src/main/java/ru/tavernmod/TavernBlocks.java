@@ -164,6 +164,7 @@ public final class TavernBlocks {
                     player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HASTE, 30 * 20, 0));
                     player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NAUSEA, 12 * 20, 0));
                     player.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 20 * 20, 0));
+                    ModItems.grantAdvancement(tableLevel, player, "magic_powder");
                     player.sendSystemMessage(Component.translatable("message.tavern.salt.used"));
                     return InteractionResult.SUCCESS;
                 }

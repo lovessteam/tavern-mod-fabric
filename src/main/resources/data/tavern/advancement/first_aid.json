@@ -16,12 +16,7 @@
   },
   "criteria": {
     "unlock": {
-      "trigger": "minecraft:effects_changed",
-      "conditions": {
-        "effects": {
-          "minecraft:instant_health": {}
-        }
-      }
+      "trigger": "minecraft:impossible"
     }
   }
 }
