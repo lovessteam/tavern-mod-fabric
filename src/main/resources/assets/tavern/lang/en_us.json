@@ -298,5 +298,17 @@
   "msg.tavern.bell_away": "The host is not within 32 blocks.",
   "msg.tavern.bell_call": "Guest %s is calling you to the counter (X %s, Y %s, Z %s).",
   "msg.tavern.bell_sent": "Call sent to %s.",
-  "msg.tavern.bell_wait": "The host was just called. Please wait a few seconds."
+  "msg.tavern.bell_wait": "The host was just called. Please wait a few seconds.",
+  "kitchen.tavern.title": "Tavern kitchen",
+  "kitchen.tavern.cook": "Cook • 8 seconds",
+  "kitchen.tavern.need": "Missing unmodified ingredients",
+  "kitchen.tavern.full": "Make room in your inventory.",
+  "kitchen.tavern.empty": "Place a tavern meal on this tray.",
+  "kitchen.tavern.aim": "Aim at a plated dish.",
+  "kitchen.tavern.already": "This dish is already on the tray.",
+  "kitchen.tavern.baking": "%s • up to %s s left",
+  "kitchen.tavern.tray": "Automatic plating",
+  "kitchen.tavern.hint": "Place a tray beside the oven at the same height.",
+  "block.tavern.tavern_oven": "Tavern Oven",
+  "block.tavern.serving_tray": "Serving Tray"
 }

@@ -1,0 +1,340 @@
+{
+  "variants": {
+    "facing=south,batch=0": {
+      "model": "tavern:block/tavern_oven_idle",
+      "y": 0
+    },
+    "facing=south,batch=1": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=2": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=3": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=4": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=5": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 0
+    },
+    "facing=south,batch=6": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=7": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=8": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=9": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=10": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 0
+    },
+    "facing=south,batch=11": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=12": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=13": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=14": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=15": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 0
+    },
+    "facing=south,batch=16": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=17": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=18": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=19": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 0
+    },
+    "facing=south,batch=20": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 0
+    },
+    "facing=west,batch=0": {
+      "model": "tavern:block/tavern_oven_idle",
+      "y": 90
+    },
+    "facing=west,batch=1": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=2": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=3": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=4": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=5": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 90
+    },
+    "facing=west,batch=6": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=7": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=8": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=9": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=10": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 90
+    },
+    "facing=west,batch=11": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=12": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=13": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=14": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=15": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 90
+    },
+    "facing=west,batch=16": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=17": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=18": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=19": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 90
+    },
+    "facing=west,batch=20": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 90
+    },
+    "facing=north,batch=0": {
+      "model": "tavern:block/tavern_oven_idle",
+      "y": 180
+    },
+    "facing=north,batch=1": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=2": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=3": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=4": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=5": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 180
+    },
+    "facing=north,batch=6": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=7": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=8": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=9": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=10": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 180
+    },
+    "facing=north,batch=11": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=12": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=13": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=14": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=15": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 180
+    },
+    "facing=north,batch=16": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=17": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=18": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=19": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 180
+    },
+    "facing=north,batch=20": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 180
+    },
+    "facing=east,batch=0": {
+      "model": "tavern:block/tavern_oven_idle",
+      "y": 270
+    },
+    "facing=east,batch=1": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=2": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=3": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=4": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=5": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 270
+    },
+    "facing=east,batch=6": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=7": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=8": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=9": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=10": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 270
+    },
+    "facing=east,batch=11": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=12": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=13": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=14": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=15": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 270
+    },
+    "facing=east,batch=16": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=17": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=18": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=19": {
+      "model": "tavern:block/tavern_oven_hot",
+      "y": 270
+    },
+    "facing=east,batch=20": {
+      "model": "tavern:block/tavern_oven_ready",
+      "y": 270
+    }
+  }
+}

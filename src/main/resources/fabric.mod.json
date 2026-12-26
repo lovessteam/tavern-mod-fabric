@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "tavern",
   "version": "${version}",
-  "name": "Tavern Mod 3.1.0 Beta 21",
+  "name": "Tavern Mod 3.1.0 Beta 22",
   "description": "A Minecraft tavern-themed mod.",
   "environment": "*",
   "entrypoints": {
@@ -14,7 +14,8 @@
       "ru.tavernmod.CueRack$Init",
       "ru.tavernmod.PoolBoard$Init",
       "ru.tavernmod.WallLamp$Init",
-      "ru.tavernmod.ServiceBell$Init"
+      "ru.tavernmod.ServiceBell$Init",
+      "ru.tavernmod.Kitchen"
     ],
     "client": [
       "ru.tavernmod.TavernClient"

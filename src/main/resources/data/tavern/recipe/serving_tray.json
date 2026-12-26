@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "N N",
+    "SSS"
+  ],
+  "key": {
+    "N": "minecraft:gold_nugget",
+    "S": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "tavern:serving_tray",
+    "count": 1
+  }
+}

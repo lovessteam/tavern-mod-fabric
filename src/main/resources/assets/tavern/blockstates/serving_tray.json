@@ -1,0 +1,200 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "plates": "1|3|5|7|9|11|13|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "plates": "1|3|5|7|9|11|13|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "plates": "1|3|5|7|9|11|13|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "plates": "1|3|5|7|9|11|13|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "plates": "2|3|6|7|10|11|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "plates": "2|3|6|7|10|11|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "plates": "2|3|6|7|10|11|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "plates": "2|3|6|7|10|11|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "plates": "4|5|6|7|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "plates": "4|5|6|7|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "plates": "4|5|6|7|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "plates": "4|5|6|7|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "plates": "8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "plates": "8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "plates": "8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "plates": "8|9|10|11|12|13|14|15"
+      },
+      "apply": {
+        "model": "tavern:block/serving_tray_4",
+        "y": 270
+      }
+    }
+  ]
+}

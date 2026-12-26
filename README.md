@@ -1,16 +1,38 @@
-# Tavern Mod · 3.1.0 Beta 21
+# Tavern Mod · 3.1.0 Beta 22
 
 Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
 
 ## Скачать
 
 [![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
-[![Скачать модели Blockbench](https://img.shields.io/badge/28_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-21.zip)
+[![Скачать модели Blockbench](https://img.shields.io/badge/30_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-22.zip)
 [![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
 
 Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
 
-[Сборка 3.1.0 Beta 21](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.21-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+[Сборка 3.1.0 Beta 22](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.22-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+
+## Кухня таверны
+
+![Печь и поднос](docs/Kitchen.png)
+
+1. Поставьте печь и нажмите ПКМ. В каждой строке слева показано блюдо, в центре — ингредиенты из вашего инвентаря. Изумруд означает, что всё готово к приготовлению.
+2. Нажмите на блюдо или изумруд. Печь готовит одну порцию за 8 секунд без топлива. Ингредиенты спишутся при запуске. При нехватке продуктов они останутся у вас.
+3. Поставьте поднос вплотную сбоку от печи на той же высоте. Если место для блюда свободно, печь подаст его автоматически. Иначе заберите порцию из печи по ПКМ, когда загорится зелёный индикатор.
+4. Чтобы положить блюдо вручную, нажмите ПКМ по подносу с порцией в руке. Чтобы забрать, наведитесь на нужную тарелку и нажмите ПКМ пустой рукой. Поднос вмещает по одной порции каждого вида.
+
+| Блюдо | Для одной порции в печи |
+|---|---|
+| Похлёбка | Сырая говядина, морковь, картофель, миска |
+| Мясной пирог | Сырая говядина, пшеница, яйцо, миска |
+| Медовый хлеб | 2 пшеницы и пчелиные соты |
+| Ягодный тарт | 2 сладкие ягоды, пшеница, яйцо |
+
+**Крафт печи** — верхний ряд из трёх железных слитков. Обычная печь в центре, остальные пять ячеек заполните блоками кирпичей.
+
+**Крафт подноса** — три плиты из тёмного дуба в ряд. Над крайними положите по кусочку золота.
+
+Если сломать печь в выживании во время готовки, выпадут ингредиенты. После завершения выпадет готовая порция.
 
 ## Колокольчик таверны
 

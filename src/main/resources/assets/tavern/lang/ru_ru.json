@@ -298,5 +298,17 @@
   "msg.tavern.bell_away": "Хозяина меню нет в радиусе 32 блоков.",
   "msg.tavern.bell_call": "Гость %s зовёт вас к стойке (X %s, Y %s, Z %s).",
   "msg.tavern.bell_sent": "Вызов отправлен игроку %s.",
-  "msg.tavern.bell_wait": "Хозяина уже позвали. Подождите несколько секунд."
+  "msg.tavern.bell_wait": "Хозяина уже позвали. Подождите несколько секунд.",
+  "kitchen.tavern.title": "Кухня таверны",
+  "kitchen.tavern.cook": "Приготовить • 8 секунд",
+  "kitchen.tavern.need": "Не хватает обычных ингредиентов",
+  "kitchen.tavern.full": "Освободите место в инвентаре.",
+  "kitchen.tavern.empty": "Поставьте на поднос блюдо из меню таверны.",
+  "kitchen.tavern.aim": "Наведите прицел на нужное блюдо.",
+  "kitchen.tavern.already": "На подносе уже есть такое блюдо.",
+  "kitchen.tavern.baking": "%s • осталось до %s с",
+  "kitchen.tavern.tray": "Автоматическая подача",
+  "kitchen.tavern.hint": "Поставьте поднос рядом с печью на той же высоте.",
+  "block.tavern.tavern_oven": "Печь таверны",
+  "block.tavern.serving_tray": "Поднос для блюд"
 }
