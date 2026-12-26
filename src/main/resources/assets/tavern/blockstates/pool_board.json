@@ -1,0 +1,600 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "facing": "south"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "left_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "left_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "left_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "left_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_left_score6",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score0",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score0",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score0",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "0"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score0",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score1",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score1",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score1",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "1"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score1",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score2",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score2",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score2",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "2"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score2",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score3",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score3",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score3",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "3"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score3",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score4",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score4",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score4",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "4"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score4",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score5",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score5",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score5",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "5"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score5",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "right_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score6",
+        "y": 0
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "right_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score6",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "right_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score6",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "right_score": "6"
+      },
+      "apply": {
+        "model": "tavern:block/pool_board_right_score6",
+        "y": 270
+      }
+    }
+  ]
+}

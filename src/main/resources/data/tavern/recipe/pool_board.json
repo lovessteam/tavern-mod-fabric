@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PPP",
+    "WRW",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:dark_oak_planks",
+    "R": "minecraft:redstone",
+    "W": "minecraft:green_wool"
+  },
+  "result": {
+    "id": "tavern:pool_board",
+    "count": 1
+  }
+}

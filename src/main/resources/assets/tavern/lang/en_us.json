@@ -286,5 +286,9 @@
   "block.tavern.cue_rack": "Wall Cue Rack",
   "msg.tavern.rack_empty": "Rack empty. Use a cue to store it.",
   "msg.tavern.rack_full": "All four slots are full.",
-  "msg.tavern.cue_custom": "Only unmodified cues can be stored."
+  "msg.tavern.cue_custom": "Only unmodified cues can be stored.",
+  "block.tavern.pool_board": "Pool Scoreboard",
+  "msg.tavern.board_idle": "Start a game within 12 blocks of this board.",
+  "msg.tavern.board_solo": "Pocketed %s • Remaining %s",
+  "msg.tavern.board_final": "Final score • %s : %s"
 }

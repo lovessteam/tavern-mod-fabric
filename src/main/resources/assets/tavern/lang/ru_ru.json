@@ -286,5 +286,9 @@
   "block.tavern.cue_rack": "Настенная стойка для киев",
   "msg.tavern.rack_empty": "Стойка пуста. Возьмите кий и нажмите ПКМ.",
   "msg.tavern.rack_full": "Все четыре места заняты.",
-  "msg.tavern.cue_custom": "Стойка принимает только обычные кии без изменений."
+  "msg.tavern.cue_custom": "Стойка принимает только обычные кии без изменений.",
+  "block.tavern.pool_board": "Бильярдное табло",
+  "msg.tavern.board_idle": "Начните партию в пределах 12 блоков от табло.",
+  "msg.tavern.board_solo": "Забито %s • На столе %s",
+  "msg.tavern.board_final": "Итог дуэли • %s : %s"
 }
