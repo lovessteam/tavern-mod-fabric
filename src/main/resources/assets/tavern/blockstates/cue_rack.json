@@ -1,0 +1,84 @@
+{
+  "variants": {
+    "facing=south,cues=0": {
+      "model": "tavern:block/cue_rack_0",
+      "y": 0
+    },
+    "facing=south,cues=1": {
+      "model": "tavern:block/cue_rack_1",
+      "y": 0
+    },
+    "facing=south,cues=2": {
+      "model": "tavern:block/cue_rack_2",
+      "y": 0
+    },
+    "facing=south,cues=3": {
+      "model": "tavern:block/cue_rack_3",
+      "y": 0
+    },
+    "facing=south,cues=4": {
+      "model": "tavern:block/cue_rack_4",
+      "y": 0
+    },
+    "facing=west,cues=0": {
+      "model": "tavern:block/cue_rack_0",
+      "y": 90
+    },
+    "facing=west,cues=1": {
+      "model": "tavern:block/cue_rack_1",
+      "y": 90
+    },
+    "facing=west,cues=2": {
+      "model": "tavern:block/cue_rack_2",
+      "y": 90
+    },
+    "facing=west,cues=3": {
+      "model": "tavern:block/cue_rack_3",
+      "y": 90
+    },
+    "facing=west,cues=4": {
+      "model": "tavern:block/cue_rack_4",
+      "y": 90
+    },
+    "facing=north,cues=0": {
+      "model": "tavern:block/cue_rack_0",
+      "y": 180
+    },
+    "facing=north,cues=1": {
+      "model": "tavern:block/cue_rack_1",
+      "y": 180
+    },
+    "facing=north,cues=2": {
+      "model": "tavern:block/cue_rack_2",
+      "y": 180
+    },
+    "facing=north,cues=3": {
+      "model": "tavern:block/cue_rack_3",
+      "y": 180
+    },
+    "facing=north,cues=4": {
+      "model": "tavern:block/cue_rack_4",
+      "y": 180
+    },
+    "facing=east,cues=0": {
+      "model": "tavern:block/cue_rack_0",
+      "y": 270
+    },
+    "facing=east,cues=1": {
+      "model": "tavern:block/cue_rack_1",
+      "y": 270
+    },
+    "facing=east,cues=2": {
+      "model": "tavern:block/cue_rack_2",
+      "y": 270
+    },
+    "facing=east,cues=3": {
+      "model": "tavern:block/cue_rack_3",
+      "y": 270
+    },
+    "facing=east,cues=4": {
+      "model": "tavern:block/cue_rack_4",
+      "y": 270
+    }
+  }
+}

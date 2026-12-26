@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "PIP",
+    "SWS",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:dark_oak_planks",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:stick",
+    "W": "minecraft:green_wool"
+  },
+  "result": {
+    "id": "tavern:cue_rack",
+    "count": 1
+  }
+}
