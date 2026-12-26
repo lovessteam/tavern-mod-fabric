@@ -291,5 +291,12 @@
   "msg.tavern.board_idle": "Start a game within 12 blocks of this board.",
   "msg.tavern.board_solo": "Pocketed %s • Remaining %s",
   "msg.tavern.board_final": "Final score • %s : %s",
-  "block.tavern.wall_lamp": "Tavern Wall Lantern"
+  "block.tavern.wall_lamp": "Tavern Wall Lantern",
+  "block.tavern.service_bell": "Tavern Service Bell",
+  "msg.tavern.bell_bind": "Have the host open this menu first.",
+  "msg.tavern.bell_self": "Give your menu to a guest to call you.",
+  "msg.tavern.bell_away": "The host is not within 32 blocks.",
+  "msg.tavern.bell_call": "Guest %s is calling you to the counter (X %s, Y %s, Z %s).",
+  "msg.tavern.bell_sent": "Call sent to %s.",
+  "msg.tavern.bell_wait": "The host was just called. Please wait a few seconds."
 }

@@ -291,5 +291,12 @@
   "msg.tavern.board_idle": "Начните партию в пределах 12 блоков от табло.",
   "msg.tavern.board_solo": "Забито %s • На столе %s",
   "msg.tavern.board_final": "Итог дуэли • %s : %s",
-  "block.tavern.wall_lamp": "Настенный фонарь таверны"
+  "block.tavern.wall_lamp": "Настенный фонарь таверны",
+  "block.tavern.service_bell": "Колокольчик таверны",
+  "msg.tavern.bell_bind": "Сначала дайте хозяину открыть меню.",
+  "msg.tavern.bell_self": "Передайте своё меню гостю для вызова.",
+  "msg.tavern.bell_away": "Хозяина меню нет в радиусе 32 блоков.",
+  "msg.tavern.bell_call": "Гость %s зовёт вас к стойке (X %s, Y %s, Z %s).",
+  "msg.tavern.bell_sent": "Вызов отправлен игроку %s.",
+  "msg.tavern.bell_wait": "Хозяина уже позвали. Подождите несколько секунд."
 }

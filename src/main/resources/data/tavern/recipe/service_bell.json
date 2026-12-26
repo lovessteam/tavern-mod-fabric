@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "N",
+    "G",
+    "P"
+  ],
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "G": "minecraft:gold_ingot",
+    "P": "minecraft:dark_oak_slab"
+  },
+  "result": {
+    "id": "tavern:service_bell",
+    "count": 1
+  }
+}

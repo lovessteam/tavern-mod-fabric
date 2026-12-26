@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "pressed=false": {
+      "model": "tavern:block/service_bell"
+    },
+    "pressed=true": {
+      "model": "tavern:block/service_bell_down"
+    }
+  }
+}

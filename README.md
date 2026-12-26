@@ -1,16 +1,24 @@
-# Tavern Mod · 3.1.0 Beta 20
+# Tavern Mod · 3.1.0 Beta 21
 
 Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
 
 ## Скачать
 
 [![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
-[![Скачать модели Blockbench](https://img.shields.io/badge/27_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-20.zip)
+[![Скачать модели Blockbench](https://img.shields.io/badge/28_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-21.zip)
 [![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
 
 Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
 
-[Сборка 3.1.0 Beta 20](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.20-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+[Сборка 3.1.0 Beta 21](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.21-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+
+## Колокольчик таверны
+
+Поставьте колокольчик на барную стойку, стол или сплошной блок. Нажмите ПКМ пустой рукой для звонка. Если держать меню, которое первым открыл хозяин, он получит имя гостя и координаты колокольчика в радиусе 32 блоков. Между уведомлениями одному хозяину проходит не меньше пяти секунд.
+
+Для крафта положите в один столбец сверху вниз кусочек железа, золотой слиток и плиту из тёмного дуба.
+
+![Колокольчик на барной стойке](docs/Service-Bell.png)
 
 ## Настенный фонарь таверны
 
