@@ -59,7 +59,7 @@ public final class Blueprints implements ModInitializer {
         plans.put(item,read(name));
     }
     public void onInitialize(){
-        register("roadside_inn");register("garden_pavilion");register("market_stall");register("coach_house");
+        register("roadside_inn");register("garden_pavilion");register("market_stall");register("coach_house");register("bakery");register("stable");
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath("tavern","tavern"))).register(out->plans.keySet().forEach(i->out.accept(i)));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server->pending.clear());
@@ -98,15 +98,18 @@ public final class Blueprints implements ModInitializer {
             old.origin.equals(origin)&&old.dir==dir&&old.expires>=now;
         if(!confirm){
             pending.put(p,new Mark(plan,level,origin,dir,now+400));
+            outline(level,plan,origin,dir);
+            Sales.msg(p,"plan_preview",2*plan.radius+1,plan.depth,plan.height);
+            return;
+        }
+        place(p,plan,origin,dir);
+    }
+    static void outline(ServerLevel level,Plan plan,BlockPos origin,Direction dir){
             for(int x=-plan.radius;x<=plan.radius;x++)for(int z=0;z<plan.depth;z++){
                 if(Math.abs(x)!=plan.radius&&z!=0&&z!=plan.depth-1)continue;
                 var a=at(origin,dir,x,0,z);
                 level.sendParticles(ParticleTypes.END_ROD,a.getX()+.5,a.getY()+.25,a.getZ()+.5,2,.03,.16,.03,.002);
             }
-            Sales.msg(p,"plan_preview",2*plan.radius+1,plan.depth,plan.height);
-            return;
-        }
-        place(p,plan,origin,dir);
     }
     private static Item tavernItem(String name){
         return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("tavern",name));
@@ -138,8 +141,11 @@ public final class Blueprints implements ModInitializer {
         chest.setChanged();
     }
     static boolean place(ServerPlayer p,Plan plan,BlockPos origin,Direction dir){
+        return p.isCreative() && build(p,plan,origin,dir);
+    }
+    static boolean build(ServerPlayer p,Plan plan,BlockPos origin,Direction dir){
         var l=p.level();
-        if(!p.isCreative()||!p.mayBuild())return false;
+        if(p.isSpectator()||!p.mayBuild())return false;
         var a=at(origin,dir,-plan.radius,0,0);
         var b=at(origin,dir,plan.radius,plan.height-1,plan.depth-1);
         var bounds=new AABB(a).minmax(new AABB(b));

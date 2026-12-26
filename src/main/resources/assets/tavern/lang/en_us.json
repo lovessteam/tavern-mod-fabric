@@ -325,5 +325,18 @@
   "msg.tavern.plan_floor": "Solid ground required at X %s Y %s Z %s",
   "msg.tavern.plan_entity": "Clear players, mobs and items from the area.",
   "msg.tavern.plan_done": "Built • %s blocks",
-  "item.tavern.coach_house_plan": "Blueprint • Golden Key Hotel"
+  "item.tavern.coach_house_plan": "Blueprint • Golden Key Hotel",
+  "till.tavern.build": "Build a tavern",
+  "till.tavern.pick": "%s • %s × %s × %s",
+  "till.tavern.picked": "✓ %s • %s × %s × %s",
+  "till.tavern.material": "%s • %s of %s",
+  "till.tavern.enough": "Ready",
+  "till.tavern.lack": "Missing %s",
+  "till.tavern.bring": "Gather all materials in your inventory",
+  "till.tavern.preview": "Preview in the direction you face",
+  "till.tavern.first": "Click the spyglass first",
+  "till.tavern.construct": "Spend materials and build",
+  "till.tavern.return_build": "Check the %s × %s × %s site. Within 60 s reopen the same register → door → emerald. Place the register on the ground.",
+  "item.tavern.bakery_plan": "Blueprint • Bakery",
+  "item.tavern.stable_plan": "Blueprint • Stable"
 }

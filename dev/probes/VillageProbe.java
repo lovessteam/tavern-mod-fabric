@@ -15,7 +15,7 @@ public class VillageProbe implements ClientModInitializer {
  BlockPos table; boolean started;int snap;volatile int tick;volatile boolean done;
  public void onInitializeClient(){
   ClientTickEvents.END_CLIENT_TICK.register(c->{
-   if(snap<4 && tick>=new int[]{177,266,357,448}[snap]){snap++;net.minecraft.client.Screenshot.grab(c,false);}if(done){c.stop();return;}
+   if(snap<4 && tick>=new int[]{357,446,537,628}[snap]){snap++;net.minecraft.client.Screenshot.grab(c,false);}if(done){c.stop();return;}
    if(!started&&c.gui.screen() instanceof TitleScreen&&c.gui.overlay()==null){
     started=true;System.out.println("PROBE START");
     c.createWorldOpenFlows().createFreshLevel("Test"+System.currentTimeMillis(),new LevelSettings("Test",GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),true,WorldDataConfiguration.DEFAULT),new WorldOptions(21L,false,false),reg->reg.lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),c.gui.screen());
@@ -31,60 +31,74 @@ public class VillageProbe implements ClientModInitializer {
   p.teleportTo(l,table.getX()+.5,table.getY()+3,table.getZ()+.5,java.util.Set.of(),180,5,false);
  }
  if(tick==65){
-  int i=0;
-  for(var entry:Blueprints.plans.entrySet()){
-   var plan=entry.getValue();if(!plan.id().equals("coach_house"))continue;
-   var origin=table.offset(i==0?0:i==1?-18:16,0,0);
-   p.teleportTo(l,origin.getX()+.5,origin.getY()+2,origin.getZ()+.5,java.util.Set.of(),180,10,false);
-   for(int x=-plan.radius()-1;x<=plan.radius()+1;x++)for(int z=-1;z<=plan.depth();z++)
-    l.setBlock(Blueprints.at(origin,Direction.NORTH,x,-1,z),net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(),2,512);
-   var obstacle=origin.north().above();
-   l.setBlock(obstacle,net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.defaultBlockState(),2,512);
-   if(Blueprints.place(p,plan,origin,Direction.NORTH)||!l.getBlockState(obstacle).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK))throw new AssertionError("overlap");
-   l.setBlock(obstacle,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2,512);
-   p.setItemInHand(h,new ItemStack(entry.getKey()));
-   var hit=new BlockHitResult(Vec3.atCenterOf(origin),Direction.UP,origin,false);
-   var cb=UseBlockCallback.EVENT.invoker();cb.interact(p,l,h,hit);
-   if(!l.getBlockState(obstacle).isAir()||!Blueprints.pending.containsKey(p))throw new AssertionError("preview");
-   p.setShiftKeyDown(true);System.out.println("VILLAGE shift "+p.isShiftKeyDown()+" dir "+p.getDirection());cb.interact(p,l,h,hit);p.setShiftKeyDown(false); if(l.getBlockState(obstacle).isAir()){System.out.println("VILLAGE blocked "+l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,new AABB(origin).inflate(16)));}
-   for(var piece:plan.blocks()){
-    var pos=Blueprints.at(origin,Direction.NORTH,piece.x(),piece.y(),piece.z());
-    if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("missing "+piece+" at "+pos);
+  p.teleportTo(l,table.getX()+.5,table.getY()+1,table.getZ()+2.5,java.util.Set.of(),180,5,false);
+  p.setGameMode(GameType.SURVIVAL);
+  l.setBlock(table.above(),Decor.till.defaultBlockState(),2,512);
+  openBuild(p);
+  for(int j=1;j<=6;j++){
+   click(p,j);
+   if(((TillMenu)p.containerMenu).choice!=j-1)throw new AssertionError("selection");
+  }
+  click(p,1);click(p,38);openBuild(p);click(p,2);click(p,42);click(p,1);click(p,42);
+  if(p.containerMenu instanceof TillMenu==false||!l.isEmptyBlock(table.above().north(2)))throw new AssertionError("free build");
+  for(int j=0;j<6;j++)p.getInventory().setItem(9+j,new ItemStack(TillMenu.materials[j],TillMenu.prices[0][j]));
+  p.getInventory().setItem(9,new ItemStack(Items.SPRUCE_LOG,31));
+  p.getInventory().setItem(20,new ItemStack(Items.SPRUCE_LOG,35));
+  l.setBlock(table.above().north(2),net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.defaultBlockState(),2,512);
+  click(p,42);
+  if(p.getInventory().getItem(9).getCount()!=31||!l.getBlockState(table.above().north(2)).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK))throw new AssertionError("blocked");
+  l.setBlock(table.above().north(2),net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2,512);
+  openBuild(p);click(p,38);openBuild(p);
+  System.out.println("VILLAGE no free build, blocked site safe");
+ }
+ if(tick==310){p.closeContainer();openBuild(p);} if(tick==372){if(!(p.containerMenu instanceof TillMenu))openBuild(p);click(p,38);}
+ if(tick==460){
+  openBuild(p);click(p,42);
+  for(int i=9;i<=14;i++)if(!p.getInventory().getItem(i).isEmpty())throw new AssertionError("payment "+i);
+  if(p.getInventory().getItem(20).getCount()!=2)throw new AssertionError("change");
+  for(var plan:Blueprints.plans.values())if(plan.id().equals("roadside_inn"))for(var piece:plan.blocks()){
+   var pos=Blueprints.at(table.north(),Direction.NORTH,piece.x(),piece.y(),piece.z());
+   if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("lost "+piece);
+  }
+  System.out.println("VILLAGE survival build and split payment OK");
+  for(int i=1;i<6;i++){
+   var t=table.east(20).above(18*i);
+   for(int x=-9;x<=9;x++)for(int d=0;d<=17;d++)l.setBlock(t.offset(x,0,-d),net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(),2,512);
+   l.setBlock(t.above(),Decor.till.defaultBlockState(),2,512);
+   p.teleportTo(l,t.getX()+.5,t.getY()+1,t.getZ()+.5,java.util.Set.of(),180,5,false);
+   for(int j=0;j<6;j++){
+    int n=TillMenu.prices[i][j];
+    p.getInventory().setItem(9+j,new ItemStack(TillMenu.materials[j],Math.min(64,n)));
+    p.getInventory().setItem(21+j,new ItemStack(TillMenu.materials[j],Math.max(0,n-64)));
    }
-   System.out.println("VILLAGE OK "+plan.id()+" "+plan.blocks().size());i++;
+   TillMenu.open(p,t.above());click(p,8);click(p,i+1);click(p,38);
+   TillMenu.open(p,t.above());click(p,8);
+   var m=(TillMenu)p.containerMenu;
+   if(m.choice!=i)throw new AssertionError("wrong site");
+   var a=m.plan();click(p,42);
+   for(var q:a.blocks())if(!l.getBlockState(Blueprints.at(t.north(),Direction.NORTH,q.x(),q.y(),q.z())).is(q.state().getBlock()))throw new AssertionError("missing "+a.id()+" "+q);
+   System.out.println("VILLAGE OK "+a.id());
   }
-  p.setItemInHand(h,ItemStack.EMPTY);
+  p.setGameMode(GameType.CREATIVE);
+  photo(p,5,6,12,165,8);
  }
- if(tick==85)for(var plan:Blueprints.plans.values())if(plan.id().equals("coach_house"))for(var piece:plan.blocks()){
-  var pos=Blueprints.at(table,Direction.NORTH,piece.x(),piece.y(),piece.z());
-  if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("lost "+piece);
- }
- if(tick==90){
-  int checked=0;
-  for(var plan:Blueprints.plans.values())if(plan.id().equals("coach_house"))for(var piece:plan.blocks()){
-   if(!piece.state().is(net.minecraft.world.level.block.Blocks.CHEST))continue;
-   var pos=Blueprints.at(table,Direction.NORTH,piece.x(),piece.y(),piece.z());
-   var chest=(Container)l.getBlockEntity(pos);
-   int stacks=0;
-   for(int j=0;j<chest.getContainerSize();j++)if(!chest.getItem(j).isEmpty())stacks++;
-   if(stacks<3||!l.isEmptyBlock(pos.above()))throw new AssertionError("bad loot "+pos);
-   System.out.println("VILLAGE chest "+pos+" stacks "+stacks);checked++;
-  }
-  if(checked!=6)throw new AssertionError("chests "+checked);
- }
- if(tick==80)photo(p,3.2,7.05,-5,270,18);
- if(tick==192)p.openMenu((MenuProvider)l.getBlockEntity(Blueprints.at(table,Direction.NORTH,6,6,4)));
- if(tick==270)p.closeContainer();
- if(tick==280)photo(p,0,7.15,-3,180,7);
- if(tick==372)photo(p,3.2,7.25,-5,246,14);
- if(tick>470)done=true;
+ if(tick==552)photo(p,0,2,-4,180,4);
+ if(tick>650)done=true;
  }catch(Throwable e){e.printStackTrace();done=true;}
  });}
+ void openBuild(net.minecraft.server.level.ServerPlayer p){
+  TillMenu.open(p,table.above());click(p,8);
+ }
+ void click(net.minecraft.server.level.ServerPlayer p,int slot){
+  ((TillMenu)p.containerMenu).clicked(slot,0,net.minecraft.world.inventory.ContainerInput.PICKUP,p);
+ }
  void photo(net.minecraft.server.level.ServerPlayer p,double x,double y,double z,float yaw,float pitch){
   p.getAbilities().flying=true;p.onUpdateAbilities();
   p.teleportTo(p.level(),table.getX()+.5+x,table.getY()+y,table.getZ()+.5+z,java.util.Set.of(),yaw,pitch,false);
  }
 }
+
+
 
 
 

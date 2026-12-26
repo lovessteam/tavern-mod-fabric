@@ -100,10 +100,89 @@ final class TillMenu extends ChestMenu {
   else if(slot==42)page++;
   else if(slot>=0&&slot<36&&slot%9==7&&shown[slot/9]!=null)Orders.mark(owner,shown[slot/9]);
  }
+ boolean construction;
+ static final Item[] materials={Items.SPRUCE_LOG,Items.COBBLESTONE,Items.GLASS,Items.IRON_INGOT,Items.GOLD_INGOT,Items.COAL};
+ static final String[] buildings={"roadside_inn","garden_pavilion","market_stall","coach_house","bakery","stable"};
+ static final int[][] prices={{64,64,32,16,8,16},{32,24,0,6,2,4},{16,12,0,4,2,2},{128,96,48,32,16,32},{44,48,12,10,4,16},{36,20,0,6,0,4}};
+ int choice;
+ int[] needed=prices[0];
+ Blueprints.Plan plan(){
+  return Blueprints.plans.values().stream().filter(a->a.id().equals(buildings[choice])).findFirst().orElseThrow();
+ }
+ void choose(int i){choice=i;needed=prices[i];}
+ void startBuild(){
+  selected=-1;construction=true;
+  var mark=sites.get(owner);
+  if(mark!=null)for(int i=0;i<buildings.length;i++)if(buildings[i].equals(mark.plan().id()))choose(i);
+  if(site()==null)choose(0);
+ }
+ static final java.util.Map<Player,Blueprints.Mark> sites=new java.util.WeakHashMap<>();
+ int stock(int i,boolean spend){
+  var inv=owner.getInventory();
+  int total=0;
+  for(int j=0;j<36;j++){
+   var stack=inv.getItem(j);
+   if(!stack.is(materials[i])||stack.has(DataComponents.CUSTOM_NAME))continue;
+   int take=Math.min(needed[i]-total,stack.getCount());
+   total+=take;
+   if(spend)stack.shrink(take);
+   if(total==needed[i])break;
+  }
+  return total;
+ }
+ Blueprints.Mark site(){
+  var mark=sites.get(owner);
+  return mark!=null&&mark.plan()==plan()&&mark.world()==level&&mark.expires()>=level.getGameTime()
+    &&mark.origin().equals(till.below().relative(mark.dir()))?mark:null;
+ }
+ void drawBuild(){
+  for(int j=0;j<buildings.length;j++){
+   String name=buildings[j];
+   var entry=Blueprints.plans.entrySet().stream().filter(e->e.getValue().id().equals(name)).findFirst().orElseThrow();
+   var a=entry.getValue();
+   button(j+1,entry.getKey(),1,j==choice?"picked":"pick",new ItemStack(entry.getKey()).getHoverName(),a.radius()*2+1,a.depth(),a.height());
+  }
+  var a=plan();
+  button(31,Items.MAP,1,"picked",Component.translatable("item.tavern."+a.id()+"_plan"),a.radius()*2+1,a.depth(),a.height());
+  boolean ready=true;
+  for(int i=0;i<needed.length;i++){
+   if(needed[i]==0)continue;
+   int have=stock(i,false),slot=10+i+(i>=3?1:0);
+   boolean ok=have==needed[i];ready&=ok;
+   button(slot,materials[i],needed[i],"material",new ItemStack(materials[i]).getHoverName(),have,needed[i]);
+   button(slot+9,ok?Items.SLIME_BALL:Items.REDSTONE,ok?1:needed[i]-have,ok?"enough":"lack",needed[i]-have);
+  }
+  button(36,Items.OAK_DOOR,1,"back");
+  button(38,Items.SPYGLASS,1,"preview");
+  button(42,ready&&site()!=null?Items.EMERALD:Items.BARRIER,1,!ready?"bring":site()==null?"first":"construct");
+ }
+ void buildClick(int slot){
+  if(slot>=1&&slot<=buildings.length){choose(slot-1);return;}
+  if(slot==36){construction=false;return;}
+  if(!(owner instanceof net.minecraft.server.level.ServerPlayer p)||!p.mayBuild()||!level.mayInteract(p,till))return;
+  if(slot==38){
+   var plan=plan();
+   var dir=p.getDirection();var origin=till.below().relative(dir);
+   sites.put(p,new Blueprints.Mark(plan,p.level(),origin,dir,level.getGameTime()+1200));
+   p.closeContainer();
+   Blueprints.outline(p.level(),plan,origin,dir);
+   p.sendSystemMessage(text("return_build",plan.radius()*2+1,plan.depth(),plan.height()));
+  }else if(slot==42){
+   var mark=site();
+   if(mark==null){p.sendSystemMessage(text("first"));return;}
+   for(int i=0;i<needed.length;i++)if(stock(i,false)<needed[i]){p.sendSystemMessage(text("bring"));return;}
+   sites.remove(p);
+   p.closeContainer();
+   if(Blueprints.build(p,mark.plan(),mark.origin(),mark.dir())){
+    for(int i=0;i<needed.length;i++)stock(i,true);
+    p.getInventory().setChanged();
+   }
+  }
+ }
  void refresh(){
   UUID u=owner.getUUID();
   int food=TavernEconomy.foodPrice(u), drink=TavernEconomy.drinkPrice(u);
-  getContainer().clearContent();if(current!=null){if(Checkout.list(owner).contains(current)){current.draw(this);return;}current=null;}if(page>=0){tickets();return;}dashboard(u);button(26,Items.CHEST,Math.max(1,Checkout.list(owner).size()),"cart",Checkout.list(owner).size());button(16,GuestMenu.book,1,"menu");button(7,Items.COMPASS,Math.max(1,Orders.list(owner).size()),"queue",Orders.list(owner).size());
+  getContainer().clearContent();if(construction){drawBuild();return;}if(current!=null){if(Checkout.list(owner).contains(current)){current.draw(this);return;}current=null;}if(page>=0){tickets();return;}dashboard(u);button(8,Items.SPRUCE_DOOR,1,"build");button(26,Items.CHEST,Math.max(1,Checkout.list(owner).size()),"cart",Checkout.list(owner).size());button(16,GuestMenu.book,1,"menu");button(7,Items.COMPASS,Math.max(1,Orders.list(owner).size()),"queue",Orders.list(owner).size());
   button(1,ModItems.MEAT_PIE,1,"meal",food);
   button(10,ModItems.ALE,1,"drink",drink);
   for(int j:new int[]{0,9}){
@@ -123,6 +202,11 @@ final class TillMenu extends ChestMenu {
  @Override public void clicked(int slot,int mouse,ContainerInput mode,Player p){
   if(!stillValid(p))return;
   if(mode==ContainerInput.PICKUP&&mouse==0&&getCarried().isEmpty()){
+   if(construction||slot==8&&page<0&&current==null){
+    if(construction)buildClick(slot);else startBuild();
+    if(p.containerMenu==this){refresh();broadcastFullState();sendAllDataToRemote();}
+    return;
+   }
    if(current!=null||slot==26&&page<0){selected=-1;if(current!=null)current.click(this,slot);else {var orders=Checkout.list(owner);if(!orders.isEmpty())current=orders.getFirst();else Sales.msg(owner,"none");}refresh();broadcastFullState();sendAllDataToRemote();return;}if(page>=0){browse(slot);if(p.containerMenu==this){refresh();broadcastFullState();sendAllDataToRemote();}return;}if(slot==16){GuestMenu.open(owner,owner.getUUID(),owner.getName().getString());return;}if(slot==7){selected=-1;page=0;refresh();broadcastFullState();sendAllDataToRemote();return;}select(slot);if(slot==25){Sales.msg(p,"sell_hint");Sales.msg(p,"how");}
    if(slot>=0&&slot<18){
     int delta=switch(slot%9){case 2->-5;case 3->-1;case 5->1;case 6->5;default->0;};
@@ -137,6 +221,7 @@ final class TillMenu extends ChestMenu {
   refresh();broadcastFullState();sendAllDataToRemote();
  }
 }
+
 
 
 

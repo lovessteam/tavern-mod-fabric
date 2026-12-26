@@ -325,5 +325,18 @@
   "msg.tavern.plan_floor": "Требуется твёрдое основание. X %s Y %s Z %s",
   "msg.tavern.plan_entity": "Уберите с площадки игроков, мобов и предметы.",
   "msg.tavern.plan_done": "Постройка готова • %s блоков",
-  "item.tavern.coach_house_plan": "Чертёж • Гостиница «Золотой ключ»"
+  "item.tavern.coach_house_plan": "Чертёж • Гостиница «Золотой ключ»",
+  "till.tavern.build": "Построить таверну",
+  "till.tavern.pick": "%s • %s × %s × %s",
+  "till.tavern.picked": "✓ %s • %s × %s × %s",
+  "till.tavern.material": "%s • %s из %s",
+  "till.tavern.enough": "Собрано",
+  "till.tavern.lack": "Не хватает %s",
+  "till.tavern.bring": "Соберите все материалы в инвентаре",
+  "till.tavern.preview": "Показать границы по направлению взгляда",
+  "till.tavern.first": "Сначала нажмите на подзорную трубу",
+  "till.tavern.construct": "Потратить материалы и построить",
+  "till.tavern.return_build": "Проверьте границы %s × %s × %s. За 60 с откройте ту же кассу → дверь → изумруд. Касса должна стоять на земле.",
+  "item.tavern.bakery_plan": "Чертёж • Пекарня",
+  "item.tavern.stable_plan": "Чертёж • Конюшня"
 }
