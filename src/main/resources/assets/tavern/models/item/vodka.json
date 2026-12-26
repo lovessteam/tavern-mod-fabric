@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"tavern:item/vodka"}}
+{"gui_light":"front","textures":{"glass":"tavern:item/tavern_photo_atlas","particle":"#glass"},"elements":[{"from":[5.20235,0.15,7.99],"to":[10.79765,15.85,8.01],"faces":{"south":{"texture":"#glass","uv":[11.453125,10.671875,13.640625,15.890625]},"north":{"texture":"#glass","uv":[11.453125,10.671875,13.640625,15.890625]}}}]}

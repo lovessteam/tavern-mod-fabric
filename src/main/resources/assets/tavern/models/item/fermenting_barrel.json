@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "tavern:block/barrel_side"
-  }
-}
+{"parent":"tavern:block/fermenting_barrel"}

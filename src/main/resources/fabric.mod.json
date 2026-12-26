@@ -2,12 +2,15 @@
   "schemaVersion": 1,
   "id": "tavern",
   "version": "${version}",
-  "name": "Tavern Mod 3.0.4",
+  "name": "Tavern Mod 3.1.0 Beta 17",
   "description": "A Minecraft tavern-themed mod.",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "ru.tavernmod.TavernMod"
+      "ru.tavernmod.Extra",
+      "ru.tavernmod.TavernMod",
+      "ru.tavernmod.Specials",
+      "ru.tavernmod.Decor$Init"
     ],
     "client": [
       "ru.tavernmod.TavernClient"

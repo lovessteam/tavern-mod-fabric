@@ -1,0 +1,1 @@
+{"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": "tavern:item/mulled_wine"}}], "fallback": {"type": "minecraft:model", "model": "tavern:item/mulled_wine_3d"}}}

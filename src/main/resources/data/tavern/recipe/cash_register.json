@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "building", "pattern": [" G ", "IRI", "PCP"], "key": {"G": "minecraft:gold_ingot", "I": "minecraft:iron_ingot", "R": "minecraft:redstone", "P": "minecraft:dark_oak_planks", "C": "minecraft:chest"}, "result": {"id": "tavern:cash_register", "count": 1}}

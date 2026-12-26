@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["CIC", "III", "C C"], "key": {"C": "minecraft:candle", "I": "minecraft:iron_ingot"}, "result": {"id": "tavern:chandelier", "count": 1}}

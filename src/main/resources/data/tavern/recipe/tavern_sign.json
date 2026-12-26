@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "building", "pattern": ["G G", "PTP"], "key": {"P": "minecraft:dark_oak_planks", "T": "minecraft:oak_sign", "G": "minecraft:gold_nugget"}, "result": {"id": "tavern:tavern_sign", "count": 1}}

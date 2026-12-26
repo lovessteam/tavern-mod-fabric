@@ -1,0 +1,1 @@
+{"gui_light":"front","textures":{"glass":"tavern:item/tavern_photo_atlas","particle":"#glass"},"elements":[{"from":[6.36081,0.15,7.99],"to":[9.63919,15.85,8.01],"faces":{"south":{"texture":"#glass","uv":[0.046875,0.046875,2.234375,5.265625]},"north":{"texture":"#glass","uv":[0.046875,0.046875,2.234375,5.265625]}}}]}

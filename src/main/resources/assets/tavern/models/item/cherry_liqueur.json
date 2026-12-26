@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"tavern:item/cherry_liqueur"}}
+{"gui_light":"front","textures":{"glass":"tavern:item/tavern_photo_atlas","particle":"#glass"},"elements":[{"from":[5.2682,0.15,7.99],"to":[10.7318,15.85,8.01],"faces":{"south":{"texture":"#glass","uv":[13.734375,0.046875,15.921875,5.265625]},"north":{"texture":"#glass","uv":[13.734375,0.046875,15.921875,5.265625]}}}]}

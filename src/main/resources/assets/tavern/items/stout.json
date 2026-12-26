@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "tavern:item/stout"
-  }
-}
+{"model": {"type": "minecraft:select", "property": "minecraft:display_context", "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": "tavern:item/stout"}}], "fallback": {"type": "minecraft:model", "model": "tavern:item/stout_3d"}}}

@@ -58,6 +58,7 @@ tasks.named("processResources", ProcessResources).configure {
     doLast {
         def itemDir = new File(destinationDir, "assets/tavern/textures/item")
         fileTree(itemDir).matching { include "**/*.png" }.files.each { File texture ->
+            if (texture.name == "tavern_photo_atlas.png") return
             def image = javax.imageio.ImageIO.read(texture)
             if (image == null) {
                 logger.warn("Cannot decode texture: ${texture.name}")

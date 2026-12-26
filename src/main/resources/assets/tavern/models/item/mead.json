@@ -1,1 +1,1 @@
-{"parent":"minecraft:item/generated","textures":{"layer0":"tavern:item/mead"}}
+{"gui_light":"front","textures":{"glass":"tavern:item/tavern_photo_atlas","particle":"#glass"},"elements":[{"from":[5.47139,0.15,7.99],"to":[10.52861,15.85,8.01],"faces":{"south":{"texture":"#glass","uv":[9.171875,5.359375,11.359375,10.578125]},"north":{"texture":"#glass","uv":[9.171875,5.359375,11.359375,10.578125]}}}]}
