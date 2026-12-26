@@ -1,0 +1,1 @@
+{"gui_light":"front","textures":{"card":"tavern:item/playing_cards","particle":"#card"},"elements":[{"from":[0,0,7.99],"to":[16,16,8.01],"faces":{"north":{"uv":[14.0,8.0,16.0,10.0],"texture":"#card"},"south":{"uv":[14.0,8.0,16.0,10.0],"texture":"#card"}}}]}
