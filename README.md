@@ -1,6 +1,18 @@
 # Tavern Mod · 3.1.0 Beta 17
 
-Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. В Beta 13 гость может отправить весь заказ продавцу и оплатить его за один раз.
+Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
+
+## Скачать
+
+[![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
+[![Скачать модели Blockbench](https://img.shields.io/badge/24_модели_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-17.zip)
+[![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
+
+Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
+
+[Сборка 3.1.0 Beta 17](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.17-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+
+## Меню в игре
 
 В руке меню выглядит как книга с кожаной обложкой, золотой кружкой и закладкой. Проект обложки — Tavern-Menu-17.bbmodel.
 
@@ -14,7 +26,7 @@
 
 1. Закройте игру. Перед обновлением сохраните копию мира.
 2. Уберите предыдущий JAR Tavern из папки **mods** нужного профиля.
-3. Положите в **mods** файл **Tavern-3.1.0-beta.17-Fabric.jar** и Fabric API. Запустите профиль Fabric. Для игры по сети установите одинаковую сборку на сервере и у игроков.
+3. Положите в **mods** один скачанный JAR мода Tavern и Fabric API. Запустите профиль Fabric. Для игры по сети установите одинаковую сборку на сервере и у игроков.
 
 ## Первый заказ вдвоём
 
@@ -41,7 +53,7 @@
 
 - Сверьте координаты кассы с сообщением в чате.
 - Проверьте количество монет у гостя и все позиции у продавца. Используйте обычные предметы без переименования и других изменений.
-- Освободите место в обоих инвентарях. Если обмен целиком невозможен, товары и монеты останутся у владельцев.
+- Освободите место в обоих инвентарях. Если обмен целиком невозможен, товары и монеты останутся у владельцев.
 
 ## Рецепт кассы
 
@@ -55,10 +67,9 @@
 
 ## Модель для Blockbench
 
-Откройте отдельный файл **cash_register.bbmodel** в Blockbench. Он содержит 42 куба и 7 встроенных текстур. Для игры достаточно JAR и зависимостей. Изменения в проекте Blockbench не попадают в установленный мод автоматически.
+Откройте отдельный файл **cash_register.bbmodel** в Blockbench. Он содержит 42 куба и 7 встроенных текстур. Для игры достаточно JAR и зависимостей. Изменения в проекте Blockbench не попадают в установленный мод автоматически.
 
-
-[Download Beta 17](dist/Tavern-3.1.0-beta.17-Fabric.jar?raw=true) | [Blockbench](blockbench/) | [3.0.4 RU / EN](docs/README-3.0.4.md)
+[Инструкция к версии 3.0.4 на русском и английском](docs/README-3.0.4.md)
 
 ![Menu](docs/Menu-16.png)
 
