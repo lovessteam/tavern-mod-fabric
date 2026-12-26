@@ -59,8 +59,22 @@ public class VillageProbe implements ClientModInitializer {
   var pos=Blueprints.at(table,Direction.NORTH,piece.x(),piece.y(),piece.z());
   if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("lost "+piece);
  }
- if(tick==80)photo(p,8,8,16,161,7);
- if(tick==192)photo(p,0,2.1,-3,180,4);
+ if(tick==90){
+  int checked=0;
+  for(var plan:Blueprints.plans.values())if(plan.id().equals("coach_house"))for(var piece:plan.blocks()){
+   if(!piece.state().is(net.minecraft.world.level.block.Blocks.CHEST))continue;
+   var pos=Blueprints.at(table,Direction.NORTH,piece.x(),piece.y(),piece.z());
+   var chest=(Container)l.getBlockEntity(pos);
+   int stacks=0;
+   for(int j=0;j<chest.getContainerSize();j++)if(!chest.getItem(j).isEmpty())stacks++;
+   if(stacks<3||!l.isEmptyBlock(pos.above()))throw new AssertionError("bad loot "+pos);
+   System.out.println("VILLAGE chest "+pos+" stacks "+stacks);checked++;
+  }
+  if(checked!=6)throw new AssertionError("chests "+checked);
+ }
+ if(tick==80)photo(p,3.2,7.05,-5,270,18);
+ if(tick==192)p.openMenu((MenuProvider)l.getBlockEntity(Blueprints.at(table,Direction.NORTH,6,6,4)));
+ if(tick==270)p.closeContainer();
  if(tick==280)photo(p,0,7.15,-3,180,7);
  if(tick==372)photo(p,3.2,7.25,-5,246,14);
  if(tick>470)done=true;

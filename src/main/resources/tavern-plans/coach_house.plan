@@ -277,6 +277,7 @@
 -2 1 12 tavern:bar_counter SOUTH
 7 1 12 minecraft:stone_bricks
 -7 1 11 minecraft:dark_oak_log
+-6 1 11 minecraft:chest EAST
 7 1 11 minecraft:dark_oak_log
 -7 1 10 minecraft:stone_bricks
 7 1 10 minecraft:stone_bricks
@@ -288,6 +289,7 @@
 -7 1 8 minecraft:dark_oak_log
 7 1 8 minecraft:dark_oak_log
 -7 1 7 minecraft:stone_bricks
+-6 1 7 minecraft:chest EAST
 -1 1 7 minecraft:spruce_stairs NORTH
 0 1 7 minecraft:spruce_stairs NORTH
 1 1 7 minecraft:spruce_stairs NORTH
@@ -727,10 +729,12 @@
 6 6 10 minecraft:barrel
 7 6 10 minecraft:smooth_sandstone
 -7 6 9 minecraft:smooth_sandstone
+-6 6 9 minecraft:chest EAST
 -4 6 9 minecraft:blue_carpet
 -2 6 9 minecraft:spruce_planks
 2 6 9 minecraft:spruce_planks
 4 6 9 minecraft:blue_carpet
+6 6 9 minecraft:chest WEST
 7 6 9 minecraft:smooth_sandstone
 -7 6 8 minecraft:dark_oak_log
 -3 6 8 minecraft:bookshelf
@@ -778,6 +782,7 @@
 6 6 5 minecraft:barrel
 7 6 5 minecraft:dark_oak_log
 -7 6 4 minecraft:smooth_sandstone
+-6 6 4 minecraft:chest EAST
 -4 6 4 minecraft:red_carpet
 -2 6 4 minecraft:spruce_planks
 -1 6 4 minecraft:red_carpet
@@ -785,6 +790,7 @@
 1 6 4 minecraft:red_carpet
 2 6 4 minecraft:spruce_planks
 4 6 4 minecraft:red_carpet
+6 6 4 minecraft:chest WEST
 7 6 4 minecraft:smooth_sandstone
 -7 6 3 minecraft:smooth_sandstone
 -3 6 3 minecraft:bookshelf

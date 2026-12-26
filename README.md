@@ -1,20 +1,24 @@
-# Tavern Mod · 3.1.0 Beta 25
+# Tavern Mod · 3.1.0 Beta 26
 
 Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
 
 ## Скачать
 
 [![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
-[![Скачать модели Blockbench](https://img.shields.io/badge/35_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-25.zip)
+[![Скачать модели Blockbench](https://img.shields.io/badge/35_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-26.zip)
 [![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
 
 Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
 
-[Сборка 3.1.0 Beta 25](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.25-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+[Сборка 3.1.0 Beta 26](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.26-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
 
 ## Гостиница «Золотой ключ»
 
 ![Гостиница](docs/Coach-House.png)
+
+![Сундук в номере](docs/Hotel-Loot.png)
+
+В новой гостинице **шесть сундуков**. В каждом номере есть дорожные припасы и шанс найти изумруд. За стойкой лежат монеты таверны, а на кухне — продукты и тавернное рагу. Содержимое выбирается один раз при строительстве. Уже построенные гостиницы остаются без изменений.
 
 От входа пройдите прямо к лестнице. На втором этаже расположены четыре номера с кроватями и общий балкон. Для быстрого доступа к чертежу используйте `/give @s tavern:coach_house_plan` в творческом режиме.
 

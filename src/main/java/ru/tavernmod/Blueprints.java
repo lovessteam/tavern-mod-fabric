@@ -108,6 +108,35 @@ public final class Blueprints implements ModInitializer {
         }
         place(p,plan,origin,dir);
     }
+    private static Item tavernItem(String name){
+        return BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("tavern",name));
+    }
+    private static void stockHotelChest(net.minecraft.world.level.block.entity.ChestBlockEntity chest,
+                                        Piece piece,net.minecraft.util.RandomSource rng){
+        if(!chest.isEmpty())return;
+        List<ItemStack> loot=new ArrayList<>();
+        if(piece.y==6){
+            loot.add(new ItemStack(rng.nextBoolean()?Items.BREAD:Items.APPLE,1+rng.nextInt(3)));
+            loot.add(new ItemStack(rng.nextBoolean()?Items.TORCH:Items.PAPER,2+rng.nextInt(4)));
+            loot.add(new ItemStack(tavernItem("tavern_coin"),1+rng.nextInt(3)));
+            if(rng.nextInt(8)==0)loot.add(new ItemStack(Items.EMERALD));
+        }else if(piece.z==7){
+            loot.add(new ItemStack(tavernItem("tavern_coin"),8+rng.nextInt(13)));
+            loot.add(new ItemStack(Items.PAPER,2+rng.nextInt(5)));
+            loot.add(new ItemStack(rng.nextBoolean()?Items.BOOK:Items.FEATHER));
+        }else{
+            loot.add(new ItemStack(tavernItem("tavern_stew")));
+            loot.add(new ItemStack(Items.BAKED_POTATO,2+rng.nextInt(5)));
+            loot.add(new ItemStack(rng.nextBoolean()?Items.COOKED_CHICKEN:Items.COOKED_BEEF,1+rng.nextInt(3)));
+            loot.add(new ItemStack(Items.CARROT,2+rng.nextInt(4)));
+        }
+        for(var stack:loot){
+            int slot=rng.nextInt(chest.getContainerSize());
+            while(!chest.getItem(slot).isEmpty())slot=(slot+1)%chest.getContainerSize();
+            chest.setItem(slot,stack);
+        }
+        chest.setChanged();
+    }
     static boolean place(ServerPlayer p,Plan plan,BlockPos origin,Direction dir){
         var l=p.level();
         if(!p.isCreative()||!p.mayBuild())return false;
@@ -139,6 +168,15 @@ public final class Blueprints implements ModInitializer {
                 Sales.msg(p,"plan_busy",pos.getX(),pos.getY(),pos.getZ());return false;
             }
             written.add(pos);
+        }
+        // Stock chests only after the entire structure has succeeded.
+        if(plan.id.equals("coach_house")){
+            for(var piece:plan.blocks){
+                if(!piece.state.is(Blocks.CHEST))continue;
+                var pos=at(origin,dir,piece.x,piece.y,piece.z);
+                if(l.getBlockEntity(pos) instanceof net.minecraft.world.level.block.entity.ChestBlockEntity chest)
+                    stockHotelChest(chest,piece,l.getRandom());
+            }
         }
         Sales.msg(p,"plan_done",written.size());
         Ambience.sound(l,origin,net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,.65f,.92f);
