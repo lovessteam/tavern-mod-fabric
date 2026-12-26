@@ -314,5 +314,15 @@
   "block.tavern.dish_shelf": "Полка для посуды",
   "msg.tavern.shelf_empty": "Поставьте на полку деревянные миски.",
   "msg.tavern.shelf_full": "На полке уже восемь мисок.",
-  "msg.tavern.bowl_custom": "Подходят только обычные миски без изменений."
+  "msg.tavern.bowl_custom": "Подходят только обычные миски без изменений.",
+  "item.tavern.roadside_inn_plan": "Чертёж • Придорожный трактир",
+  "item.tavern.garden_pavilion_plan": "Чертёж • Летняя беседка",
+  "item.tavern.market_stall_plan": "Чертёж • Торговая лавка",
+  "msg.tavern.plan_creative": "Чертежи доступны в творческом режиме.",
+  "msg.tavern.plan_top": "Нажмите на верхнюю грань блока перед входом.",
+  "msg.tavern.plan_preview": "Площадка %s × %s, высота %s. Shift + ПКМ по тому же блоку за 20 с для постройки.",
+  "msg.tavern.plan_busy": "Место недоступно или занято. X %s Y %s Z %s",
+  "msg.tavern.plan_floor": "Требуется твёрдое основание. X %s Y %s Z %s",
+  "msg.tavern.plan_entity": "Уберите с площадки игроков, мобов и предметы.",
+  "msg.tavern.plan_done": "Постройка готова • %s блоков"
 }

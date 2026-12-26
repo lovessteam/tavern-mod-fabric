@@ -1,16 +1,36 @@
-# Tavern Mod · 3.1.0 Beta 23
+# Tavern Mod · 3.1.0 Beta 24
 
 Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
 
 ## Скачать
 
 [![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
-[![Скачать модели Blockbench](https://img.shields.io/badge/31_модель_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-23.zip)
+[![Скачать модели Blockbench](https://img.shields.io/badge/34_модели_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-24.zip)
 [![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
 
 Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
 
-[Сборка 3.1.0 Beta 23](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.23-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+[Сборка 3.1.0 Beta 24](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.24-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+
+## Готовые постройки
+
+![Придорожный трактир](docs/Roadside-Inn.png)
+
+[Зал трактира](docs/Inn-Interior.png) · [Беседка](docs/Garden-Pavilion.png) · [Лавка](docs/Market-Stall.png)
+
+В творческом режиме откройте вкладку Tavern и выберите чертёж. Размеры указаны в блоках от левого края до правого, от входа до задней стены и от пола до крыши.
+
+| Чертёж | Ширина × глубина × высота | Внутри |
+|---|---|---|
+| Придорожный трактир | 15 × 13 × 11 | Обеденный зал, бар с кассой, кухня с печью, полкой и подносом |
+| Летняя беседка | 11 × 11 × 9 | Четыре обеденных стола, открытая стойка, фонари |
+| Торговая лавка | 9 × 7 × 6 | Полосатый навес, прилавок, касса и колокольчик |
+
+1. Выберите ровную площадку с твёрдым основанием. Очистите весь объём постройки, включая траву и снег над землёй.
+2. Встаньте перед площадкой и смотрите в сторону будущего здания. Нажмите ПКМ по верху блока прямо перед серединой входа. Первый ряд здания начнётся на один блок дальше. Частицы покажут границу площадки.
+3. В течение 20 секунд нажмите Shift + ПКМ по тому же блоку, сохранив направление. Для отмены не подтверждайте установку.
+
+Если внутри есть блоки или сущности, строительство не начнётся. Мод не выравнивает землю. Перед подтверждением проверьте границы, автоматической отмены постройки нет.
 
 ## Полка для посуды
 

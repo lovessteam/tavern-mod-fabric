@@ -314,5 +314,15 @@
   "block.tavern.dish_shelf": "Dish Shelf",
   "msg.tavern.shelf_empty": "Place wooden bowls on this shelf.",
   "msg.tavern.shelf_full": "The shelf holds eight bowls.",
-  "msg.tavern.bowl_custom": "Only unmodified bowls can be stored."
+  "msg.tavern.bowl_custom": "Only unmodified bowls can be stored.",
+  "item.tavern.roadside_inn_plan": "Blueprint • Roadside Inn",
+  "item.tavern.garden_pavilion_plan": "Blueprint • Garden Pavilion",
+  "item.tavern.market_stall_plan": "Blueprint • Market Stall",
+  "msg.tavern.plan_creative": "Blueprints require Creative mode.",
+  "msg.tavern.plan_top": "Use the top face of the block before the entrance.",
+  "msg.tavern.plan_preview": "Area %s × %s, height %s. Sneak and use the same block within 20 s to build.",
+  "msg.tavern.plan_busy": "Blocked or inaccessible at X %s Y %s Z %s",
+  "msg.tavern.plan_floor": "Solid ground required at X %s Y %s Z %s",
+  "msg.tavern.plan_entity": "Clear players, mobs and items from the area.",
+  "msg.tavern.plan_done": "Built • %s blocks"
 }

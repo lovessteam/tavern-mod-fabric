@@ -1,0 +1,186 @@
+4 7 6
+-4 0 6 minecraft:stone_bricks
+-3 0 6 minecraft:stone_bricks
+-2 0 6 minecraft:stone_bricks
+-1 0 6 minecraft:stone_bricks
+0 0 6 minecraft:stone_bricks
+1 0 6 minecraft:stone_bricks
+2 0 6 minecraft:stone_bricks
+3 0 6 minecraft:stone_bricks
+4 0 6 minecraft:stone_bricks
+-4 0 5 minecraft:stone_bricks
+-3 0 5 minecraft:spruce_planks
+-2 0 5 minecraft:spruce_planks
+-1 0 5 minecraft:spruce_planks
+0 0 5 minecraft:spruce_planks
+1 0 5 minecraft:spruce_planks
+2 0 5 minecraft:spruce_planks
+3 0 5 minecraft:spruce_planks
+4 0 5 minecraft:stone_bricks
+-4 0 4 minecraft:stone_bricks
+-3 0 4 minecraft:spruce_planks
+-2 0 4 minecraft:spruce_planks
+-1 0 4 minecraft:spruce_planks
+0 0 4 minecraft:spruce_planks
+1 0 4 minecraft:spruce_planks
+2 0 4 minecraft:spruce_planks
+3 0 4 minecraft:spruce_planks
+4 0 4 minecraft:stone_bricks
+-4 0 3 minecraft:stone_bricks
+-3 0 3 minecraft:spruce_planks
+-2 0 3 minecraft:spruce_planks
+-1 0 3 minecraft:spruce_planks
+0 0 3 minecraft:spruce_planks
+1 0 3 minecraft:spruce_planks
+2 0 3 minecraft:spruce_planks
+3 0 3 minecraft:spruce_planks
+4 0 3 minecraft:stone_bricks
+-4 0 2 minecraft:stone_bricks
+-3 0 2 minecraft:spruce_planks
+-2 0 2 minecraft:spruce_planks
+-1 0 2 minecraft:spruce_planks
+0 0 2 minecraft:spruce_planks
+1 0 2 minecraft:spruce_planks
+2 0 2 minecraft:spruce_planks
+3 0 2 minecraft:spruce_planks
+4 0 2 minecraft:stone_bricks
+-4 0 1 minecraft:stone_bricks
+-3 0 1 minecraft:spruce_planks
+-2 0 1 minecraft:spruce_planks
+-1 0 1 minecraft:spruce_planks
+0 0 1 minecraft:spruce_planks
+1 0 1 minecraft:spruce_planks
+2 0 1 minecraft:spruce_planks
+3 0 1 minecraft:spruce_planks
+4 0 1 minecraft:stone_bricks
+-4 0 0 minecraft:stone_bricks
+-3 0 0 minecraft:stone_bricks
+-2 0 0 minecraft:stone_brick_stairs NORTH
+-1 0 0 minecraft:stone_brick_stairs NORTH
+0 0 0 minecraft:stone_brick_stairs NORTH
+1 0 0 minecraft:stone_brick_stairs NORTH
+2 0 0 minecraft:stone_brick_stairs NORTH
+3 0 0 minecraft:stone_bricks
+4 0 0 minecraft:stone_bricks
+-3 1 6 minecraft:composter
+3 1 6 minecraft:composter
+-3 1 5 minecraft:cobblestone
+-2 1 5 minecraft:spruce_planks
+-1 1 5 minecraft:spruce_planks
+0 1 5 minecraft:spruce_planks
+1 1 5 minecraft:spruce_planks
+2 1 5 minecraft:spruce_planks
+3 1 5 minecraft:cobblestone
+-2 1 4 tavern:tavern_oven SOUTH
+1 1 4 tavern:bar_counter SOUTH
+-4 1 1 minecraft:hay_block
+-3 1 1 minecraft:cobblestone
+-2 1 1 tavern:bar_counter SOUTH
+-1 1 1 tavern:bar_counter SOUTH
+0 1 1 tavern:bar_counter SOUTH
+1 1 1 tavern:bar_counter SOUTH
+2 1 1 tavern:bar_counter SOUTH
+3 1 1 minecraft:cobblestone
+4 1 1 minecraft:hay_block
+-3 2 6 minecraft:flowering_azalea_leaves
+3 2 6 minecraft:flowering_azalea_leaves
+-3 2 5 minecraft:stripped_spruce_log
+-2 2 5 minecraft:spruce_planks
+-1 2 5 minecraft:spruce_planks
+0 2 5 minecraft:spruce_planks
+1 2 5 minecraft:spruce_planks
+2 2 5 minecraft:spruce_planks
+3 2 5 minecraft:stripped_spruce_log
+1 2 4 tavern:beer_tap SOUTH
+2 2 4 tavern:bottle_shelf SOUTH
+-3 2 1 minecraft:stripped_spruce_log
+-2 2 1 tavern:cash_register SOUTH
+0 2 1 tavern:service_bell SOUTH
+2 2 1 tavern:serving_tray SOUTH
+3 2 1 minecraft:stripped_spruce_log
+-3 3 5 minecraft:stripped_spruce_log
+-2 3 5 minecraft:dark_oak_planks
+-1 3 5 minecraft:dark_oak_planks
+0 3 5 minecraft:dark_oak_planks
+1 3 5 minecraft:dark_oak_planks
+2 3 5 minecraft:dark_oak_planks
+3 3 5 minecraft:stripped_spruce_log
+-3 3 1 minecraft:stripped_spruce_log
+3 3 1 minecraft:stripped_spruce_log
+-4 3 0 minecraft:red_wool
+-2 3 0 minecraft:red_wool
+0 3 0 minecraft:red_wool
+2 3 0 minecraft:red_wool
+4 3 0 minecraft:red_wool
+-4 4 6 minecraft:red_wool
+-3 4 6 minecraft:white_wool
+-2 4 6 minecraft:red_wool
+-1 4 6 minecraft:white_wool
+0 4 6 minecraft:red_wool
+1 4 6 minecraft:white_wool
+2 4 6 minecraft:red_wool
+3 4 6 minecraft:white_wool
+4 4 6 minecraft:red_wool
+-4 4 5 minecraft:red_wool
+-3 4 5 minecraft:white_wool
+-2 4 5 minecraft:red_wool
+-1 4 5 minecraft:white_wool
+0 4 5 minecraft:red_wool
+1 4 5 minecraft:white_wool
+2 4 5 minecraft:red_wool
+3 4 5 minecraft:white_wool
+4 4 5 minecraft:red_wool
+-3 4 4 minecraft:dark_oak_planks
+3 4 4 minecraft:dark_oak_planks
+-3 4 3 minecraft:dark_oak_planks
+3 4 3 minecraft:dark_oak_planks
+-3 4 2 minecraft:dark_oak_planks
+3 4 2 minecraft:dark_oak_planks
+-4 4 1 minecraft:red_wool
+-3 4 1 minecraft:white_wool
+-2 4 1 minecraft:red_wool
+-1 4 1 minecraft:white_wool
+0 4 1 minecraft:red_wool
+1 4 1 minecraft:white_wool
+2 4 1 minecraft:red_wool
+3 4 1 minecraft:white_wool
+4 4 1 minecraft:red_wool
+-4 4 0 minecraft:red_wool
+-3 4 0 minecraft:white_wool
+-2 4 0 minecraft:red_wool
+-1 4 0 minecraft:white_wool
+0 4 0 minecraft:red_wool
+1 4 0 minecraft:white_wool
+2 4 0 minecraft:red_wool
+3 4 0 minecraft:white_wool
+4 4 0 minecraft:red_wool
+-4 5 4 minecraft:red_wool
+-3 5 4 minecraft:white_wool
+-2 5 4 minecraft:red_wool
+-1 5 4 minecraft:white_wool
+0 5 4 minecraft:red_wool
+1 5 4 minecraft:white_wool
+2 5 4 minecraft:red_wool
+3 5 4 minecraft:white_wool
+4 5 4 minecraft:red_wool
+-4 5 3 minecraft:red_wool
+-3 5 3 minecraft:white_wool
+-2 5 3 minecraft:red_wool
+-1 5 3 minecraft:white_wool
+0 5 3 minecraft:red_wool
+1 5 3 minecraft:white_wool
+2 5 3 minecraft:red_wool
+3 5 3 minecraft:white_wool
+4 5 3 minecraft:red_wool
+-4 5 2 minecraft:red_wool
+-3 5 2 minecraft:white_wool
+-2 5 2 minecraft:red_wool
+-1 5 2 minecraft:white_wool
+0 5 2 minecraft:red_wool
+1 5 2 minecraft:white_wool
+2 5 2 minecraft:red_wool
+3 5 2 minecraft:white_wool
+4 5 2 minecraft:red_wool
+-1 1 4 tavern:dish_shelf SOUTH
+-3 3 0 tavern:wall_lamp SOUTH
+3 3 0 tavern:wall_lamp SOUTH

@@ -1,0 +1,74 @@
+package ru.tavernmod;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.minecraft.core.*;
+import net.minecraft.world.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.phys.*;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.*;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+import net.minecraft.client.gui.screens.TitleScreen;
+public class VillageProbe implements ClientModInitializer {
+ BlockPos table; boolean started;int snap;volatile int tick;volatile boolean done;
+ public void onInitializeClient(){
+  ClientTickEvents.END_CLIENT_TICK.register(c->{
+   if(snap<4 && tick>=new int[]{177,266,357,448}[snap]){snap++;net.minecraft.client.Screenshot.grab(c,false);}if(done){c.stop();return;}
+   if(!started&&c.gui.screen() instanceof TitleScreen&&c.gui.overlay()==null){
+    started=true;System.out.println("PROBE START");
+    c.createWorldOpenFlows().createFreshLevel("Test"+System.currentTimeMillis(),new LevelSettings("Test",GameType.CREATIVE,new LevelSettings.DifficultySettings(Difficulty.PEACEFUL,false,false),true,WorldDataConfiguration.DEFAULT),new WorldOptions(21L,false,false),reg->reg.lookupOrThrow(net.minecraft.core.registries.Registries.WORLD_PRESET).getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(),c.gui.screen());
+   }
+  });
+  ServerTickEvents.END_LEVEL_TICK.register(l->{
+   if(done||l.players().isEmpty()||++tick<25)return;
+ try{
+ var p=l.players().getFirst();var h=InteractionHand.MAIN_HAND;
+ if(tick==25){
+  table=p.blockPosition().above(60); for(int xx=-28;xx<=26;xx++)for(int zz=-21;zz<=18;zz++)l.setBlock(table.offset(xx,0,zz),net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(),2,512);
+  p.getAbilities().flying=true;p.onUpdateAbilities();
+  p.teleportTo(l,table.getX()+.5,table.getY()+3,table.getZ()+.5,java.util.Set.of(),180,5,false);
+ }
+ if(tick==65){
+  int i=0;
+  for(var entry:Blueprints.plans.entrySet()){
+   var plan=entry.getValue();
+   var origin=table.offset(i==0?0:i==1?-18:16,0,0);
+   p.teleportTo(l,origin.getX()+.5,origin.getY()+2,origin.getZ()+.5,java.util.Set.of(),180,10,false);
+   for(int x=-plan.radius()-1;x<=plan.radius()+1;x++)for(int z=-1;z<=plan.depth();z++)
+    l.setBlock(Blueprints.at(origin,Direction.NORTH,x,-1,z),net.minecraft.world.level.block.Blocks.GRASS_BLOCK.defaultBlockState(),2,512);
+   var obstacle=origin.north().above();
+   l.setBlock(obstacle,net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK.defaultBlockState(),2,512);
+   if(Blueprints.place(p,plan,origin,Direction.NORTH)||!l.getBlockState(obstacle).is(net.minecraft.world.level.block.Blocks.DIAMOND_BLOCK))throw new AssertionError("overlap");
+   l.setBlock(obstacle,net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(),2,512);
+   p.setItemInHand(h,new ItemStack(entry.getKey()));
+   var hit=new BlockHitResult(Vec3.atCenterOf(origin),Direction.UP,origin,false);
+   var cb=UseBlockCallback.EVENT.invoker();cb.interact(p,l,h,hit);
+   if(!l.getBlockState(obstacle).isAir()||!Blueprints.pending.containsKey(p))throw new AssertionError("preview");
+   p.setShiftKeyDown(true);System.out.println("VILLAGE shift "+p.isShiftKeyDown()+" dir "+p.getDirection());cb.interact(p,l,h,hit);p.setShiftKeyDown(false); if(l.getBlockState(obstacle).isAir()){System.out.println("VILLAGE blocked "+l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,new AABB(origin).inflate(16)));}
+   for(var piece:plan.blocks()){
+    var pos=Blueprints.at(origin,Direction.NORTH,piece.x(),piece.y(),piece.z());
+    if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("missing "+piece+" at "+pos);
+   }
+   System.out.println("VILLAGE OK "+plan.id()+" "+plan.blocks().size());i++;
+  }
+  p.setItemInHand(h,ItemStack.EMPTY);
+ }
+ if(tick==80)photo(p,6,5.6,11,160,8);
+ if(tick==192)photo(p,-13,4,9,159,12);
+ if(tick==280)photo(p,19,3,7,161,10);
+ if(tick==372)photo(p,0,1.7,-2.5,180,7);
+ if(tick>470)done=true;
+ }catch(Throwable e){e.printStackTrace();done=true;}
+ });}
+ void photo(net.minecraft.server.level.ServerPlayer p,double x,double y,double z,float yaw,float pitch){
+  p.getAbilities().flying=true;p.onUpdateAbilities();
+  p.teleportTo(p.level(),table.getX()+.5+x,table.getY()+y,table.getZ()+.5+z,java.util.Set.of(),yaw,pitch,false);
+ }
+}
+
+
+
+
+
