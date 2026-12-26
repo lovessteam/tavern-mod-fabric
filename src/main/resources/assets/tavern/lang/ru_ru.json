@@ -324,5 +324,6 @@
   "msg.tavern.plan_busy": "Место недоступно или занято. X %s Y %s Z %s",
   "msg.tavern.plan_floor": "Требуется твёрдое основание. X %s Y %s Z %s",
   "msg.tavern.plan_entity": "Уберите с площадки игроков, мобов и предметы.",
-  "msg.tavern.plan_done": "Постройка готова • %s блоков"
+  "msg.tavern.plan_done": "Постройка готова • %s блоков",
+  "item.tavern.coach_house_plan": "Чертёж • Гостиница «Золотой ключ»"
 }

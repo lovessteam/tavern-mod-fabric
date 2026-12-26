@@ -42,7 +42,9 @@ public final class Blueprints implements ModInitializer {
                 var state=BuiltInRegistries.BLOCK.getValue(Identifier.parse(row[3])).defaultBlockState();
                 if(state.hasProperty(BlockStateProperties.PERSISTENT))state=state.setValue(BlockStateProperties.PERSISTENT,true); if(state.isAir())throw new IOException("Unknown block "+row[3]);
                 if(row.length>4){
-                    var dir=Direction.valueOf(row[4]);
+                    if(row[4].endsWith("_HEAD"))state=state.setValue(net.minecraft.world.level.block.BedBlock.PART,net.minecraft.world.level.block.state.properties.BedPart.HEAD);
+                    if(row[4].endsWith("_UPPER"))state=state.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER);
+                    var dir=Direction.valueOf(row[4].split("_")[0]);
                     state=state.setValue(BlockStateProperties.HORIZONTAL_FACING,dir);
                 }
                 blocks.add(new Piece(x,y,z,state));
@@ -57,7 +59,7 @@ public final class Blueprints implements ModInitializer {
         plans.put(item,read(name));
     }
     public void onInitialize(){
-        register("roadside_inn");register("garden_pavilion");register("market_stall");
+        register("roadside_inn");register("garden_pavilion");register("market_stall");register("coach_house");
         CreativeModeTabEvents.modifyOutputEvent(ResourceKey.create(Registries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath("tavern","tavern"))).register(out->plans.keySet().forEach(i->out.accept(i)));
         net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server->pending.clear());
@@ -131,7 +133,7 @@ public final class Blueprints implements ModInitializer {
         for(var piece:plan.blocks){
             var pos=at(origin,dir,piece.x,piece.y,piece.z);
             var state=orient(piece.state,dir);
-            if(!l.getBlockState(pos).isAir()||!state.canSurvive(l,pos)||!l.setBlock(pos,state,2,512)){
+            if(!l.getBlockState(pos).isAir()||!state.canSurvive(l,pos)||!l.setBlock(pos,state,state.getBlock() instanceof net.minecraft.world.level.block.BedBlock || state.getBlock() instanceof net.minecraft.world.level.block.DoorBlock ? 18 : 2,512)){
                 Collections.reverse(written);
                 for(var placed:written)l.setBlock(placed,Blocks.AIR.defaultBlockState(),2,512);
                 Sales.msg(p,"plan_busy",pos.getX(),pos.getY(),pos.getZ());return false;

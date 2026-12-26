@@ -33,7 +33,7 @@ public class VillageProbe implements ClientModInitializer {
  if(tick==65){
   int i=0;
   for(var entry:Blueprints.plans.entrySet()){
-   var plan=entry.getValue();
+   var plan=entry.getValue();if(!plan.id().equals("coach_house"))continue;
    var origin=table.offset(i==0?0:i==1?-18:16,0,0);
    p.teleportTo(l,origin.getX()+.5,origin.getY()+2,origin.getZ()+.5,java.util.Set.of(),180,10,false);
    for(int x=-plan.radius()-1;x<=plan.radius()+1;x++)for(int z=-1;z<=plan.depth();z++)
@@ -55,10 +55,14 @@ public class VillageProbe implements ClientModInitializer {
   }
   p.setItemInHand(h,ItemStack.EMPTY);
  }
- if(tick==80)photo(p,6,5.6,11,160,8);
- if(tick==192)photo(p,-13,4,9,159,12);
- if(tick==280)photo(p,19,3,7,161,10);
- if(tick==372)photo(p,0,1.7,-2.5,180,7);
+ if(tick==85)for(var plan:Blueprints.plans.values())if(plan.id().equals("coach_house"))for(var piece:plan.blocks()){
+  var pos=Blueprints.at(table,Direction.NORTH,piece.x(),piece.y(),piece.z());
+  if(!l.getBlockState(pos).is(piece.state().getBlock()))throw new AssertionError("lost "+piece);
+ }
+ if(tick==80)photo(p,8,8,16,161,7);
+ if(tick==192)photo(p,0,2.1,-3,180,4);
+ if(tick==280)photo(p,0,7.15,-3,180,7);
+ if(tick==372)photo(p,3.2,7.25,-5,246,14);
  if(tick>470)done=true;
  }catch(Throwable e){e.printStackTrace();done=true;}
  });}

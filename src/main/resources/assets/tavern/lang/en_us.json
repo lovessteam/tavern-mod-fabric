@@ -324,5 +324,6 @@
   "msg.tavern.plan_busy": "Blocked or inaccessible at X %s Y %s Z %s",
   "msg.tavern.plan_floor": "Solid ground required at X %s Y %s Z %s",
   "msg.tavern.plan_entity": "Clear players, mobs and items from the area.",
-  "msg.tavern.plan_done": "Built • %s blocks"
+  "msg.tavern.plan_done": "Built • %s blocks",
+  "item.tavern.coach_house_plan": "Blueprint • Golden Key Hotel"
 }
