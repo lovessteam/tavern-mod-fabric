@@ -35,6 +35,25 @@ public final class Kitchen implements ModInitializer {
     static final Direction[] SIDES = {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
 
     record Recipe(Item meal, Item... ingredients) {
+        BlockPos shelf(ServerLevel level,BlockPos pos) {
+            for(Direction d:SIDES) {
+                var target=pos.relative(d);
+                if(!level.hasChunkAt(target))continue;
+                var state=level.getBlockState(target);
+                if(state.is(DishShelf.rack)&&state.getValue(DishShelf.COUNT)>0)return target;
+            }
+            return null;
+        }
+        // Only borrow a bowl if all other ingredients are present.
+        ItemStack[] withoutBowl(Player player){
+            ItemStack[] copy=Checkout.copy(player);
+            boolean needs=false;
+            for(Item item:ingredients){
+                if(item==Items.BOWL)needs=true;
+                else if(!Checkout.take(copy,item,1))return null;
+            }
+            return needs?copy:null;
+        }
         ItemStack[] prepare(Player player) {
             ItemStack[] copy = Checkout.copy(player);
             for (Item item : ingredients) if (!Checkout.take(copy, item, 1)) return null;
@@ -245,7 +264,7 @@ public final class Kitchen implements ModInitializer {
                 var recipe=recipes[i];
                 int row=9*i;
                 var icon=new ItemStack(recipe.meal);
-                boolean ready=recipe.prepare(viewer)!=null;
+                boolean ready=recipe.prepare(viewer)!=null || (recipe.withoutBowl(viewer)!=null && recipe.shelf(level,pos)!=null);
                 icon.set(DataComponents.LORE,new ItemLore(List.of(tr(ready?"cook":"need"))));
                 getContainer().setItem(row,icon);
                 for(int j=0;j<recipe.ingredients.length;j++){
@@ -266,6 +285,17 @@ public final class Kitchen implements ModInitializer {
             if(mode==ContainerInput.PICKUP&&mouse==0&&slot>=0&&slot<36&&(slot%9==0||slot%9==8)&&getCarried().isEmpty()){
                 int i=slot/9;
                 var copy=recipes[i].prepare(p);
+                BlockPos source=null;
+                BlockState shelfState=null;
+                if(copy==null){
+                    copy=recipes[i].withoutBowl(p);
+                    if(copy!=null)source=recipes[i].shelf(level,pos);
+                    if(source==null)copy=null;
+                    else {
+                        shelfState=level.getBlockState(source);
+                        if(!level.setBlock(source,shelfState.setValue(DishShelf.COUNT,shelfState.getValue(DishShelf.COUNT)-1),2,512))copy=null;
+                    }
+                }
                 if(copy==null)p.sendSystemMessage(tr("need"));
                 else if(level.setBlock(pos,level.getBlockState(pos).setValue(BATCH,1+5*i),3,512)){
                     Checkout.apply(p,copy);
@@ -273,11 +303,12 @@ public final class Kitchen implements ModInitializer {
                     Ambience.sound(level,pos,SoundEvents.FURNACE_FIRE_CRACKLE,.65f,1f);
                     if(p instanceof net.minecraft.server.level.ServerPlayer server)server.closeContainer();
                     return;
-                }
+                }else if(source!=null)level.setBlock(source,shelfState,2,512);
             }
             draw();broadcastFullState();sendAllDataToRemote();
         }
     }
 }
+
 
 

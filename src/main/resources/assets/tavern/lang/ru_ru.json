@@ -310,5 +310,9 @@
   "kitchen.tavern.tray": "Автоматическая подача",
   "kitchen.tavern.hint": "Поставьте поднос рядом с печью на той же высоте.",
   "block.tavern.tavern_oven": "Печь таверны",
-  "block.tavern.serving_tray": "Поднос для блюд"
+  "block.tavern.serving_tray": "Поднос для блюд",
+  "block.tavern.dish_shelf": "Полка для посуды",
+  "msg.tavern.shelf_empty": "Поставьте на полку деревянные миски.",
+  "msg.tavern.shelf_full": "На полке уже восемь мисок.",
+  "msg.tavern.bowl_custom": "Подходят только обычные миски без изменений."
 }

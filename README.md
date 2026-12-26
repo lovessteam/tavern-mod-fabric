@@ -1,16 +1,26 @@
-# Tavern Mod · 3.1.0 Beta 22
+# Tavern Mod · 3.1.0 Beta 23
 
 Откройте таверну в Minecraft, обставьте зал и принимайте заказы. В меню есть 4 блюда и 21 напиток. Гость может отправить весь заказ продавцу и оплатить его за один раз.
 
 ## Скачать
 
 [![Скачать мод для Fabric](https://img.shields.io/badge/Скачать_мод-JAR-298044?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)
-[![Скачать модели Blockbench](https://img.shields.io/badge/30_моделей_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-22.zip)
+[![Скачать модели Blockbench](https://img.shields.io/badge/31_модель_Blockbench-ZIP-2765a8?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-Blockbench-23.zip)
 [![Скачать исходники](https://img.shields.io/badge/Исходники-ZIP-414754?style=for-the-badge)](https://github.com/lovessteam/tavern-mod-fabric/archive/refs/heads/main.zip)
 
 Для игры скачайте **[последний JAR](https://github.com/lovessteam/tavern-mod-fabric/releases/download/latest/tavern-latest-fabric.jar)** и установите Fabric API. Архивы моделей и исходников нужны только для редактирования.
 
-[Сборка 3.1.0 Beta 22](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.22-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+[Сборка 3.1.0 Beta 23](https://github.com/lovessteam/tavern-mod-fabric/raw/refs/heads/main/dist/Tavern-3.1.0-beta.23-Fabric.jar) · [Все релизы](https://github.com/lovessteam/tavern-mod-fabric/releases) · [Модели по отдельности](blockbench/)
+
+## Полка для посуды
+
+![Полка с мисками](docs/Dish-Shelf.png)
+
+Закрепите полку на стене. ПКМ с обычной деревянной миской ставит её на полку, ПКМ пустой рукой возвращает одну миску. На нижнем ярусе помещаются восемь мисок. Узорные тарелки сверху служат украшением.
+
+Поставьте печь вплотную сбоку от полки на той же высоте. Для похлёбки и мясного пирога печь сначала ищет миску в инвентаре повара. Если её там нет, печь берёт одну миску с соседней полки при запуске готовки. Запасы общие для всех поваров.
+
+Для крафта заполните верхний и нижний ряды верстака плитами из тёмного дуба. В среднем ряду положите кусочек золота между двумя палками.
 
 ## Кухня таверны
 

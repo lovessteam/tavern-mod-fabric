@@ -310,5 +310,9 @@
   "kitchen.tavern.tray": "Automatic plating",
   "kitchen.tavern.hint": "Place a tray beside the oven at the same height.",
   "block.tavern.tavern_oven": "Tavern Oven",
-  "block.tavern.serving_tray": "Serving Tray"
+  "block.tavern.serving_tray": "Serving Tray",
+  "block.tavern.dish_shelf": "Dish Shelf",
+  "msg.tavern.shelf_empty": "Place wooden bowls on this shelf.",
+  "msg.tavern.shelf_full": "The shelf holds eight bowls.",
+  "msg.tavern.bowl_custom": "Only unmodified bowls can be stored."
 }
