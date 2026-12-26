@@ -290,5 +290,6 @@
   "block.tavern.pool_board": "Бильярдное табло",
   "msg.tavern.board_idle": "Начните партию в пределах 12 блоков от табло.",
   "msg.tavern.board_solo": "Забито %s • На столе %s",
-  "msg.tavern.board_final": "Итог дуэли • %s : %s"
+  "msg.tavern.board_final": "Итог дуэли • %s : %s",
+  "block.tavern.wall_lamp": "Настенный фонарь таверны"
 }

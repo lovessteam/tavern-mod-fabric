@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    "minecraft:dark_oak_planks",
+    "minecraft:lantern",
+    "minecraft:gold_nugget"
+  ],
+  "result": {
+    "id": "tavern:wall_lamp",
+    "count": 1
+  }
+}
